@@ -23,3 +23,21 @@ def test_upper_case_extensions_walk_and_tsx_uses_tsx_grammar(tmp_path):
     tsx = next(f for f in files if f["rel_path"] == "Y.TSX")
     funcs = [(c["name"], c["start_line"], c["end_line"]) for c in chunk_file(tsx) if c["chunk_type"] == "function"]
     assert funcs == [("Badge", 1, 7)]
+
+
+PY_CLASS = (
+    "class Cart:\n"
+    "    def total(self, items):\n"
+    "        count = len(items)\n"
+    "        return count * 2\n"
+)
+
+
+def test_ast_chunks_carry_their_tree_sitter_node_type(tmp_path):
+    # Edge, new (GAP-31). Break: chunker._chunk_by_ast leaves "node_type" out of the chunk dict,
+    # or stores the coarse chunk_type ("function"/"class") instead of the grammar's node.type.
+    (tmp_path / "cart.py").write_text(PY_CLASS)
+    chunks = chunk_file({"path": str(tmp_path / "cart.py"), "rel_path": "cart.py", "language": "python", "size": 1})
+    assert sorted((c["name"], c.get("node_type")) for c in chunks if c["chunk_type"] in ("function", "class")) == [
+        ("Cart", "class_definition"), ("total", "function_definition"),
+    ]

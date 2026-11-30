@@ -203,6 +203,7 @@ def _chunk_by_ast(
             "text":          "def authenticate(user, pwd):\n    ...",
             "file_path":     "src/auth.py",
             "chunk_type":    "function",
+            "node_type":     "function_definition",
             "name":          "authenticate",
             "start_line":    14,
             "end_line":      38,
@@ -286,6 +287,7 @@ def _chunk_by_ast(
                 "text":       chunk_text,
                 "file_path":  file_rel_path,
                 "chunk_type": chunk_type,
+                "node_type":  node_type_str,  # tree-sitter type, e.g. function_definition
                 "name":       name,
                 "start_line": start_line,
                 "end_line":   end_line,
