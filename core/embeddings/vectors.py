@@ -4,6 +4,12 @@ core/embeddings/vectors.py — vector_space: the one owner of model and vector f
 Dense only for now: the vector name, the lazy model load from the baked cache,
 the thread count, point vectors and query vectors. P4 adds the tokenizer
 functions, P11 the sparse vectors.
+
+Since ADR 0001 (Voyage search) the app embeds with core/embeddings/voyage.py and
+nothing calls dense_name, passage_vectors or query_vector: the old bge path is kept,
+unwired, so it can be removed with its tests in one step. require_model_cache is
+still used at startup, because the line windows count tokens with the baked bge
+tokenizer (core/ingestion/windows.py).
 """
 
 import threading
