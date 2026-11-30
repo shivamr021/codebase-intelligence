@@ -1,0 +1,23 @@
+{
+ "id": "R5-python-02",
+ "reader": "r2-requests-a",
+ "packet": {
+  "stem": "What error is raised when someone tries to stream a response body a second time after it was already read?",
+  "repo": "requests",
+  "pin": "3c7baaa05ab4",
+  "candidates": [
+   "src/requests/exceptions.py:138-139",
+   "src/requests/models.py:958-959"
+  ]
+ },
+ "answers": {
+  "src/requests/exceptions.py:138-139": true,
+  "src/requests/models.py:958-959": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "src/requests/exceptions.py",
+  "src/requests/models.py"
+ ]
+}

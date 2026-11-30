@@ -1,0 +1,38 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+______________ test_edge_pressure_void_load_cut_at_5[5.00-want0] _______________
+
+some = '5.00', want = []
+
+    @pytest.mark.parametrize("some, want", [("5.00", []), ("5.10", ["VOID-LOAD"]), ("0.00", [])])
+    def test_edge_pressure_void_load_cut_at_5(some, want):
+>       from marks import pressure_marks
+E       ImportError: cannot import name 'pressure_marks' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:25: ImportError
+______________ test_edge_pressure_void_load_cut_at_5[5.10-want1] _______________
+
+some = '5.10', want = ['VOID-LOAD']
+
+    @pytest.mark.parametrize("some, want", [("5.00", []), ("5.10", ["VOID-LOAD"]), ("0.00", [])])
+    def test_edge_pressure_void_load_cut_at_5(some, want):
+>       from marks import pressure_marks
+E       ImportError: cannot import name 'pressure_marks' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:25: ImportError
+______________ test_edge_pressure_void_load_cut_at_5[0.00-want2] _______________
+
+some = '0.00', want = []
+
+    @pytest.mark.parametrize("some, want", [("5.00", []), ("5.10", ["VOID-LOAD"]), ("0.00", [])])
+    def test_edge_pressure_void_load_cut_at_5(some, want):
+>       from marks import pressure_marks
+E       ImportError: cannot import name 'pressure_marks' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:25: ImportError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_edge_pressure_void_load_cut_at_5[5.00-want0] - Imp...
+FAILED test_speed.py::test_edge_pressure_void_load_cut_at_5[5.10-want1] - Imp...
+FAILED test_speed.py::test_edge_pressure_void_load_cut_at_5[0.00-want2] - Imp...
+3 failed, 4 deselected in 0.01s
+exit 1

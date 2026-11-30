@@ -1,0 +1,23 @@
+{
+ "id": "R5-tsx-07",
+ "reader": "r2-excalidraw-c",
+ "packet": {
+  "stem": "When a user picks a new font size for plain text that is not a sticky-note label, which field is updated, and does a leftover base font size change?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/element/src/stickyNote.ts:406-423",
+   "packages/element/src/stickyNote.ts:416-424"
+  ]
+ },
+ "answers": {
+  "packages/element/src/stickyNote.ts:406-423": true,
+  "packages/element/src/stickyNote.ts:416-424": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/element/src/stickyNote.ts",
+  "packages/excalidraw/actions/actionProperties.tsx"
+ ]
+}

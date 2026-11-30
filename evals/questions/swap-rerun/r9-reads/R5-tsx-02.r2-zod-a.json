@@ -1,0 +1,22 @@
+{
+ "id": "R5-tsx-02",
+ "reader": "r2-zod-a",
+ "packet": {
+  "stem": "How does the gold sponsor card link out to the company site safely in a new tab?",
+  "repo": "zod",
+  "pin": "e32e08836e451e26f53f5ff6efe4fb92b07a47ad",
+  "candidates": [
+   "packages/docs/components/gold.tsx:46-53",
+   "packages/docs/components/gold.tsx:32-32"
+  ]
+ },
+ "answers": {
+  "packages/docs/components/gold.tsx:46-53": true,
+  "packages/docs/components/gold.tsx:32-32": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "packages/docs/components/gold.tsx"
+ ]
+}

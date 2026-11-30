@@ -1,0 +1,14 @@
+{
+ "id": "R5-tsx-05",
+ "reader": "r2-excalidraw-b",
+ "packet": {
+  "stem": "How does the test make sure opening the library hides the custom sidebar and only one sidebar is shown?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": []
+ },
+ "answers": {},
+ "extra": [],
+ "category": "none",
+ "opened": []
+}

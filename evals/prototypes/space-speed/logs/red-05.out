@@ -1,0 +1,55 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+________ test_bad_timing_without_lock_is_refused[59-352293-ancestors0] _________
+
+dev = 59, inode = 352293, ancestors = [5000, 1]
+
+    @pytest.mark.parametrize("dev, inode, ancestors", [
+        (0x3b, 352293, [5000, 1]),       # the lock is held, but by a process that is not ours (the Qwen lane)
+        (0x3b, 999, [4100, 1]),          # our ancestor holds a lock, but on another file
+        (0x24, 352293, [4100, 1])])      # same inode number on another device
+    def test_bad_timing_without_lock_is_refused(dev, inode, ancestors):
+>       from marks import Refused, require_lock
+E       ImportError: cannot import name 'Refused' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:82: ImportError
+__________ test_bad_timing_without_lock_is_refused[59-999-ancestors1] __________
+
+dev = 59, inode = 999, ancestors = [4100, 1]
+
+    @pytest.mark.parametrize("dev, inode, ancestors", [
+        (0x3b, 352293, [5000, 1]),       # the lock is held, but by a process that is not ours (the Qwen lane)
+        (0x3b, 999, [4100, 1]),          # our ancestor holds a lock, but on another file
+        (0x24, 352293, [4100, 1])])      # same inode number on another device
+    def test_bad_timing_without_lock_is_refused(dev, inode, ancestors):
+>       from marks import Refused, require_lock
+E       ImportError: cannot import name 'Refused' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:82: ImportError
+________ test_bad_timing_without_lock_is_refused[36-352293-ancestors2] _________
+
+dev = 36, inode = 352293, ancestors = [4100, 1]
+
+    @pytest.mark.parametrize("dev, inode, ancestors", [
+        (0x3b, 352293, [5000, 1]),       # the lock is held, but by a process that is not ours (the Qwen lane)
+        (0x3b, 999, [4100, 1]),          # our ancestor holds a lock, but on another file
+        (0x24, 352293, [4100, 1])])      # same inode number on another device
+    def test_bad_timing_without_lock_is_refused(dev, inode, ancestors):
+>       from marks import Refused, require_lock
+E       ImportError: cannot import name 'Refused' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:82: ImportError
+______________ test_bad_lock_held_by_our_flock_parent_is_accepted ______________
+
+    def test_bad_lock_held_by_our_flock_parent_is_accepted():
+>       from marks import require_lock
+E       ImportError: cannot import name 'require_lock' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:88: ImportError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_bad_timing_without_lock_is_refused[59-352293-ancestors0]
+FAILED test_speed.py::test_bad_timing_without_lock_is_refused[59-999-ancestors1]
+FAILED test_speed.py::test_bad_timing_without_lock_is_refused[36-352293-ancestors2]
+FAILED test_speed.py::test_bad_lock_held_by_our_flock_parent_is_accepted - Im...
+4 failed, 11 deselected in 0.02s
+exit 1

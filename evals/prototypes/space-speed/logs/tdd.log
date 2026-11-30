@@ -1,0 +1,19 @@
+red-01 test_edge_ratio_noisy_cut_at_1_15: E       ModuleNotFoundError: No module named 'marks'
+red-02 test_edge_pressure_void_load_cut_at_5: E       ImportError: cannot import name 'pressure_marks' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+red-03 test_edge_top20_keeps_21_to_50_in_fusion_order: E       ModuleNotFoundError: No module named 'variants'
+red-04 test_edge_band_sample_equal_per_band_grouped_by_question: E       ModuleNotFoundError: No module named 'sample'
+red-05 test_bad_timing_without_lock_is_refused: E       ImportError: cannot import name 'Refused' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+red-06 test_bad_cache_with_other_settings_is_never_reused: E       ImportError: cannot import name 'SettingsMismatch' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+red-07 test_middle_cache_with_same_settings_is_read_both_formats: >       assert read_scores(jina, JINA_ST) == {("R5-go-01", "aa"): 1.5, ("R5-go-02", "bb"): -0.25}
+red-08 test_bad_constant_scorer_fails_gate: E       ImportError: cannot import name 'gate' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+red-09 test_middle_gate_passes_within_1e_4_and_reports_max_diff: E       KeyError: 'pairs'
+red-10 test_middle_v1_sorted_batches_return_scores_in_input_order: E       ImportError: cannot import name 'SortedScorer' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+red-11 test_middle_v4_cap_picks_only_longer_pieces_and_overlays_their_scores: E       ImportError: cannot import name 'cap_rescore_set' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+red-12 test_middle_fixes_and_losses_vs_v0: E       ImportError: cannot import name 'fixes_losses' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+red-13 test_middle_v6_pool_30_drops_31_to_50: passed first (keep_tail written with test 3); break proof, keep_tail ignored: E       AssertionError: assert (50 == 30)
+red-14 test_middle_speed_row_from_two_timings: E       ImportError: cannot import name 'speed_row' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+red-15 test_middle_busy_percent_of_timed_cpus_only: E       ImportError: cannot import name 'busy_percent' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+red-16 test_middle_v2_onnx_scorer_on_a_real_session: E       ImportError: cannot import name 'OnnxPairScorer' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+red-17 test_middle_v3_bf16_scores_differ_slightly_from_fp32: E       ImportError: cannot import name 'torch_gte' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+red-18 test_middle_lock_device_comes_from_the_mount: E       ImportError: cannot import name 'mount_dev' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+red-19 test_middle_timed_step_requires_the_asked_cpu_set: E       ImportError: cannot import name 'require_cpus' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)

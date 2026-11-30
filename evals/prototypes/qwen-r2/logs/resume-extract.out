@@ -1,0 +1,125 @@
+## speed table, pinned JSONs only
+| variant | 8 threads `0-7` | 2 threads `0,16` | 2 threads `0,1` | AVX2 stand-in, 8 threads | peak RSS MB | max abs diff vs A | rank-5 match |
+|---|---|---|---|---|---|---|---|
+| A | 45.88 / 42.72 (ratio 1.07) | - | - | 43.74 | 5061 | 0 | 100% |
+| B | 34.23 / 33.69 (ratio 1.02) | - | - | 32.64 | 3857 | 2.38e-06 | 100% |
+| C | 24.83 / 24.00 (ratio 1.03) | - | - | 23.97 | 3858 | 1.03e-05 | 100% |
+| D | 8.32 / 8.38 (ratio 1.01) | - | - | 82.50 | 1624 | 0.0462 | 100% |
+| E | 19.55 / 18.15 (ratio 1.08) | - | - | 18.52 | 3861 | 9.06e-06 | 100% |
+| F | 13.42 / 14.56 (ratio 1.08) | - | - | - | 3963 | 0.0462 | 100% |
+| G | 6.99 / 6.95 (ratio 1.01) | - | - | - | 2000 | 0.0669 | 100% |
+
+PICK G (fastest mean 8-thread s/query with 100% canary rank-5 match vs A; candidates [('A', 44.3, True), ('B', 33.96, True), ('C', 24.41, True), ('D', 8.35, True), ('E', 18.85, True), ('F', 13.99, True), ('G', 6.96, True)])
+speed exit 0
+## means, ratios, gain vs A and vs the variant each change builds on
+{
+  "A": {
+    "mean": 44.302499999999995,
+    "ratio": 1.0740385290606493,
+    "x_vs_A": 1,
+    "x_vs_base": 1,
+    "base": "A"
+  },
+  "B": {
+    "mean": 33.9615,
+    "ratio": 1.0160577008696683,
+    "x_vs_A": 1.3044918510666488,
+    "x_vs_base": 1.3044918510666488,
+    "base": "A"
+  },
+  "C": {
+    "mean": 24.4135,
+    "ratio": 1.0347126724173854,
+    "x_vs_A": 1.8146722100477193,
+    "x_vs_base": 1.3910950908308928,
+    "base": "B"
+  },
+  "D": {
+    "mean": 8.350999999999999,
+    "ratio": 1.0081760250090177,
+    "x_vs_A": 5.305053287031493,
+    "x_vs_base": 2.923422344629386,
+    "base": "C"
+  },
+  "E": {
+    "mean": 18.849,
+    "ratio": 1.0771392363215604,
+    "x_vs_A": 2.350389941110934,
+    "x_vs_base": 1.2952146002440448,
+    "base": "C"
+  },
+  "F": {
+    "mean": 13.992,
+    "ratio": 1.0846245530393326,
+    "x_vs_A": 3.16627358490566,
+    "x_vs_base": 0.5968410520297311,
+    "base": "D"
+  },
+  "G": {
+    "mean": 6.965,
+    "ratio": 1.005759539236861,
+    "x_vs_A": 6.360732232591529,
+    "x_vs_base": 1.1989949748743718,
+    "base": "D"
+  }
+}
+{
+  "A": 43.743,
+  "B": 32.64,
+  "C": 23.974,
+  "D": 82.5,
+  "E": 18.515
+}
+## timing write times
+2026-11-21 18:43:27.552719833 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/A-avx2-1.json
+2026-11-21 18:08:24.673582364 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/A-t8-1.json
+2026-11-21 18:25:09.048164323 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/A-t8-2.json
+2026-11-21 18:45:39.743848065 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/B-avx2-1.json
+2026-11-21 18:10:53.804670272 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/B-t8-1.json
+2026-11-21 18:28:04.976161976 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/B-t8-2.json
+2026-11-21 18:47:35.437854085 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/C-avx2-1.json
+2026-11-21 18:12:58.881624191 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/C-t8-1.json
+2026-11-21 18:30:43.460098530 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/C-t8-2.json
+2026-11-21 18:50:37.265024204 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/D-avx2-1.json
+2026-11-21 18:15:29.721691924 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/D-t8-1.json
+2026-11-21 18:35:06.391396184 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/D-t8-2.json
+2026-11-21 18:51:24.282690205 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/E-avx2-1.json
+2026-11-21 18:18:32.406275970 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/E-t8-1.json
+2026-11-21 18:37:30.753703467 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/E-t8-2.json
+2026-11-21 18:19:52.394167251 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/F-t8-1.json
+2026-11-21 18:39:52.319305491 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/F-t8-2.json
+2026-11-21 18:22:34.600183457 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/G-t8-1.json
+2026-11-21 18:41:01.738096932 +0530 shared/data/runs/20261121-105529-p4-lab2-qwen-speed/timing/G-t8-2.json
+## lock wait
+{
+  "steps": 19,
+  "wait_min": 25.183333333333334
+}
+## network_calls in every recorded JSON of this lane
+{
+  "files": 57,
+  "nonzero": []
+}
+## projection vs actual
+{
+  "raw_min": 24.860130971221174,
+  "margin_min": 29.832157165465407,
+  "actual_min": 30.1245,
+  "err_raw_pct": -17.475373960659347,
+  "err_margin_pct": -0.9704487527912198,
+  "trial_lab_err_pct": 56.51712061610981,
+  "gb_min": 9.33879781420765,
+  "f2_min": 12.327868852459016
+}
+## saved 6d comparators
+[{"set":"dev","keys":["ranked","recall","span","span_ranks","top5_tokens_median","truncation_class","unit","unit_ranks"]},{"set":"heldout","keys":["ranked","recall","span","span_ranks","top5_tokens_median","truncation_class","unit","unit_ranks"]}]
+## read-only inputs
+sha check exit 0
+c1b383a3f5f1db9934f54d56d050828e7697b39d191cdd10cf0257a51f3c2365  shared/data/runs/20261121-115325-p4-lab2-qwen-6d-g/scores-qwen-G-bfa189a4eae3.jsonl
+c22af6035eefa6f25fcae251077bfbd8e894556f173cefb84148ead2ec2bc942  shared/data/runs/20261121-124941-p4-lab2-qwen-6d-g-run2full/scores-qwen-G-run2full-ce47246cd3ac.jsonl
+## still running
+## 6d comparators
+[{"set":"dev","unit5":104,"r50":109,"lang":{"python":27,"javascript":26,"typescript":24,"tsx":22}},{"set":"heldout","unit5":23,"r50":32,"lang":{"python":9,"javascript":7,"typescript":4,"tsx":3}}]
+[{"set":"dev","unit5":104,"r50":109,"lang":{"python":27,"javascript":26,"typescript":24,"tsx":22}},{"set":"heldout","unit5":23,"r50":32,"lang":{"python":9,"javascript":7,"typescript":4,"tsx":3}},{"set":"github","unit5":22,"r50":32,"lang":{"python":10,"javascript":8,"typescript":6,"tsx":4}}]
+## unit/recall definitions in the arm JSON
+{"dev":{"unit5":104,"unit_lang":104,"strict":100}}

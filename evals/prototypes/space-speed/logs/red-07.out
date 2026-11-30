@@ -1,0 +1,22 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_middle_cache_with_same_settings_is_read_both_formats ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-anshu0312/pytest-113/test_middle_cache_with_same_se0')
+
+    def test_middle_cache_with_same_settings_is_read_both_formats(tmp_path):
+        from variants import read_scores
+        jina = _cache(tmp_path, {"header": JINA_ST, "fp": "x"},
+                      [{"q": "R5-go-01", "h": "aa", "s": 1.5, "label": "6d"}, {"q": "R5-go-02", "h": "bb", "s": -0.25}])
+>       assert read_scores(jina, JINA_ST) == {("R5-go-01", "aa"): 1.5, ("R5-go-02", "bb"): -0.25}
+E       AssertionError: assert {} == {('R5-go-01',... 'bb'): -0.25}
+E         
+E         Right contains 2 more items:
+E         {('R5-go-01', 'aa'): 1.5, ('R5-go-02', 'bb'): -0.25}
+E         Use -v to get more diff
+
+test_speed.py:117: AssertionError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_middle_cache_with_same_settings_is_read_both_formats
+1 failed, 17 deselected in 0.02s
+exit 1

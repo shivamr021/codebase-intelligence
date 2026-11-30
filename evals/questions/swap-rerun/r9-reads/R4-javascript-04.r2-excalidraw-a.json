@@ -1,0 +1,22 @@
+{
+ "id": "R4-javascript-04",
+ "reader": "r2-excalidraw-a",
+ "packet": {
+  "stem": "Which fonts are preloaded in the built HTML to avoid a font swap on start?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "scripts/woff2/woff2-vite-plugins.js:77-92",
+   "scripts/woff2/woff2-vite-plugins.js:77-106"
+  ]
+ },
+ "answers": {
+  "scripts/woff2/woff2-vite-plugins.js:77-92": false,
+  "scripts/woff2/woff2-vite-plugins.js:77-106": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "scripts/woff2/woff2-vite-plugins.js"
+ ]
+}

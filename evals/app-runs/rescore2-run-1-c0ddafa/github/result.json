@@ -1,0 +1,126 @@
+{
+ "set": "github",
+ "repos": [
+  "chartjs",
+  "excalidraw"
+ ],
+ "totals": [
+  14,
+  16
+ ],
+ "questions": {
+  "R7-javascript-01": {
+   "set": "github",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-javascript-02": {
+   "set": "github",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-javascript-03": {
+   "set": "github",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-javascript-04": {
+   "set": "github",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-javascript-05": {
+   "set": "github",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-javascript-06": {
+   "set": "github",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-javascript-07": {
+   "set": "github",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-javascript-08": {
+   "set": "github",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-javascript-09": {
+   "set": "github",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R7-javascript-10": {
+   "set": "github",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-tsx-03": {
+   "set": "github",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 4,
+   "depth": 5
+  },
+  "R7-tsx-05": {
+   "set": "github",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-tsx-06": {
+   "set": "github",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-tsx-07": {
+   "set": "github",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-tsx-08": {
+   "set": "github",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R7-tsx-10": {
+   "set": "github",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  }
+ },
+ "rule": "score_r10.score_row: collapse_top K=5 + strict span_hit"
+}

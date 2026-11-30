@@ -1,0 +1,20 @@
+{
+ "id": "R5-tsx-09",
+ "reader": "r2-excalidraw-c",
+ "packet": {
+  "stem": "When an arrow bound at both ends is flipped horizontally, what happens to its start and end heads?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/actions/actionFlip.ts:128-131"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/actions/actionFlip.ts:128-131": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/excalidraw/actions/actionFlip.ts"
+ ]
+}

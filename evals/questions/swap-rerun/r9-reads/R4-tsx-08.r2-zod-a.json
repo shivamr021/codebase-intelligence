@@ -1,0 +1,23 @@
+{
+ "id": "R4-tsx-08",
+ "reader": "r2-zod-a",
+ "packet": {
+  "stem": "Which image is shown next to the project name in the generated social preview card?",
+  "repo": "zod",
+  "pin": "e32e08836e451e26f53f5ff6efe4fb92b07a47ad",
+  "candidates": [
+   "packages/docs/app/og.png/route.tsx:81-89",
+   "packages/docs/pages/api/_og.tsx:100-108"
+  ]
+ },
+ "answers": {
+  "packages/docs/app/og.png/route.tsx:81-89": true,
+  "packages/docs/pages/api/_og.tsx:100-108": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "packages/docs/app/og.png/route.tsx",
+  "packages/docs/pages/api/_og.tsx"
+ ]
+}

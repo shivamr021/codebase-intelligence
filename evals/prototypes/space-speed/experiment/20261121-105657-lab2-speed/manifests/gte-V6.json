@@ -1,0 +1,65 @@
+{
+ "arms": {
+  "V0": {
+   "weights_runtime": {
+    "text": "fp32 pinned weights, model's own runtime (jina fastembed/ORT; gte torch)"
+   },
+   "dtype": {
+    "text": "float32"
+   },
+   "max_length": {
+    "text": "model default (jina 1024, gte 8192)"
+   },
+   "batch_order": {
+    "text": "pool order"
+   },
+   "pool_k": {
+    "text": "50 reranked"
+   },
+   "threads": {
+    "text": "per layout (8 | 2 | 2)"
+   },
+   "batch": {
+    "text": "4"
+   },
+   "sample": {
+    "text": "data/sample-timing-<model>.json + dev / dev500"
+   },
+   "code": {
+    "text": "jobs.py build(); shared/rerank.py, rerankers/scoring.py"
+   }
+  },
+  "V6": {
+   "weights_runtime": {
+    "text": "fp32 pinned weights, model's own runtime (jina fastembed/ORT; gte torch)"
+   },
+   "dtype": {
+    "text": "float32"
+   },
+   "max_length": {
+    "text": "model default (jina 1024, gte 8192)"
+   },
+   "batch_order": {
+    "text": "pool order"
+   },
+   "pool_k": {
+    "text": "top 30 reranked, 31-50 dropped"
+   },
+   "threads": {
+    "text": "per layout (8 | 2 | 2)"
+   },
+   "batch": {
+    "text": "4"
+   },
+   "sample": {
+    "text": "data/sample-timing-<model>.json + dev / dev500"
+   },
+   "code": {
+    "text": "jobs.py build(); shared/rerank.py, rerankers/scoring.py"
+   }
+  }
+ },
+ "allowed_diff": [
+  "pool_k"
+ ]
+}

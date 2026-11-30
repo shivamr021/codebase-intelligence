@@ -1,0 +1,56 @@
+{
+ "6d": {
+  "questions_differing_top10": 0,
+  "metric_fields_differing": 0,
+  "network_calls": [
+   0,
+   0
+  ],
+  "match": true
+ },
+ "l1": {
+  "questions_differing_top10": 0,
+  "metric_fields_differing": 0,
+  "network_calls": [
+   0,
+   0
+  ],
+  "match": true
+ },
+ "l2": {
+  "questions_differing_top10": 0,
+  "metric_fields_differing": 0,
+  "network_calls": [
+   0,
+   0
+  ],
+  "match": true
+ },
+ "t1": {
+  "questions_differing_top10": 0,
+  "metric_fields_differing": 0,
+  "network_calls": [
+   0,
+   0
+  ],
+  "match": true
+ },
+ "s1": {
+  "questions_differing_top10": 0,
+  "metric_fields_differing": 0,
+  "network_calls": [
+   0,
+   0
+  ],
+  "match": true
+ },
+ "s1-gb": {
+  "questions_differing_top10": 0,
+  "metric_fields_differing": 0,
+  "network_calls": [
+   0,
+   0
+  ],
+  "match": true
+ }
+}

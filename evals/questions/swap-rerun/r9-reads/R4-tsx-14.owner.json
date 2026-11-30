@@ -1,0 +1,18 @@
+{
+ "id": "R4-tsx-14",
+ "reader": "owner",
+ "packet": {
+  "stem": "What does the table-of-contents scroll effect clean up when it unmounts, and when does it re-run?",
+  "repo": "zod",
+  "pin": "e32e08836e451e26f53f5ff6efe4fb92b07a47ad",
+  "candidates": [
+   "packages/docs/components/blog-toc.tsx:73-78"
+  ]
+ },
+ "answers": {
+  "packages/docs/components/blog-toc.tsx:73-78": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": []
+}

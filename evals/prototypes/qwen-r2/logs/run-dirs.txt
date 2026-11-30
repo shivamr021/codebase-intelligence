@@ -1,0 +1,6 @@
+/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-105529-p4-lab2-qwen-speed
+RESULT {"created": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-105529-p4-lab2-qwen-speed"}
+/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-115318-p4-lab2-qwen-trial
+/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-115318-p4-lab2-qwen-drill
+/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-115325-p4-lab2-qwen-6d-g
+/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-124941-p4-lab2-qwen-6d-g-run2full

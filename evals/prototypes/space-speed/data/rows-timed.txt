@@ -1,0 +1,12 @@
+jina V0 ../.venv-app/bin/python
+gte V0 ../rerankers/.venv/bin/python
+jina V1 ../.venv-app/bin/python
+gte V1 ../rerankers/.venv/bin/python
+jina V2 ../.venv-app/bin/python
+gte V2 .venv/bin/python
+gte V3 ../rerankers/.venv/bin/python
+jina V4-512 ../.venv-app/bin/python
+gte V4-512 ../rerankers/.venv/bin/python
+gte V4-1024 ../rerankers/.venv/bin/python
+gte V0 ../rerankers/.venv/bin/python AVX2
+gte V3 ../rerankers/.venv/bin/python AVX2

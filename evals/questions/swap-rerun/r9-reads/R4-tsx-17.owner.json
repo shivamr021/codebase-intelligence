@@ -1,0 +1,18 @@
+{
+ "id": "R4-tsx-17",
+ "reader": "owner",
+ "packet": {
+  "stem": "Which keyboard shortcut opens the canvas search in the sidebar?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/actions/actionToggleSearchMenu.ts:57-57"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/actions/actionToggleSearchMenu.ts:57-57": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": []
+}

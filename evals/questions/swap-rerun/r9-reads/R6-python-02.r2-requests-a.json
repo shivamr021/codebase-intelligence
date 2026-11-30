@@ -1,0 +1,22 @@
+{
+ "id": "R6-python-02",
+ "reader": "r2-requests-a",
+ "packet": {
+  "stem": "When a request address has a host but nothing after it, what route gets filled in?",
+  "repo": "requests",
+  "pin": "3c7baaa05ab4",
+  "candidates": [
+   "src/requests/models.py:544-546",
+   "src/requests/models.py:119-121"
+  ]
+ },
+ "answers": {
+  "src/requests/models.py:544-546": true,
+  "src/requests/models.py:119-121": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "src/requests/models.py"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "R7-tsx-04",
+ "reader": "r2-excalidraw-d",
+ "packet": {
+  "stem": "How can I hide the Background color option for type \"freedraw\"? Where is it decided whether the Background option shows?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/components/shapeActionPredicates.ts:64-77",
+   "packages/excalidraw/components/Actions.tsx:172-176",
+   "packages/excalidraw/components/shapeActionPredicates.ts:64-79"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/components/shapeActionPredicates.ts:64-77": true,
+  "packages/excalidraw/components/Actions.tsx:172-176": true,
+  "packages/excalidraw/components/shapeActionPredicates.ts:64-79": true
+ },
+ "extra": [
+  "packages/element/src/comparisons.ts:3-14",
+  "packages/excalidraw/components/shapeActionPredicates.ts:125-129"
+ ],
+ "category": "several",
+ "opened": [
+  "packages/excalidraw/components/shapeActionPredicates.ts",
+  "packages/excalidraw/components/Actions.tsx",
+  "packages/element/src/comparisons.ts",
+  "packages/excalidraw/scene/index.ts"
+ ]
+}

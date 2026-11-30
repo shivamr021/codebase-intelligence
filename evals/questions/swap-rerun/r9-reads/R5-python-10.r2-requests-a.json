@@ -1,0 +1,16 @@
+{
+ "id": "R5-python-10",
+ "reader": "r2-requests-a",
+ "packet": {
+  "stem": "Which helper builds a dummy test server that answers every request with an empty 200 OK?",
+  "repo": "requests",
+  "pin": "3c7baaa05ab4",
+  "candidates": []
+ },
+ "answers": {},
+ "extra": [],
+ "category": "none",
+ "opened": [
+  "src/requests/models.py"
+ ]
+}

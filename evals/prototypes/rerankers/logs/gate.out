@@ -1,0 +1,17 @@
+run 1: bge-gate 6-base == r6-base on dev+held-out, all 50: 160/160
+run 2: bge-gate 6-base == r6-base on dev+held-out, all 50: 160/160
+pools run 1 vs run 2, all 200: 0 differ
+pairs.jsonl: 10000 pairs over 200 questions
+gate: jina cache scores-70ee21e7ff95.jsonl settings {'model_onnx_sha256': '0ef3f7978f7bc52360864d74edc1a0e03d159af770a7767c4d5943496e616012', 'model': 'models--jinaai--jina-reranker-v2-base-multilingual', 'revision': '9cfeff2df7d40d1b78e75e5e9cebec92a99813c9', 'batch': 4, 'mem_pool': 'off', 'threads': 8, 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'max_length': 1024}; 160-question pairs not in it: 0
+gate run 1: re-sorted == saved 6d (all 50): 160/160; dev 99/120, held-out 23/40
+gate run 2: re-sorted == saved 6d (all 50): 160/160; dev 99/120, held-out 23/40
+shared sha256 68a650e79e13de72c727020c2d38e5b7a3914be1d6759798c5f07696a9185920 shared/rerank.py
+shared sha256 f5d09745d27163f630bc59549c013295cc6b6574a55ea15a80e7e69bcfdd4795 shared/retrieval.py
+input sha256 c7f29ed7516489f3d3ad90117903980a2e87fb5cd18306ea674224a58c1d0eb5 /home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r5.json
+input sha256 7a5aee2ba2132b673017fa9c3c593950878224b58cb30c5d354718800962b5eb /home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r6-heldout.json
+input sha256 b85237298afcc0f82c23081699ea86240a63b03df7ac5b742d33321291d095e4 /home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r7-github.json
+input sha256 f8868e262dbb769c481c6bb611255b7b0977973d5b8fa663a6d13b210d201f44 /home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/r4-chunks-line-windows+name.json
+input sha256 0085661be2fc12b6900af82e857e0218ab179336b1b4c2f29908e22a0bfe8008 /home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/r4-chunks-baseline.json
+input sha256 dcc89e6e70abb4b9a48b643f700ad58d028cdd65b18f9195fdce89bb05ee17b5 /home/anshu0312/worktrees/.lane-reports/quality-fix/prototypes/reports/replay-scratch/scores-70ee21e7ff95.jsonl
+GATE PASS
+exit=0

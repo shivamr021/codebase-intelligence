@@ -1,0 +1,24 @@
+| mutation | file | result | tests that turned red |
+|---|---|---|---|
+| torn last line fatal | `scorecache.py` | killed | test_bad_torn_last_line_is_skipped_not_parsed_and_the_next_append_stays_whole |
+| torn tail not cut off | `scorecache.py` | killed | test_bad_torn_last_line_is_skipped_not_parsed_and_the_next_append_stays_whole |
+| settings check off | `scorecache.py` | killed | test_bad_a_cache_written_under_other_settings_is_never_reused |
+| resume re-scores all | `scorecache.py` | killed | test_a_resume_scores_only_the_pairs_the_cache_lacks_in_pair_order |
+| fixes bar 5 | `keeprule.py` | killed | test_edge_run_one_passes_and_run_two_fails_keeps_6d, test_edge_five_fixes_in_three_languages_keeps_6d |
+| languages bar 2 | `keeprule.py` | killed | test_edge_six_fixes_in_only_two_languages_keeps_6d |
+| losses ignored | `keeprule.py` | killed | test_edge_nine_fixes_with_one_loss_keeps_6d |
+| run 1 only | `keeprule.py` | killed | test_edge_run_one_passes_and_run_two_fails_keeps_6d |
+| fixes and losses swapped | `keeprule.py` | killed | test_six_fixes_in_three_languages_and_no_loss_in_both_runs_keeps_the_arm, test_edge_six_fixes_in_only_two_languages_keeps_6d, test_edge_run_one_passes_and_run_two_fails_keeps_6d, test_edge_five_fixes_in_three_languages_keeps_6d |
+| match tol 1e-3 | `keeprule.py` | killed | test_run_two_matches_only_when_every_rescored_pair_is_within_1e_4 |
+| match uses min diff | `keeprule.py` | killed | test_run_two_matches_only_when_every_rescored_pair_is_within_1e_4 |
+| re-sort worst first | `evallane.py` | killed | test_pool_is_resorted_best_score_first_and_ties_keep_the_pool_order, test_bad_a_hit_count_that_marks_every_query_a_hit_turns_red |
+| hit cut at 6 | `evallane.py` | killed | test_bad_a_hit_count_that_marks_every_query_a_hit_turns_red |
+| every query a hit | `evallane.py` | killed | test_bad_a_hit_count_that_marks_every_query_a_hit_turns_red |
+| yes and no swapped | `scoring.py` | killed | test_score_is_the_yes_probability_over_yes_and_no_at_the_last_position |
+| first position read | `scoring.py` | killed | test_score_is_the_yes_probability_over_yes_and_no_at_the_last_position |
+| prompt lines joined | `scoring.py` | killed | test_prompt_follows_the_card_template_with_the_fixed_code_instruction |
+| gte cut at 512 | `scoring.py` | killed | test_scores_are_the_raw_logits_in_input_order_from_query_first_pairs_in_batches |
+| gte pair reversed | `scoring.py` | killed | test_scores_are_the_raw_logits_in_input_order_from_query_first_pairs_in_batches |
+| gte sigmoid | `scoring.py` | killed | test_scores_are_the_raw_logits_in_input_order_from_query_first_pairs_in_batches |
+survived or skipped: 0
+exit=0

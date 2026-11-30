@@ -1,0 +1,23 @@
+{
+ "id": "R4-javascript-03",
+ "reader": "r2-chartjs-a",
+ "packet": {
+  "stem": "Where does an axis take its id and type from when it is created?",
+  "repo": "chartjs",
+  "pin": "56682e54a082bc7a83d4e3c04f779ef0e0021a4f",
+  "candidates": [
+   "src/core/core.controller.js:344-361",
+   "src/core/core.scale.js:174-177"
+  ]
+ },
+ "answers": {
+  "src/core/core.controller.js:344-361": true,
+  "src/core/core.scale.js:174-177": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "src/core/core.controller.js",
+  "src/core/core.scale.js"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "R4-python-11",
+ "reader": "r2-flask-a",
+ "packet": {
+  "stem": "When an app context is popped, which teardown callbacks run and in what order?",
+  "repo": "flask",
+  "pin": "49943b5a9441",
+  "candidates": [
+   "src/flask/ctx.py:271-273",
+   "src/flask/ctx.py:488-496"
+  ]
+ },
+ "answers": {
+  "src/flask/ctx.py:271-273": true,
+  "src/flask/ctx.py:488-496": true
+ },
+ "extra": [
+  "src/flask/app.py:1496-1505",
+  "src/flask/app.py:1531-1535"
+ ],
+ "category": "several",
+ "opened": [
+  "src/flask/ctx.py",
+  "src/flask/app.py",
+  "src/flask/sansio/app.py"
+ ]
+}

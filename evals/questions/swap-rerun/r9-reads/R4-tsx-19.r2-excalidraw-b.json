@@ -1,0 +1,22 @@
+{
+ "id": "R4-tsx-19",
+ "reader": "r2-excalidraw-b",
+ "packet": {
+  "stem": "What error is thrown when verifying the token for the iframe export fails?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "excalidraw-app/ExcalidrawPlusIframeExport.tsx:173-176",
+   "excalidraw-app/ExcalidrawPlusIframeExport.tsx:147-150"
+  ]
+ },
+ "answers": {
+  "excalidraw-app/ExcalidrawPlusIframeExport.tsx:173-176": true,
+  "excalidraw-app/ExcalidrawPlusIframeExport.tsx:147-150": false
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "excalidraw-app/ExcalidrawPlusIframeExport.tsx"
+ ]
+}

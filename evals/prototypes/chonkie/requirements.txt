@@ -1,0 +1,7 @@
+chonkie[code]
+tokenizers
+tree-sitter
+tree-sitter-python
+rich
+pytest
+tree-sitter-language-pack

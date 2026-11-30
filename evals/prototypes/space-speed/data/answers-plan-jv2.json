@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "model": "jina",
+   "variant": "V0",
+   "kind": "v0",
+   "dev": 99,
+   "fixes": [],
+   "losses": [],
+   "dev500_max_abs_diff_vs_v0": 0.0,
+   "rescored_pairs": 0
+  },
+  {
+   "model": "jina",
+   "variant": "V2",
+   "kind": "full",
+   "dev": 97,
+   "fixes": [
+    "R5-javascript-08"
+   ],
+   "losses": [
+    "R4-javascript-17",
+    "R4-typescript-12",
+    "R5-typescript-08"
+   ],
+   "dev500_max_abs_diff_vs_v0": 1.0060413256287575,
+   "rescored_pairs": 6000,
+   "run2": {
+    "pairs": 500,
+    "max_abs_diff": 0.4179234728217125,
+    "match": false,
+    "file": "../shared/data/runs/20261121-163449-p4-lab2-speed-jina-V2/scores-run2-dev500.jsonl"
+   }
+  }
+ ],
+ "fixes_losses_detail": {
+  "V0@jina": [
+   [],
+   []
+  ],
+  "V2@jina": [
+   [
+    "R5-javascript-08"
+   ],
+   [
+    "R4-javascript-17",
+    "R4-typescript-12",
+    "R5-typescript-08"
+   ]
+  ]
+ }
+}

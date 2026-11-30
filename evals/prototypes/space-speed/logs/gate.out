@@ -1,0 +1,6 @@
+gate jina: 50 pairs max_abs_diff 0 flat False -> PASS
+gate gte: 50 pairs max_abs_diff 1.43e-06 flat False -> PASS
+resort jina: lane order == 6d path order 120/120; dev 99/120 (saved 99)
+resort gte: lane order == 6d path order 120/120; dev 101/120 (saved 101)
+GATE PASS
+exit 0

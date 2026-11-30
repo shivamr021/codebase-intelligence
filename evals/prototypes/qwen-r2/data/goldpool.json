@@ -1,0 +1,846 @@
+{
+ "rows": [
+  {
+   "q": "R4-python-01",
+   "language": "python",
+   "rank_6base": 3,
+   "rank_6d": 3,
+   "margin_to_5": -2
+  },
+  {
+   "q": "R4-python-02",
+   "language": "python",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-python-03",
+   "language": "python",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-python-04",
+   "language": "python",
+   "rank_6base": 3,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R4-python-05",
+   "language": "python",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-python-06",
+   "language": "python",
+   "rank_6base": 2,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R4-python-07",
+   "language": "python",
+   "rank_6base": 5,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-python-08",
+   "language": "python",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-python-09",
+   "language": "python",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-python-10",
+   "language": "python",
+   "rank_6base": 3,
+   "rank_6d": 5,
+   "margin_to_5": 0
+  },
+  {
+   "q": "R4-python-11",
+   "language": "python",
+   "rank_6base": 3,
+   "rank_6d": 4,
+   "margin_to_5": -1
+  },
+  {
+   "q": "R4-python-12",
+   "language": "python",
+   "rank_6base": 19,
+   "rank_6d": 3,
+   "margin_to_5": -2
+  },
+  {
+   "q": "R4-python-13",
+   "language": "python",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-python-14",
+   "language": "python",
+   "rank_6base": null,
+   "rank_6d": null,
+   "margin_to_5": null
+  },
+  {
+   "q": "R4-python-15",
+   "language": "python",
+   "rank_6base": 4,
+   "rank_6d": 7,
+   "margin_to_5": 2
+  },
+  {
+   "q": "R4-python-16",
+   "language": "python",
+   "rank_6base": 2,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R4-python-17",
+   "language": "python",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-python-18",
+   "language": "python",
+   "rank_6base": 3,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-python-19",
+   "language": "python",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-python-20",
+   "language": "python",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-01",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-02",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R4-javascript-03",
+   "language": "javascript",
+   "rank_6base": null,
+   "rank_6d": null,
+   "margin_to_5": null
+  },
+  {
+   "q": "R4-javascript-04",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-05",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-06",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-07",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-08",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-09",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-10",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-11",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-12",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-13",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-14",
+   "language": "javascript",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-15",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-16",
+   "language": "javascript",
+   "rank_6base": null,
+   "rank_6d": null,
+   "margin_to_5": null
+  },
+  {
+   "q": "R4-javascript-17",
+   "language": "javascript",
+   "rank_6base": 6,
+   "rank_6d": 4,
+   "margin_to_5": -1
+  },
+  {
+   "q": "R4-javascript-18",
+   "language": "javascript",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-19",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-javascript-20",
+   "language": "javascript",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-01",
+   "language": "typescript",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-02",
+   "language": "typescript",
+   "rank_6base": 3,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-03",
+   "language": "typescript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-04",
+   "language": "typescript",
+   "rank_6base": 2,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R4-typescript-05",
+   "language": "typescript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-06",
+   "language": "typescript",
+   "rank_6base": 9,
+   "rank_6d": 5,
+   "margin_to_5": 0
+  },
+  {
+   "q": "R4-typescript-07",
+   "language": "typescript",
+   "rank_6base": 5,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-08",
+   "language": "typescript",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-09",
+   "language": "typescript",
+   "rank_6base": null,
+   "rank_6d": null,
+   "margin_to_5": null
+  },
+  {
+   "q": "R4-typescript-10",
+   "language": "typescript",
+   "rank_6base": 41,
+   "rank_6d": 13,
+   "margin_to_5": 8
+  },
+  {
+   "q": "R4-typescript-11",
+   "language": "typescript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-12",
+   "language": "typescript",
+   "rank_6base": 1,
+   "rank_6d": 3,
+   "margin_to_5": -2
+  },
+  {
+   "q": "R4-typescript-13",
+   "language": "typescript",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-14",
+   "language": "typescript",
+   "rank_6base": 6,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-15",
+   "language": "typescript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-16",
+   "language": "typescript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-17",
+   "language": "typescript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-18",
+   "language": "typescript",
+   "rank_6base": null,
+   "rank_6d": null,
+   "margin_to_5": null
+  },
+  {
+   "q": "R4-typescript-19",
+   "language": "typescript",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-typescript-20",
+   "language": "typescript",
+   "rank_6base": 7,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R4-tsx-01",
+   "language": "tsx",
+   "rank_6base": 3,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-tsx-02",
+   "language": "tsx",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-tsx-03",
+   "language": "tsx",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-tsx-04",
+   "language": "tsx",
+   "rank_6base": 25,
+   "rank_6d": 6,
+   "margin_to_5": 1
+  },
+  {
+   "q": "R4-tsx-05",
+   "language": "tsx",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-tsx-06",
+   "language": "tsx",
+   "rank_6base": 3,
+   "rank_6d": 3,
+   "margin_to_5": -2
+  },
+  {
+   "q": "R4-tsx-07",
+   "language": "tsx",
+   "rank_6base": 24,
+   "rank_6d": 9,
+   "margin_to_5": 4
+  },
+  {
+   "q": "R4-tsx-08",
+   "language": "tsx",
+   "rank_6base": 3,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-tsx-09",
+   "language": "tsx",
+   "rank_6base": 25,
+   "rank_6d": 6,
+   "margin_to_5": 1
+  },
+  {
+   "q": "R4-tsx-10",
+   "language": "tsx",
+   "rank_6base": 43,
+   "rank_6d": 30,
+   "margin_to_5": 25
+  },
+  {
+   "q": "R4-tsx-11",
+   "language": "tsx",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-tsx-12",
+   "language": "tsx",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-tsx-13",
+   "language": "tsx",
+   "rank_6base": 6,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-tsx-14",
+   "language": "tsx",
+   "rank_6base": 35,
+   "rank_6d": 32,
+   "margin_to_5": 27
+  },
+  {
+   "q": "R4-tsx-15",
+   "language": "tsx",
+   "rank_6base": 10,
+   "rank_6d": 3,
+   "margin_to_5": -2
+  },
+  {
+   "q": "R4-tsx-16",
+   "language": "tsx",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-tsx-17",
+   "language": "tsx",
+   "rank_6base": 5,
+   "rank_6d": 4,
+   "margin_to_5": -1
+  },
+  {
+   "q": "R4-tsx-18",
+   "language": "tsx",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R4-tsx-19",
+   "language": "tsx",
+   "rank_6base": 1,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R4-tsx-20",
+   "language": "tsx",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-python-01",
+   "language": "python",
+   "rank_6base": 9,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R5-python-02",
+   "language": "python",
+   "rank_6base": 9,
+   "rank_6d": 6,
+   "margin_to_5": 1
+  },
+  {
+   "q": "R5-python-03",
+   "language": "python",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-python-04",
+   "language": "python",
+   "rank_6base": 24,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-python-05",
+   "language": "python",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-python-06",
+   "language": "python",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-python-07",
+   "language": "python",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-python-08",
+   "language": "python",
+   "rank_6base": 5,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R5-python-09",
+   "language": "python",
+   "rank_6base": 1,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R5-python-10",
+   "language": "python",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-javascript-01",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-javascript-02",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-javascript-03",
+   "language": "javascript",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-javascript-04",
+   "language": "javascript",
+   "rank_6base": 15,
+   "rank_6d": 25,
+   "margin_to_5": 20
+  },
+  {
+   "q": "R5-javascript-05",
+   "language": "javascript",
+   "rank_6base": 2,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R5-javascript-06",
+   "language": "javascript",
+   "rank_6base": 13,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R5-javascript-07",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R5-javascript-08",
+   "language": "javascript",
+   "rank_6base": 2,
+   "rank_6d": 6,
+   "margin_to_5": 1
+  },
+  {
+   "q": "R5-javascript-09",
+   "language": "javascript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-javascript-10",
+   "language": "javascript",
+   "rank_6base": 2,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R5-typescript-01",
+   "language": "typescript",
+   "rank_6base": null,
+   "rank_6d": null,
+   "margin_to_5": null
+  },
+  {
+   "q": "R5-typescript-02",
+   "language": "typescript",
+   "rank_6base": 7,
+   "rank_6d": 2,
+   "margin_to_5": -3
+  },
+  {
+   "q": "R5-typescript-03",
+   "language": "typescript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-typescript-04",
+   "language": "typescript",
+   "rank_6base": 2,
+   "rank_6d": 5,
+   "margin_to_5": 0
+  },
+  {
+   "q": "R5-typescript-05",
+   "language": "typescript",
+   "rank_6base": 17,
+   "rank_6d": 4,
+   "margin_to_5": -1
+  },
+  {
+   "q": "R5-typescript-06",
+   "language": "typescript",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-typescript-07",
+   "language": "typescript",
+   "rank_6base": null,
+   "rank_6d": null,
+   "margin_to_5": null
+  },
+  {
+   "q": "R5-typescript-08",
+   "language": "typescript",
+   "rank_6base": 13,
+   "rank_6d": 4,
+   "margin_to_5": -1
+  },
+  {
+   "q": "R5-typescript-09",
+   "language": "typescript",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-typescript-10",
+   "language": "typescript",
+   "rank_6base": null,
+   "rank_6d": null,
+   "margin_to_5": null
+  },
+  {
+   "q": "R5-tsx-01",
+   "language": "tsx",
+   "rank_6base": null,
+   "rank_6d": null,
+   "margin_to_5": null
+  },
+  {
+   "q": "R5-tsx-02",
+   "language": "tsx",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-tsx-03",
+   "language": "tsx",
+   "rank_6base": null,
+   "rank_6d": null,
+   "margin_to_5": null
+  },
+  {
+   "q": "R5-tsx-04",
+   "language": "tsx",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-tsx-05",
+   "language": "tsx",
+   "rank_6base": 3,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-tsx-06",
+   "language": "tsx",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-tsx-07",
+   "language": "tsx",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-tsx-08",
+   "language": "tsx",
+   "rank_6base": 2,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  },
+  {
+   "q": "R5-tsx-09",
+   "language": "tsx",
+   "rank_6base": null,
+   "rank_6d": null,
+   "margin_to_5": null
+  },
+  {
+   "q": "R5-tsx-10",
+   "language": "tsx",
+   "rank_6base": 1,
+   "rank_6d": 1,
+   "margin_to_5": -4
+  }
+ ],
+ "misses": 21,
+ "fix_cap": 10
+}

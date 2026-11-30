@@ -1,0 +1,30 @@
+{
+ "id": "R7-typescript-09",
+ "reader": "r2-zod-b",
+ "packet": {
+  "stem": "When one of the base object fields fails, it prevents superrefine from being triggered. Is there something like a `when` method? What options decide when a refinement runs?",
+  "repo": "zod",
+  "pin": "e32e08836e451e26f53f5ff6efe4fb92b07a47ad",
+  "candidates": [
+   "packages/zod/src/v4/core/checks.ts:14-17",
+   "packages/zod/src/v4/core/api.ts:1702-1705"
+  ]
+ },
+ "answers": {
+  "packages/zod/src/v4/core/checks.ts:14-17": true,
+  "packages/zod/src/v4/core/api.ts:1702-1705": true
+ },
+ "extra": [
+  "packages/zod/src/v4/core/schemas.ts:243-249"
+ ],
+ "category": "several",
+ "opened": [
+  "packages/zod/src/v4/core/checks.ts",
+  "packages/zod/src/v4/core/api.ts",
+  "packages/zod/src/v4/core/schemas.ts",
+  "packages/zod/src/v4/classic/schemas.ts",
+  "packages/zod/src/v4/core/compile.ts",
+  "packages/zod/src/v4/core/util.ts",
+  "packages/zod/src/v4/mini/"
+ ]
+}

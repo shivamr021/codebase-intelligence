@@ -1,0 +1,28 @@
+{
+ "id": "R7-tsx-09",
+ "reader": "r2-excalidraw-d",
+ "packet": {
+  "stem": "When integrating Excalidraw, what options are there to hide/replace existing toolbars or control what each option does?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/index.tsx:127-136",
+   "packages/excalidraw/types.ts:1181-1212"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/index.tsx:127-136": false,
+  "packages/excalidraw/types.ts:1181-1212": true
+ },
+ "extra": [
+  "packages/excalidraw/types.ts:1005-1030",
+  "packages/excalidraw/types.ts:803-832"
+ ],
+ "category": "several",
+ "opened": [
+  "packages/excalidraw/index.tsx",
+  "packages/excalidraw/types.ts",
+  "packages/common/src/constants.ts",
+  "packages/excalidraw/components/App.tsx"
+ ]
+}

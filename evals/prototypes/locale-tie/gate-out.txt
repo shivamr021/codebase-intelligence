@@ -1,0 +1,3 @@
+{"torn_old": null, "pool_rebuild_mismatch": 0, "resort_vs_saved_6d_mismatch": {"dev": 0, "heldout": 0}, "resorted_matches": 160, "strict_hit5": {"dev": 99, "heldout": 23}}
+GATE PASS
+exit 0

@@ -1,0 +1,147 @@
+{
+ "set": "heldout",
+ "repos": [
+  "chartjs",
+  "excalidraw"
+ ],
+ "totals": [
+  18,
+  19
+ ],
+ "questions": {
+  "R6-javascript-01": {
+   "set": "heldout",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-javascript-02": {
+   "set": "heldout",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 3,
+   "depth": 5
+  },
+  "R6-javascript-03": {
+   "set": "heldout",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-javascript-04": {
+   "set": "heldout",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-javascript-05": {
+   "set": "heldout",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-javascript-07": {
+   "set": "heldout",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-javascript-08": {
+   "set": "heldout",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-javascript-09": {
+   "set": "heldout",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R6-javascript-10": {
+   "set": "heldout",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-typescript-02": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-typescript-04": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-typescript-06": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R6-typescript-10": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-tsx-01": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-tsx-03": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R6-tsx-06": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-tsx-07": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-tsx-09": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-tsx-10": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  }
+ },
+ "rule": "score_r10.score_row: collapse_top K=5 + strict span_hit"
+}

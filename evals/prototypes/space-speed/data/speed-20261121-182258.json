@@ -1,0 +1,242 @@
+[
+ {
+  "s_per_query": [
+   2.601833333333333,
+   2.573083333333333
+  ],
+  "ratio": 1.0111733652880786,
+  "marks": [],
+  "peak_rss_mb": 1317,
+  "model": "gte",
+  "variant": "V1+V3",
+  "layout": "0-7",
+  "s_per_pair": [
+   0.05203666666666666,
+   0.051461666666666656
+  ],
+  "busy": [
+   3.12,
+   3.52
+  ],
+  "pressure": [
+   0.0,
+   0.0
+  ],
+  "lock_wait_s": [
+   93.5,
+   75.8
+  ],
+  "load_s": [
+   2.87,
+   2.98
+  ],
+  "cpus": [
+   "0-7",
+   "0-7"
+  ],
+  "files": [
+   "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-182258-p4-lab2-speed-gte-V1+V3/timing/0-7-t1.json",
+   "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-182258-p4-lab2-speed-gte-V1+V3/timing/0-7-t2.json"
+  ]
+ },
+ {
+  "s_per_query": [
+   8.6675,
+   8.76525
+  ],
+  "ratio": 1.0112777617536775,
+  "marks": [],
+  "peak_rss_mb": 1316,
+  "model": "gte",
+  "variant": "V1+V3",
+  "layout": "0_1",
+  "s_per_pair": [
+   0.17335,
+   0.175305
+  ],
+  "busy": [
+   2.58,
+   9.37
+  ],
+  "pressure": [
+   0.0,
+   0.0
+  ],
+  "lock_wait_s": [
+   0.1,
+   0.1
+  ],
+  "load_s": [
+   2.89,
+   2.94
+  ],
+  "cpus": [
+   "0-1",
+   "0-1"
+  ],
+  "files": [
+   "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-182258-p4-lab2-speed-gte-V1+V3/timing/0_1-t1.json",
+   "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-182258-p4-lab2-speed-gte-V1+V3/timing/0_1-t2.json"
+  ]
+ },
+ {
+  "s_per_query": [
+   14.772833333333333,
+   14.976166666666666
+  ],
+  "ratio": 1.0137640037456142,
+  "marks": [],
+  "peak_rss_mb": 1316,
+  "model": "gte",
+  "variant": "V1+V3",
+  "layout": "0_16",
+  "s_per_pair": [
+   0.29545666666666665,
+   0.2995233333333333
+  ],
+  "busy": [
+   4.2,
+   5.14
+  ],
+  "pressure": [
+   0.0,
+   0.0
+  ],
+  "lock_wait_s": [
+   0.1,
+   0.1
+  ],
+  "load_s": [
+   2.98,
+   2.94
+  ],
+  "cpus": [
+   "0,16",
+   "0,16"
+  ],
+  "files": [
+   "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-182258-p4-lab2-speed-gte-V1+V3/timing/0_16-t1.json",
+   "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-182258-p4-lab2-speed-gte-V1+V3/timing/0_16-t2.json"
+  ]
+ },
+ {
+  "s_per_query": [
+   4.898333333333333,
+   5.030416666666667
+  ],
+  "ratio": 1.026964954066009,
+  "marks": [],
+  "peak_rss_mb": 1405,
+  "model": "jina",
+  "variant": "V2",
+  "layout": "0-7",
+  "s_per_pair": [
+   0.09796666666666667,
+   0.10060833333333336
+  ],
+  "busy": [
+   2.97,
+   5.48
+  ],
+  "pressure": [
+   0.0,
+   0.14
+  ],
+  "lock_wait_s": [
+   24.4,
+   22.8
+  ],
+  "load_s": [
+   0.97,
+   0.95
+  ],
+  "cpus": [
+   "0-7",
+   "0-7"
+  ],
+  "files": [
+   "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-182258-p4-lab2-speed-jina-V2/timing/0-7-t1.json",
+   "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-182258-p4-lab2-speed-jina-V2/timing/0-7-t2.json"
+  ]
+ },
+ {
+  "s_per_query": [
+   7.4602499999999985,
+   7.396583333333333
+  ],
+  "ratio": 1.0086075778230938,
+  "marks": [],
+  "peak_rss_mb": 1405,
+  "model": "jina",
+  "variant": "V2",
+  "layout": "0_1",
+  "s_per_pair": [
+   0.14920499999999998,
+   0.14793166666666666
+  ],
+  "busy": [
+   2.79,
+   2.41
+  ],
+  "pressure": [
+   0.0,
+   0.0
+  ],
+  "lock_wait_s": [
+   0.1,
+   0.1
+  ],
+  "load_s": [
+   0.94,
+   0.88
+  ],
+  "cpus": [
+   "0-1",
+   "0-1"
+  ],
+  "files": [
+   "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-182258-p4-lab2-speed-jina-V2/timing/0_1-t1.json",
+   "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-182258-p4-lab2-speed-jina-V2/timing/0_1-t2.json"
+  ]
+ },
+ {
+  "s_per_query": [
+   10.591833333333334,
+   10.59075
+  ],
+  "ratio": 1.0001022905208161,
+  "marks": [],
+  "peak_rss_mb": 1424,
+  "model": "jina",
+  "variant": "V2",
+  "layout": "0_16",
+  "s_per_pair": [
+   0.21183666666666667,
+   0.211815
+  ],
+  "busy": [
+   5.02,
+   4.33
+  ],
+  "pressure": [
+   0.0,
+   0.0
+  ],
+  "lock_wait_s": [
+   0.1,
+   0.1
+  ],
+  "load_s": [
+   0.9,
+   0.9
+  ],
+  "cpus": [
+   "0,16",
+   "0,16"
+  ],
+  "files": [
+   "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-182258-p4-lab2-speed-jina-V2/timing/0_16-t1.json",
+   "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261121-182258-p4-lab2-speed-jina-V2/timing/0_16-t2.json"
+  ]
+ }
+]

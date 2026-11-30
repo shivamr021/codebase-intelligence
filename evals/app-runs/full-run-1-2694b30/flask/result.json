@@ -1,0 +1,245 @@
+{
+ "repo": "flask",
+ "totals": {
+  "dev": [
+   13,
+   13
+  ],
+  "heldout": [
+   5,
+   5
+  ],
+  "github": [
+   5,
+   5
+  ],
+  "r10": [
+   8,
+   8
+  ],
+  "unseen": [
+   18,
+   18
+  ]
+ },
+ "rule": "score_r10.score_row: collapse_top K=5 + strict span_hit",
+ "questions": {
+  "R4-python-03": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-05": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-07": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-09": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-13": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-15": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-17": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-19": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-01": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-03": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-05": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-07": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-09": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-python-01": {
+   "set": "heldout",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-python-03": {
+   "set": "heldout",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-python-05": {
+   "set": "heldout",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-python-07": {
+   "set": "heldout",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-python-09": {
+   "set": "heldout",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-python-06": {
+   "set": "github",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-python-07": {
+   "set": "github",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-python-08": {
+   "set": "github",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-python-09": {
+   "set": "github",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R7-python-10": {
+   "set": "github",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-01": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-02": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-03": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-04": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-05": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-06": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-07": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-08": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "R6-tsx-08-r9",
+ "reader": "r2-excalidraw-d",
+ "packet": {
+  "stem": "When auto-resize is toggled on a text, what happens to arrows bound to that text?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/actions/actionTextAutoResize.ts:163-173"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/actions/actionTextAutoResize.ts:163-173": true
+ },
+ "extra": [
+  "packages/excalidraw/actions/actionTextAutoResize.ts:85-90"
+ ],
+ "category": "one",
+ "opened": [
+  "packages/excalidraw/actions/actionTextAutoResize.ts"
+ ]
+}

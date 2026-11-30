@@ -1,0 +1,5 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/.venv/lib/python3.11/site-packages/transformers/modeling_attn_mask_utils.py:196: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  inverted_mask = torch.tensor(1.0, dtype=dtype) - expanded_mask
+Weight deduplication check in the ONNX export requires accelerate. Please install accelerate to run it.
+exit 0

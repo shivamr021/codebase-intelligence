@@ -1,0 +1,21 @@
+{
+ "id": "R6-tsx-09",
+ "reader": "r2-excalidraw-d",
+ "packet": {
+  "stem": "What does the size panel show when shapes of different sizes are selected together?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/components/Stats/MultiDimension.tsx:503-504"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/components/Stats/MultiDimension.tsx:503-504": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/excalidraw/components/Stats/MultiDimension.tsx",
+  "packages/excalidraw/components/Stats/index.tsx"
+ ]
+}

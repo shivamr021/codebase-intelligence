@@ -1,0 +1,13 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_middle_v4_cap_picks_only_longer_pieces_and_overlays_their_scores _____
+
+    def test_middle_v4_cap_picks_only_longer_pieces_and_overlays_their_scores():
+>       from variants import cap_rescore_set, overlay
+E       ImportError: cannot import name 'cap_rescore_set' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+
+test_speed.py:173: ImportError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_middle_v4_cap_picks_only_longer_pieces_and_overlays_their_scores
+1 failed, 22 deselected in 0.02s
+exit 1

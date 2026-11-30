@@ -1,0 +1,27 @@
+{
+ "id": "R7-tsx-01",
+ "reader": "r2-excalidraw-d",
+ "packet": {
+  "stem": "Why is Cascadia a hidden font? The only reasonable monospace font has been hidden behind some kind of \"old fonts\" flag.",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/components/FontPicker/FontPickerList.tsx:169-177",
+   "packages/common/src/font-metadata.ts:87-95"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/components/FontPicker/FontPickerList.tsx:169-177": true,
+  "packages/common/src/font-metadata.ts:87-95": true
+ },
+ "extra": [
+  "packages/excalidraw/components/FontPicker/FontPickerList.tsx:139-147"
+ ],
+ "category": "several",
+ "opened": [
+  "packages/excalidraw/components/FontPicker/FontPickerList.tsx",
+  "packages/common/src/font-metadata.ts",
+  "packages/excalidraw/index.tsx",
+  "packages/excalidraw/types.ts"
+ ]
+}

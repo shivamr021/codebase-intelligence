@@ -1,0 +1,18 @@
+{
+ "id": "R6-tsx-02",
+ "reader": "owner",
+ "packet": {
+  "stem": "Can a user move a shape that has been made unmovable by dragging it?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/components/App.tsx:6055-6060"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/components/App.tsx:6055-6060": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": []
+}

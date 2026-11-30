@@ -1,0 +1,28 @@
+CAUGHT | marks.py | NOISY at exactly 1.15 | test_edge_ratio_noisy_cut_at_1_15
+CAUGHT | marks.py | wrong NOISY constant | test_edge_ratio_noisy_cut_at_1_15
+CAUGHT | marks.py | reads the `full` pressure line | test_edge_pressure_void_load_cut_at_5
+CAUGHT | marks.py | VOID-LOAD at exactly 5 | test_edge_pressure_void_load_cut_at_5
+CAUGHT | marks.py | lock held by any process counts | test_bad_timing_without_lock_is_refused
+CAUGHT | marks.py | lock device ignored | test_bad_timing_without_lock_is_refused
+CAUGHT | marks.py | iowait counted as busy | test_middle_busy_percent_of_timed_cpus_only
+CAUGHT | marks.py | lower peak RSS kept | test_middle_speed_row_from_two_timings
+CAUGHT | marks.py | s/pair reported as s/query | test_middle_speed_row_from_two_timings
+CAUGHT | marks.py | wider CPU set accepted | test_middle_timed_step_requires_the_asked_cpu_set
+CAUGHT | marks.py | first mount wins, not the longest | test_middle_lock_device_comes_from_the_mount
+CAUGHT | marks.py | mount prefix not on a folder boundary | test_middle_lock_device_comes_from_the_mount
+CAUGHT | variants.py | V5 re-sorts all 50 | test_edge_top20_keeps_21_to_50_in_fusion_order, test_middle_v6_pool_30_drops_31_to_50
+CAUGHT | variants.py | V6 keeps 31-50 | test_middle_v6_pool_30_drops_31_to_50
+CAUGHT | variants.py | ties broken against fusion order | test_edge_top20_keeps_21_to_50_in_fusion_order
+CAUGHT | variants.py | cache settings never checked | test_bad_cache_with_other_settings_is_never_reused
+CAUGHT | variants.py | constant scorer passes the gate | test_bad_constant_scorer_fails_gate
+CAUGHT | variants.py | gate uses the mean diff | test_middle_gate_passes_within_1e_4_and_reports_max_diff
+CAUGHT | variants.py | V1 scores left in sorted order | test_middle_v1_sorted_batches_return_scores_in_input_order
+CAUGHT | variants.py | V1 sorts longest first | test_middle_v1_sorted_batches_return_scores_in_input_order
+CAUGHT | variants.py | V4 re-scores pieces of exactly the cap | test_middle_v4_cap_picks_only_longer_pieces_and_overlays_their_scores
+CAUGHT | variants.py | fixes counted as losses | test_middle_fixes_and_losses_vs_v0
+CAUGHT | variants.py | ONNX fed inputs the graph lacks | test_middle_v2_onnx_scorer_on_a_real_session
+CAUGHT | variants.py | V4 cap ignored on the ONNX path | test_middle_v2_onnx_scorer_on_a_real_session
+CAUGHT | variants.py | V3 runs fp32 | test_middle_v3_bf16_scores_differ_slightly_from_fp32
+CAUGHT | sample.py | sample not grouped by question | test_edge_band_sample_equal_per_band_grouped_by_question
+CAUGHT | sample.py | whole questions, not equal per band | test_edge_band_sample_equal_per_band_grouped_by_question
+mutations 27 caught 27

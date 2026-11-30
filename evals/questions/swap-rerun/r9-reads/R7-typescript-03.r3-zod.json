@@ -1,0 +1,28 @@
+{
+ "id": "R7-typescript-03",
+ "reader": "r3-zod",
+ "packet": {
+  "stem": "Calling .parse() on a schema with async refinement gives no TS error, but at runtime: Uncaught Error: Encountered Promise during synchronous parse. Use .parseAsync() instead. Where does this error come from?",
+  "repo": "zod",
+  "pin": "e32e08836e451e26f53f5ff6efe4fb92b07a47ad",
+  "candidates": [
+   "packages/zod/src/v4/core/parse.ts:27-27",
+   "packages/zod/src/v4/core/core.ts:166-170"
+  ]
+ },
+ "answers": {
+  "packages/zod/src/v4/core/parse.ts:27-27": false,
+  "packages/zod/src/v4/core/core.ts:166-170": true
+ },
+ "extra": [
+  "packages/zod/src/v4/core/schemas.ts:251-256"
+ ],
+ "category": "several",
+ "opened": [
+  "packages/zod/src/v4/core/parse.ts",
+  "packages/zod/src/v4/core/core.ts",
+  "packages/zod/src/v4/core/schemas.ts",
+  "packages/zod/src/v4/core/compile.ts",
+  "packages/zod/src/v3/types.ts"
+ ]
+}

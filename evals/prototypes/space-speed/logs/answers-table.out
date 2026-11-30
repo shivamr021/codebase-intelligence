@@ -1,0 +1,17 @@
+jina V0: dev 99/120 fixes 0 losses 0 dev500 diff 0 rescored 0 run2 - -
+jina V1: dev 99/120 fixes 0 losses 0 dev500 diff 0 rescored 500 run2 - -
+jina V2: dev 97/120 fixes 1 losses 3 dev500 diff 1.01 rescored 6000 run2 0.0 True
+jina V4-512: dev 98/120 fixes 0 losses 1 dev500 diff 1.51 rescored 2408 run2 0.0 True
+jina V5: dev 98/120 fixes 2 losses 3 dev500 diff 0 rescored 0 run2 - -
+jina V6: dev 99/120 fixes 1 losses 1 dev500 diff 0 rescored 0 run2 - -
+gte V0: dev 101/120 fixes 0 losses 0 dev500 diff 0 rescored 0 run2 - -
+gte V1: dev 101/120 fixes 0 losses 0 dev500 diff 3.84e-06 rescored 500 run2 - -
+gte V2: dev 97/120 fixes 1 losses 5 dev500 diff 1.97 rescored 6000 run2 0.0 True
+gte X-fp32onnx: dev 101/120 fixes 0 losses 0 dev500 diff 1.49e-06 rescored 50 run2 - -
+gte V3: dev 101/120 fixes 0 losses 0 dev500 diff 0.0758 rescored 6000 run2 0.0 True
+gte V4-512: dev 101/120 fixes 0 losses 0 dev500 diff 0.42 rescored 1821 run2 0.0 True
+gte V4-1024: dev 101/120 fixes 0 losses 0 dev500 diff 0 rescored 1 run2 0.0 True
+gte V5: dev 98/120 fixes 2 losses 5 dev500 diff 0 rescored 0 run2 - -
+gte V6: dev 102/120 fixes 2 losses 1 dev500 diff 0 rescored 0 run2 - -
+gte V1+V3: dev 101/120 fixes 0 losses 0 dev500 diff 0.0799 rescored 6000 run2 0.0 True
+gte V1+V4-512: dev 101/120 fixes 0 losses 0 dev500 diff 0.42 rescored 6000 run2 3.844499588012695e-06 True

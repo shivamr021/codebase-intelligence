@@ -1,0 +1,385 @@
+{
+ "repo": "excalidraw",
+ "totals": {
+  "dev": [
+   21,
+   27
+  ],
+  "heldout": [
+   9,
+   10
+  ],
+  "github": [
+   4,
+   6
+  ],
+  "r10": [
+   8,
+   8
+  ],
+  "unseen": [
+   21,
+   24
+  ]
+ },
+ "rule": "score_r10.score_row: collapse_top K=5 + strict span_hit",
+ "questions": {
+  "R4-javascript-02": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R4-javascript-04": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R4-javascript-06": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R4-javascript-08": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R4-javascript-10": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R4-javascript-12": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R4-typescript-02": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-05": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-08": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-11": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-17": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-20": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-03": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-07": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-19": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-03": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-05": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-06": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-09": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R5-tsx-01": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 3,
+   "depth": 5
+  },
+  "R5-tsx-03": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-tsx-04": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-tsx-06": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-tsx-07": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-tsx-08": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-tsx-09": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-tsx-10": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-typescript-02": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-typescript-04": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-typescript-06": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R6-typescript-10": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-tsx-01": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-tsx-03": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R6-tsx-06": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-tsx-07": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-tsx-09": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-tsx-10": {
+   "set": "heldout",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-tsx-03": {
+   "set": "github",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 4,
+   "depth": 5
+  },
+  "R7-tsx-05": {
+   "set": "github",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-tsx-06": {
+   "set": "github",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-tsx-07": {
+   "set": "github",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-tsx-08": {
+   "set": "github",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R7-tsx-10": {
+   "set": "github",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R10-tsx-01": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-tsx-02": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-tsx-03": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R10-tsx-04": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-04": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-05": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-06": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-07": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  }
+ }
+}

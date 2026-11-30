@@ -1,0 +1,4 @@
+gte V1+V3 ../rerankers/.venv/bin/python dev scores-run1-dev
+gte V1+V4-512 ../rerankers/.venv/bin/python dev scores-run1-dev
+gte V1+V3 ../rerankers/.venv/bin/python dev scores-run2-dev
+gte V1+V4-512 ../rerankers/.venv/bin/python dev500 scores-run2-dev500

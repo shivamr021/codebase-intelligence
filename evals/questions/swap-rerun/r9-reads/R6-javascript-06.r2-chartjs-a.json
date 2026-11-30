@@ -1,0 +1,22 @@
+{
+ "id": "R6-javascript-06",
+ "reader": "r2-chartjs-a",
+ "packet": {
+  "stem": "When color boxes are shown in a hover popup, what decides each body line's height?",
+  "repo": "chartjs",
+  "pin": "56682e54a082bc7a83d4e3c04f779ef0e0021a4f",
+  "candidates": [
+   "src/plugins/plugin.tooltip.js:912-915",
+   "src/plugins/plugin.tooltip.js:173-174"
+  ]
+ },
+ "answers": {
+  "src/plugins/plugin.tooltip.js:912-915": true,
+  "src/plugins/plugin.tooltip.js:173-174": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "src/plugins/plugin.tooltip.js"
+ ]
+}

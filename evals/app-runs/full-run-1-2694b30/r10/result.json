@@ -1,0 +1,297 @@
+{
+ "set": "r10",
+ "repos": [
+  "requests",
+  "flask",
+  "chartjs",
+  "zod",
+  "excalidraw"
+ ],
+ "totals": [
+  36,
+  40
+ ],
+ "questions": {
+  "R10-python-01": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-02": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-03": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-04": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-05": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-06": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-07": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-08": {
+   "set": "r10",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-09": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-10": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R10-python-11": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R10-python-12": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-13": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-14": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R10-python-15": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-16": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R10-javascript-01": {
+   "set": "r10",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-javascript-02": {
+   "set": "r10",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-javascript-03": {
+   "set": "r10",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-javascript-04": {
+   "set": "r10",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-javascript-05": {
+   "set": "r10",
+   "repo": "chartjs",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R10-typescript-01": {
+   "set": "r10",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-02": {
+   "set": "r10",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-03": {
+   "set": "r10",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-tsx-01": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-tsx-02": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-tsx-03": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R10-tsx-04": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-04": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-05": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-06": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-07": {
+   "set": "r10",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R10-typescript-08": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-09": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R10-typescript-10": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-11": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-12": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R10-tsx-05": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-tsx-06": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 3,
+   "depth": 5
+  },
+  "R10-tsx-07": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  }
+ },
+ "rule": "score_r10.score_row: collapse_top K=5 + strict span_hit"
+}

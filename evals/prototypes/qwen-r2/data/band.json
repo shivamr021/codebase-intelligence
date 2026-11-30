@@ -1,0 +1,34 @@
+{
+ "band": {
+  "0": 0.025756478309631348,
+  "1": 0.019753336906433105,
+  "2": 0.028611570596694946,
+  "3": 0.03793439269065857,
+  "4": 0.029263094067573547,
+  "5": 0.0304567813873291,
+  "6": 0.04618212580680847,
+  "7": 0.014059573411941528,
+  "8": 0.015742510557174683,
+  "9": 0.015144824981689453
+ },
+ "edges": [
+  141,
+  191,
+  248,
+  321,
+  419,
+  477,
+  501,
+  524,
+  545
+ ],
+ "from": [
+  "shared/data/runs/20261121-105529-p4-lab2-qwen-speed/canary/scores-qwen-A-canary-681c7f822ad3.jsonl",
+  "shared/data/runs/20261121-105529-p4-lab2-qwen-speed/canary/scores-qwen-B-canary-760b39e7f99c.jsonl",
+  "shared/data/runs/20261121-105529-p4-lab2-qwen-speed/canary/scores-qwen-C-canary-355fb069669b.jsonl",
+  "shared/data/runs/20261121-105529-p4-lab2-qwen-speed/canary/scores-qwen-D-canary-82de8fa3cf7a.jsonl",
+  "shared/data/runs/20261121-105529-p4-lab2-qwen-speed/canary/scores-qwen-E-canary-bdf6c839a03d.jsonl",
+  "shared/data/runs/20261121-105529-p4-lab2-qwen-speed/canary/scores-qwen-F-canary-31aed4cb8da9.jsonl",
+  "shared/data/runs/20261121-105529-p4-lab2-qwen-speed/canary/scores-qwen-G-canary-bfa189a4eae3.jsonl"
+ ]
+}

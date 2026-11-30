@@ -1,0 +1,14 @@
+test_bad_torn_last_line... RED: test_lane.py:23: ModuleNotFoundError (scorecache missing) -> GREEN
+test_bad_a_cache_written_under_other_settings... green at first run (check landed with test 1 code; TDD slip). Break proof: settings check off -> RED: Failed: DID NOT RAISE SettingsMismatch -> restored GREEN
+test_six_fixes_in_three_languages... RED: test_lane.py:60 ModuleNotFoundError keeprule -> GREEN (minimal: fixes>=6, run 1 only)
+test_edge_six_fixes_in_only_two_languages RED: AssertionError: assert 'keep gte-6d' == 'keep 6d' -> GREEN
+test_edge_nine_fixes_with_one_loss RED: AssertionError: assert 'keep gte-6d' == 'keep 6d' -> GREEN
+test_edge_run_one_passes_and_run_two_fails RED: AssertionError: assert 'keep qwen-6d' == 'keep 6d' -> GREEN
+test_edge_five_fixes_in_three_languages green at first run (threshold landed with middle test). Break proof: KEEP_FIXES=5 -> RED: AssertionError keep gte-6d == keep 6d -> restored GREEN
+test_pool_is_resorted... RED: ModuleNotFoundError evallane -> GREEN
+test_bad_a_hit_count_that_marks_every_query_a_hit RED: ImportError cannot import name hits5 -> GREEN
+test_score_is_the_yes_probability... RED: ModuleNotFoundError scoring -> GREEN
+test_prompt_follows_the_card_template RED: ImportError cannot import name QWEN_INSTRUCTION/qwen_text -> GREEN
+test_scores_are_the_raw_logits... RED: ImportError cannot import name GteScorer -> GREEN
+test_run_two_matches_only_when... RED: ImportError cannot import name runs_match -> GREEN
+test_a_resume_scores_only_the_pairs_the_cache_lacks RED: ImportError cannot import name todo -> GREEN

@@ -1,0 +1,31 @@
+{
+ "id": "R7-tsx-10",
+ "reader": "r2-excalidraw-d",
+ "packet": {
+  "stem": "How to enable the command palette when using the excalidraw package? Where does excalidraw.com turn it on?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "excalidraw-app/components/AppMainMenu.tsx:39-39",
+   "excalidraw-app/App.tsx:1127-1128"
+  ]
+ },
+ "answers": {
+  "excalidraw-app/components/AppMainMenu.tsx:39-39": false,
+  "excalidraw-app/App.tsx:1127-1128": true
+ },
+ "extra": [
+  "packages/excalidraw/components/CommandPalette/CommandPalette.tsx:154-187",
+  "packages/excalidraw/index.tsx:537-537"
+ ],
+ "category": "one",
+ "opened": [
+  "excalidraw-app/components/AppMainMenu.tsx",
+  "excalidraw-app/App.tsx",
+  "packages/excalidraw/components/CommandPalette/CommandPalette.tsx",
+  "packages/excalidraw/index.tsx",
+  "packages/excalidraw/components/main-menu/DefaultItems.tsx",
+  "packages/excalidraw/components/App.tsx",
+  "packages/excalidraw/components/LayerUI.tsx"
+ ]
+}

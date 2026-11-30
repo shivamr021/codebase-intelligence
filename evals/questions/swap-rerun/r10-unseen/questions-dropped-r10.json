@@ -1,0 +1,94 @@
+{
+ "removed": [
+  {
+   "question": "In debug mode, does Flask change my logger's level even if I already set one myself?",
+   "repo": "flask",
+   "check": 1,
+   "reason": "vague: logging.py:73-74 code and sansio/app.py:445-446 logger docstring both answer the debug level part"
+  },
+  {
+   "question": "Does a HEAD request follow redirects by default?",
+   "repo": "requests",
+   "check": 1,
+   "reason": "vague: api.py:113 and sessions.py:692 both set allow_redirects False for HEAD"
+  },
+  {
+   "question": "Is a response object falsy when the server returns a 404?",
+   "repo": "requests",
+   "check": 1,
+   "reason": "vague: models.py:837-843 __bool__ and models.py:862-868 ok give the same rule"
+  },
+  {
+   "question": "If I set the same header twice with different capitalization, which spelling is kept?",
+   "repo": "requests",
+   "check": "overlap",
+   "reason": "overlaps r9 R4-python-08 (structures.py:27-36); also vague: docstring structures.py:27-28 and __setitem__ structures.py:59-62"
+  },
+  {
+   "question": "What happens if I try to export when the canvas is empty?",
+   "repo": "excalidraw",
+   "check": 1,
+   "reason": "vague: packages/excalidraw/data/index.ts:120 and excalidraw-app/App.tsx:785 both throw cannotExportEmptyCanvas"
+  },
+  {
+   "question": "During a live session, how long does the warning icon shake when a new sync error appears?",
+   "repo": "excalidraw",
+   "check": 1,
+   "reason": "vague: CollabError.tsx:27-29 (1000 ms class) and CollabError.scss:15 (0.15s x 6) both answer"
+  },
+  {
+   "question": "How does the Zod docs site swap a picture between light and dark mode?",
+   "repo": "zod",
+   "check": 1,
+   "reason": "vague: components/themed-image.tsx:19-39 and components/codec-image.tsx:15-35 are the same two-image swap"
+  },
+  {
+   "question": "What does the Zod docs site show when a page does not exist?",
+   "repo": "zod",
+   "check": 1,
+   "reason": "vague: app/not-found.tsx:11-14 and app/(doc)/not-found.tsx:9-12 render the same 404 text"
+  },
+  {
+   "question": "On a category axis, if a data point names a label that is not in my labels list, does Chart.js drop the point or add the label?",
+   "repo": "chartjs",
+   "check": "unit-holder",
+   "reason": "no unit in units-n-chartjs.json holds src/scales/scale.category.js:4-18 (questions.py:116-118 refuses it)"
+  },
+  {
+   "question": "When Chart.js colors my datasets automatically and there are more datasets than colors in its palette, what color does the extra dataset get?",
+   "repo": "chartjs",
+   "check": "unit-holder",
+   "reason": "no unit in units-n-chartjs.json holds src/plugins/plugin.colors.ts:27-33 (questions.py:116-118 refuses it)"
+  },
+  {
+   "question": "Does Chart.js build a new number formatter every time it formats a tick label?",
+   "repo": "chartjs",
+   "check": "unit-holder",
+   "reason": "no unit in units-n-chartjs.json holds src/helpers/helpers.intl.ts:2-13 (questions.py:116-118 refuses it)"
+  },
+  {
+   "question": "Why does a button not show its loading spinner when its action finishes quickly?",
+   "repo": "excalidraw",
+   "check": "overlap",
+   "reason": "overlaps r9 R5-tsx-06 (packages/excalidraw/components/FilledButton.tsx:61-65)"
+  },
+  {
+   "question": "I opened an old drawing and a very long line was gone. Why would Excalidraw remove it when loading?",
+   "repo": "excalidraw",
+   "check": "unit-holder",
+   "reason": "no unit in units-n-excalidraw.json holds packages/excalidraw/data/restore.ts:126-155 (questions.py:116-118 refuses it)"
+  },
+  {
+   "question": "When the Zod docs build cannot reach GitHub for star counts, how many times does it try and how long does it wait between tries?",
+   "repo": "zod",
+   "check": "unit-holder",
+   "reason": "no unit in units-n-zod.json holds packages/docs/loaders/stars.ts:3-31 (questions.py:116-118 refuses it)"
+  },
+  {
+   "question": "In Zod 3, if I set a custom error map on one schema and another for the whole app, which one wins?",
+   "repo": "zod",
+   "check": 1,
+   "reason": "vague: v3/helpers/parseUtil.ts:78-83 and v3/types.ts:3850,3864 list the same error-map order"
+  }
+ ]
+}

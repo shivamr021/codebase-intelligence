@@ -1,0 +1,30 @@
+START gate-gte bound_s=2148 ts=1795378063
+END gate-gte exit=0 state=done ts=1795378073
+GATE gte max_diff=0 state=done ts=1795378073
+START gate-qwen bound_s=2138 ts=1795378073
+END gate-qwen exit=0 state=done ts=1795378098
+GATE qwen max_diff=0 state=done ts=1795378098
+START run-gte bound_s=2113 ts=1795378098
+PROGRESS run-gte elapsed_s=30 ts=1795378128
+PROGRESS run-gte elapsed_s=60 ts=1795378158
+PROGRESS run-gte elapsed_s=90 ts=1795378188
+PROGRESS run-gte elapsed_s=120 ts=1795378218
+PROGRESS run-gte elapsed_s=150 ts=1795378248
+END run-gte exit=0 state=done ts=1795378256
+START run-qwen bound_s=1955 ts=1795378256
+PROGRESS run-qwen elapsed_s=30 ts=1795378286
+PROGRESS run-qwen elapsed_s=60 ts=1795378316
+PROGRESS run-qwen elapsed_s=90 ts=1795378346
+PROGRESS run-qwen elapsed_s=120 ts=1795378376
+PROGRESS run-qwen elapsed_s=150 ts=1795378406
+PROGRESS run-qwen elapsed_s=180 ts=1795378436
+PROGRESS run-qwen elapsed_s=210 ts=1795378466
+PROGRESS run-qwen elapsed_s=240 ts=1795378496
+PROGRESS run-qwen elapsed_s=270 ts=1795378526
+PROGRESS run-qwen elapsed_s=300 ts=1795378556
+PROGRESS run-qwen elapsed_s=330 ts=1795378586
+PROGRESS run-qwen elapsed_s=360 ts=1795378616
+PROGRESS run-qwen elapsed_s=390 ts=1795378646
+PROGRESS run-qwen elapsed_s=420 ts=1795378676
+END run-qwen exit=0 state=done ts=1795378685
+DRIVER exit=0 ts=1795378685

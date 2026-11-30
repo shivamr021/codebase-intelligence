@@ -1,0 +1,51 @@
+S1 KILLED: key drops role | test_an_entry_stored_for_another_model_role_or_prefix_is_never_returned
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 passed, 2 subtests passed in 0.04s
+
+S2 KILLED: key drops prefix | test_an_entry_stored_for_another_model_role_or_prefix_is_never_returned
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 passed, 2 subtests passed in 0.04s
+
+S3 KILLED: key drops model revision | test_an_entry_stored_for_another_model_role_or_prefix_is_never_returned
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 passed, 2 subtests passed in 0.04s
+
+S4 KILLED: stored text hash not re-checked | FAILED test_store.py::TestStaleEntry::test_an_entry_whose_text_hash_does_not_match_is_refused
+S5 KILLED: miss returns a zero vector | FAILED test_store.py::TestRoundTrip::test_two_stored_vectors_load_back_and_a_third_text_raises_without_embedding
+E1 KILLED: last-token reads the padding row | FAILED test_embed.py::TestPoolingPerCard::test_literal_hidden_states_give_the_card_pooling_normalized
+E2 KILLED: cls pooled as mean | FAILED test_embed.py::TestPoolingPerCard::test_literal_hidden_states_give_the_card_pooling_normalized
+E3 KILLED: mean over padding | FAILED test_embed.py::TestPoolingPerCard::test_literal_hidden_states_give_the_card_pooling_normalized
+E4 KILLED: query prefix on every role | FAILED test_embed.py::TestPrefixes::test_the_card_strings_reach_their_own_role_once_each
+E5 KILLED: no dedupe | FAILED test_embed.py::TestDedupe::test_identical_texts_are_embedded_once_and_read_back_from_the_store
+E6 KILLED: stored texts embedded again | FAILED test_embed.py::TestDedupe::test_identical_texts_are_embedded_once_and_read_back_from_the_store
+E7 KILLED: cut never counted | FAILED test_embed.py::TestCut::test_a_text_over_the_limit_is_cut_the_same_way_every_run_and_counted
+E8 KILLED: limit not passed | FAILED test_embed.py::TestCut::test_a_text_over_the_limit_is_cut_the_same_way_every_run_and_counted
+E9 KILLED: unpinned revision | FAILED test_embed.py::TestModelChoice::test_each_model_id_loads_its_own_pinned_revision
+E10 KILLED: no L2 normalization | FAILED test_embed.py::TestPoolingPerCard::test_literal_hidden_states_give_the_card_pooling_normalized
+W1 KILLED: hit@5 read at depth 10 | FAILED test_wrapper.py::TestConstantVectors::test_constant_stored_vectors_on_the_fixture_give_exactly_7_of_10_span_hits_at_5
+W2 SURVIVED: rank search one deeper (equivalent: recall still needs r <= k)
+W2b KILLED: recall ignores its depth | FAILED test_wrapper.py::TestDepth::test_gold_at_ranks_3_15_20_30_51_gives_hit5_1_and_recall_1_3_4_of_5
+W3 KILLED: top 10 kept, not 50 | FAILED test_wrapper.py::TestWrapperChangesNothing::test_with_the_app_embedder_patched_in_the_top_10_is_the_snapshots_own_hybrid_ranking
+W4 KILLED: query read without its prefix | FAILED test_wrapper.py::TestConstantVectors::test_constant_stored_vectors_on_the_fixture_give_exactly_7_of_10_span_hits_at_5
+W5 KILLED: no dimension check | FAILED test_wrapper.py::TestDimension::test_a_384_query_vector_against_768_passage_vectors_raises_before_search
+W6 KILLED: held-out gate off | FAILED test_wrapper.py::TestHeldoutGate::test_a_one_byte_change_to_the_heldout_file_raises_gatefail_before_any_scoring
+W7 KILLED: alpha not split | seline_only_or_one_fewer_heldout_hit_is_keep_and_a_clean_win_is_propose
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 6 passed, 4 subtests passed in 0.14s
+
+W8 KILLED: run 1 only | seline_only_or_one_fewer_heldout_hit_is_keep_and_a_clean_win_is_propose
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 6 passed, 4 subtests passed in 0.18s
+
+W9 KILLED: held-out clause dropped | seline_only_or_one_fewer_heldout_hit_is_keep_and_a_clean_win_is_propose
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 6 passed, 4 subtests passed in 0.13s
+
+W10 KILLED: held-out needs more, not as many | seline_only_or_one_fewer_heldout_hit_is_keep_and_a_clean_win_is_propose
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 6 passed, 4 subtests passed in 0.14s
+
+W11 KILLED: languages not checked | FAILED test_wrapper.py::TestQad19LanguagesAndTotal::test_significant_flips_in_two_languages_or_a_total_loss_are_keep
+W12 KILLED: R5_QUERIES left on the snapshot folder | FAILED test_wrapper.py::TestWrapperChangesNothing::test_with_the_app_embedder_patched_in_the_top_10_is_the_snapshots_own_hybrid_ranking
+W13 KILLED: total-beats-bge check dropped | FAILED test_wrapper.py::TestQad19LanguagesAndTotal::test_significant_flips_in_two_languages_or_a_total_loss_are_keep
+clean copy: green

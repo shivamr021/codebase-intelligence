@@ -1,0 +1,22 @@
+{
+ "id": "R4-tsx-13-r9",
+ "reader": "r2-excalidraw-b",
+ "packet": {
+  "stem": "When a new text bound to an arrow's endpoint is drag-created, what does the drag change and what stays fixed?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/components/App.arrowText.ts:137-161"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/components/App.arrowText.ts:137-161": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/excalidraw/components/App.arrowText.ts",
+  "packages/element/src/arrowEndpointText.ts",
+  "packages/excalidraw/components/App.textTool.ts"
+ ]
+}

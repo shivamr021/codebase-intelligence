@@ -1,0 +1,22 @@
+{
+ "id": "R5-python-08",
+ "reader": "r2-requests-a",
+ "packet": {
+  "stem": "What happens to a dictionary or list of tuples passed as the request body?",
+  "repo": "requests",
+  "pin": "3c7baaa05ab4",
+  "candidates": [
+   "src/requests/models.py:293-295",
+   "src/requests/models.py:638-644"
+  ]
+ },
+ "answers": {
+  "src/requests/models.py:293-295": true,
+  "src/requests/models.py:638-644": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "src/requests/models.py"
+ ]
+}

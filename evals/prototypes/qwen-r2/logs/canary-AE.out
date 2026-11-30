@@ -1,0 +1,6 @@
+A: max abs diff vs A 0; rank-5 match vs A 6/6
+B: max abs diff vs A 2.38e-06; rank-5 match vs A 6/6
+C: max abs diff vs A 1.03e-05; rank-5 match vs A 6/6
+D: max abs diff vs A 0.0462; rank-5 match vs A 6/6
+E: max abs diff vs A 9.06e-06; rank-5 match vs A 6/6; vs C {'max_abs_diff': 1.1563301086425781e-05, 'match': {'R6-typescript-05': True, 'R7-tsx-05': True, 'R4-javascript-09': True, 'R5-tsx-01': True, 'R4-javascript-05': True, 'R4-typescript-20': True}}
+drift band D vs A per length band: {'0': 0.025756478309631348, '1': 0.019753336906433105, '2': 0.028611570596694946, '3': 0.03793439269065857, '4': 0.029263094067573547, '5': 0.0304567813873291, '6': 0.04618212580680847, '7': 0.014059573411941528, '8': 0.015742510557174683, '9': 0.015144824981689453}

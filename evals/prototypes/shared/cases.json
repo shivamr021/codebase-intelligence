@@ -1,0 +1,2304 @@
+{
+ "_source": "P4 rows copied from /home/anshu0312/worktrees/.lane-reports/quality-fix/split/briefs/P4-impl.md:35-43 (CASES-v2.md). Token count = words + 2 special tokens (ruling 3, P4-impl.md:29); limit 18 = 4 lines x 4 words + 2.",
+ "_line_spec": "each entry in lines is one source line: an int n = n words 'w'; a list of ints = one word per int, of that many 'x' chars; a string = the line text as is.",
+ "limit": 18,
+ "cases": [
+  {
+   "id": "P4-M2",
+   "group": "middle",
+   "case": "A long function becomes windows covering every line",
+   "lines": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "unit": [
+    1,
+    8
+   ],
+   "overlap": 0,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "P4-E1",
+   "group": "edge",
+   "case": "Exactly at the limit stays one chunk",
+   "lines": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "unit": [
+    1,
+    4
+   ],
+   "overlap": 0,
+   "expected": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "P4-E2",
+   "group": "edge",
+   "case": "Over-limit fallback chunk (file with no functions, 12 lines)",
+   "lines": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "unit": [
+    1,
+    12
+   ],
+   "overlap": 0,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "P4-E3",
+   "group": "edge",
+   "case": "Over-limit module chunk: 40 top-level lines (5-44) between two functions",
+   "lines": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "unit": [
+    5,
+    44
+   ],
+   "overlap": 0,
+   "expected": [
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     29,
+     32
+    ],
+    [
+     33,
+     36
+    ],
+    [
+     37,
+     40
+    ],
+    [
+     41,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "P4-E4",
+   "group": "edge",
+   "case": "Overlap of 2 lines",
+   "lines": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "unit": [
+    1,
+    8
+   ],
+   "overlap": 2,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "P4-E6",
+   "group": "edge",
+   "case": "Text over 3000 characters (3,500) in 12 long words, under the token limit",
+   "lines": [
+    [
+     291,
+     291,
+     291,
+     291
+    ],
+    [
+     291,
+     291,
+     291,
+     291
+    ],
+    [
+     291,
+     291,
+     291,
+     288
+    ]
+   ],
+   "unit": [
+    1,
+    3
+   ],
+   "overlap": 0,
+   "expected": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "P4-E7",
+   "group": "edge",
+   "case": "The 2 special tokens count: 18 words = limit, so it splits",
+   "lines": [
+    4,
+    4,
+    4,
+    4,
+    2
+   ],
+   "unit": [
+    1,
+    5
+   ],
+   "overlap": 0,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "P4-B1",
+   "group": "bad",
+   "case": "One line alone over the limit (line 3 holds 30 words)",
+   "lines": [
+    4,
+    4,
+    30,
+    4,
+    4
+   ],
+   "unit": [
+    1,
+    5
+   ],
+   "overlap": 0,
+   "expected": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "P4-B2",
+   "group": "bad",
+   "case": "Form feed inside line 3 of a 12-line fallback file",
+   "lines": [
+    4,
+    4,
+    "w w\fw w",
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "unit": [
+    1,
+    12
+   ],
+   "overlap": 0,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  }
+ ],
+ "_twins": "Round 3: one real-code twin of each case per language (python, javascript, typescript, tsx). line_tokens = each line's tokens without the 2 special tokens, measured once with the pinned tokenizer (Qdrant/bge-small-en-v1.5-onnx-Q@aa8f8b060edb, sha256 d241a60d5e8f). sha256 = the source text (lines joined by \\n). limit and expected are set by hand from line_tokens: a window's tokens = sum of its lines + 2 (the tokenizer splits on whitespace, so lines add up); each window is as long as fits the limit, and the next line would not fit. Example P4-M2-javascript: lines 6,7,7,7 = 27 + 2 = 29 = limit; adding line 5 (7) gives 36 > 29; lines 5-8 = 22 + 2 = 24. P4-E4 limits are set so lines 3-6 fit and 3-7 do not (tsx: 60 + 2 <= 62 < 75 + 2). P4-E7: line tokens alone = limit. P4-B1: limit = lines 1-2 + 2, line 3 alone is over. P4-E6: lines hold 1,600-char string words, each 1 [UNK] token (WordPiece max 100 chars), so 3,200+ characters stay far under 512. P4-B2: a form feed after the first '= ' on line 3; the tokenizer drops it, str.splitlines() would make 13 lines.",
+ "twins": [
+  {
+   "id": "P4-M2-python",
+   "base": "P4-M2",
+   "language": "python",
+   "lines": [
+    "def tally(total):",
+    "    total += total * 2",
+    "    count += count * 2",
+    "    value += value * 2",
+    "    index += index * 2",
+    "    price += price * 2",
+    "    width += width * 2",
+    "    return total * 2 + 1"
+   ],
+   "line_tokens": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "sha256": "9ae06a116754eee99c7d6e7d2276d0b2dc64570e4a78c84dc0879c32447e545c",
+   "unit": [
+    1,
+    8
+   ],
+   "overlap": 0,
+   "limit": 26,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "P4-E1-python",
+   "base": "P4-E1",
+   "language": "python",
+   "lines": [
+    "def tally(total):",
+    "    total += total * 2",
+    "    count += count * 2",
+    "    return total * 2 + 1"
+   ],
+   "line_tokens": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "sha256": "e746953bf1771ff961e22e442870c1c2c2b5b600d5bf0b0fbe9aa6637ed3c1dd",
+   "unit": [
+    1,
+    4
+   ],
+   "overlap": 0,
+   "limit": 26,
+   "expected": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "P4-E2-python",
+   "base": "P4-E2",
+   "language": "python",
+   "lines": [
+    "total_one = total_one * 2 + 1",
+    "total_two = total_two * 2 + 1",
+    "total_three = total_three * 2 + 1",
+    "total_four = total_four * 2 + 1",
+    "total_five = total_five * 2 + 1",
+    "total_six = total_six * 2 + 1",
+    "total_seven = total_seven * 2 + 1",
+    "total_eight = total_eight * 2 + 1",
+    "count_one = count_one * 2 + 1",
+    "count_two = count_two * 2 + 1",
+    "count_three = count_three * 2 + 1",
+    "count_four = count_four * 2 + 1"
+   ],
+   "line_tokens": [
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
+   ],
+   "sha256": "0516c95b314eb53c81a3750f01ee7eae3f4de6ee60727dd4ae5cee1bdfca6600",
+   "unit": [
+    1,
+    12
+   ],
+   "overlap": 0,
+   "limit": 46,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "P4-E3-python",
+   "base": "P4-E3",
+   "language": "python",
+   "lines": [
+    "def tally(total):",
+    "    total += total * 2",
+    "    count += count * 2",
+    "    return total * 2 + 1",
+    "total_one = total_one * 2 + 1",
+    "total_two = total_two * 2 + 1",
+    "total_three = total_three * 2 + 1",
+    "total_four = total_four * 2 + 1",
+    "total_five = total_five * 2 + 1",
+    "total_six = total_six * 2 + 1",
+    "total_seven = total_seven * 2 + 1",
+    "total_eight = total_eight * 2 + 1",
+    "count_one = count_one * 2 + 1",
+    "count_two = count_two * 2 + 1",
+    "count_three = count_three * 2 + 1",
+    "count_four = count_four * 2 + 1",
+    "count_five = count_five * 2 + 1",
+    "count_six = count_six * 2 + 1",
+    "count_seven = count_seven * 2 + 1",
+    "count_eight = count_eight * 2 + 1",
+    "value_one = value_one * 2 + 1",
+    "value_two = value_two * 2 + 1",
+    "value_three = value_three * 2 + 1",
+    "value_four = value_four * 2 + 1",
+    "value_five = value_five * 2 + 1",
+    "value_six = value_six * 2 + 1",
+    "value_seven = value_seven * 2 + 1",
+    "value_eight = value_eight * 2 + 1",
+    "index_one = index_one * 2 + 1",
+    "index_two = index_two * 2 + 1",
+    "index_three = index_three * 2 + 1",
+    "index_four = index_four * 2 + 1",
+    "index_five = index_five * 2 + 1",
+    "index_six = index_six * 2 + 1",
+    "index_seven = index_seven * 2 + 1",
+    "index_eight = index_eight * 2 + 1",
+    "price_one = price_one * 2 + 1",
+    "price_two = price_two * 2 + 1",
+    "price_three = price_three * 2 + 1",
+    "price_four = price_four * 2 + 1",
+    "price_five = price_five * 2 + 1",
+    "price_six = price_six * 2 + 1",
+    "price_seven = price_seven * 2 + 1",
+    "price_eight = price_eight * 2 + 1",
+    "def tally(total):",
+    "    total += total * 2",
+    "    count += count * 2",
+    "    return total * 2 + 1"
+   ],
+   "line_tokens": [
+    6,
+    6,
+    6,
+    6,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    6,
+    6,
+    6,
+    6
+   ],
+   "sha256": "90188fb9b2551ca6627cafd3c2a99c192035dc41ddd29afee684423d28455baa",
+   "unit": [
+    5,
+    44
+   ],
+   "overlap": 0,
+   "limit": 46,
+   "expected": [
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     29,
+     32
+    ],
+    [
+     33,
+     36
+    ],
+    [
+     37,
+     40
+    ],
+    [
+     41,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "P4-E4-python",
+   "base": "P4-E4",
+   "language": "python",
+   "lines": [
+    "def tally(total):",
+    "    total += total * 2",
+    "    count += count * 2",
+    "    value += value * 2",
+    "    index += index * 2",
+    "    price += price * 2",
+    "    width += width * 2",
+    "    return total * 2 + 1"
+   ],
+   "line_tokens": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "sha256": "9ae06a116754eee99c7d6e7d2276d0b2dc64570e4a78c84dc0879c32447e545c",
+   "unit": [
+    1,
+    8
+   ],
+   "overlap": 2,
+   "limit": 26,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "P4-E6-python",
+   "base": "P4-E6",
+   "language": "python",
+   "lines": [
+    "def payload():",
+    "    data = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+    "    return data + \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\""
+   ],
+   "line_tokens": [
+    5,
+    5,
+    6
+   ],
+   "sha256": "5c6a721cb52a393f484020a78d27f85e86ab9a2ec674f7c7e180abfacf25200a",
+   "unit": [
+    1,
+    3
+   ],
+   "overlap": 0,
+   "limit": 512,
+   "expected": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "P4-E7-python",
+   "base": "P4-E7",
+   "language": "python",
+   "lines": [
+    "def tally(total):",
+    "    total += total * 2",
+    "    count += count * 2",
+    "    value += value * 2",
+    "    return total"
+   ],
+   "line_tokens": [
+    6,
+    6,
+    6,
+    6,
+    2
+   ],
+   "sha256": "887c9ce08281ca6d22e7c72f1d2bce0498e1e18e0bdd64ae772b162b48142527",
+   "unit": [
+    1,
+    5
+   ],
+   "overlap": 0,
+   "limit": 26,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "P4-B1-python",
+   "base": "P4-B1",
+   "language": "python",
+   "lines": [
+    "def tally(total):",
+    "    total += total * 2",
+    "    table = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159]",
+    "    count += count * 2",
+    "    return total * 2 + 1"
+   ],
+   "line_tokens": [
+    6,
+    6,
+    123,
+    6,
+    6
+   ],
+   "sha256": "284417d0e697d9e656e581026b7227d7e783f850d39e62e89aa3b149fea0cf6c",
+   "unit": [
+    1,
+    5
+   ],
+   "overlap": 0,
+   "limit": 14,
+   "expected": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "P4-B2-python",
+   "base": "P4-B2",
+   "language": "python",
+   "lines": [
+    "total_one = total_one * 2 + 1",
+    "total_two = total_two * 2 + 1",
+    "total_three = \ftotal_three * 2 + 1",
+    "total_four = total_four * 2 + 1",
+    "total_five = total_five * 2 + 1",
+    "total_six = total_six * 2 + 1",
+    "total_seven = total_seven * 2 + 1",
+    "total_eight = total_eight * 2 + 1",
+    "count_one = count_one * 2 + 1",
+    "count_two = count_two * 2 + 1",
+    "count_three = count_three * 2 + 1",
+    "count_four = count_four * 2 + 1"
+   ],
+   "line_tokens": [
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
+   ],
+   "sha256": "bcbad2c80fa8c20e7c5fdf6563566a4b9878448415781b5c1af44ce54683e434",
+   "unit": [
+    1,
+    12
+   ],
+   "overlap": 0,
+   "limit": 46,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "P4-M2-javascript",
+   "base": "P4-M2",
+   "language": "javascript",
+   "lines": [
+    "function tally(total) {",
+    "  total += total * 2;",
+    "  count += count * 2;",
+    "  value += value * 2;",
+    "  index += index * 2;",
+    "  price += price * 2;",
+    "  width += width * 2;",
+    "}"
+   ],
+   "line_tokens": [
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    1
+   ],
+   "sha256": "73e6edc764e07d76705e3e9e41a7c34ddfbe3539f5c83a82ab95bca72c3e72b1",
+   "unit": [
+    1,
+    8
+   ],
+   "overlap": 0,
+   "limit": 29,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "P4-E1-javascript",
+   "base": "P4-E1",
+   "language": "javascript",
+   "lines": [
+    "function tally(total) {",
+    "  total += total * 2;",
+    "  count += count * 2;",
+    "}"
+   ],
+   "line_tokens": [
+    6,
+    7,
+    7,
+    1
+   ],
+   "sha256": "8e6d7aba9e5313530bd5cce0270f460f07fa6cd1456d3f6deae53ecd8e87360a",
+   "unit": [
+    1,
+    4
+   ],
+   "overlap": 0,
+   "limit": 23,
+   "expected": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "P4-E2-javascript",
+   "base": "P4-E2",
+   "language": "javascript",
+   "lines": [
+    "let total_one = total_one * 2 + 1;",
+    "let total_two = total_two * 2 + 1;",
+    "let total_three = total_three * 2 + 1;",
+    "let total_four = total_four * 2 + 1;",
+    "let total_five = total_five * 2 + 1;",
+    "let total_six = total_six * 2 + 1;",
+    "let total_seven = total_seven * 2 + 1;",
+    "let total_eight = total_eight * 2 + 1;",
+    "let count_one = count_one * 2 + 1;",
+    "let count_two = count_two * 2 + 1;",
+    "let count_three = count_three * 2 + 1;",
+    "let count_four = count_four * 2 + 1;"
+   ],
+   "line_tokens": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ],
+   "sha256": "edda87065757b643de39218ed53828a91bc6ca4133050e908a5f0ae77566edff",
+   "unit": [
+    1,
+    12
+   ],
+   "overlap": 0,
+   "limit": 54,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "P4-E3-javascript",
+   "base": "P4-E3",
+   "language": "javascript",
+   "lines": [
+    "function tally(total) {",
+    "  total += total * 2;",
+    "  count += count * 2;",
+    "}",
+    "let total_one = total_one * 2 + 1;",
+    "let total_two = total_two * 2 + 1;",
+    "let total_three = total_three * 2 + 1;",
+    "let total_four = total_four * 2 + 1;",
+    "let total_five = total_five * 2 + 1;",
+    "let total_six = total_six * 2 + 1;",
+    "let total_seven = total_seven * 2 + 1;",
+    "let total_eight = total_eight * 2 + 1;",
+    "let count_one = count_one * 2 + 1;",
+    "let count_two = count_two * 2 + 1;",
+    "let count_three = count_three * 2 + 1;",
+    "let count_four = count_four * 2 + 1;",
+    "let count_five = count_five * 2 + 1;",
+    "let count_six = count_six * 2 + 1;",
+    "let count_seven = count_seven * 2 + 1;",
+    "let count_eight = count_eight * 2 + 1;",
+    "let value_one = value_one * 2 + 1;",
+    "let value_two = value_two * 2 + 1;",
+    "let value_three = value_three * 2 + 1;",
+    "let value_four = value_four * 2 + 1;",
+    "let value_five = value_five * 2 + 1;",
+    "let value_six = value_six * 2 + 1;",
+    "let value_seven = value_seven * 2 + 1;",
+    "let value_eight = value_eight * 2 + 1;",
+    "let index_one = index_one * 2 + 1;",
+    "let index_two = index_two * 2 + 1;",
+    "let index_three = index_three * 2 + 1;",
+    "let index_four = index_four * 2 + 1;",
+    "let index_five = index_five * 2 + 1;",
+    "let index_six = index_six * 2 + 1;",
+    "let index_seven = index_seven * 2 + 1;",
+    "let index_eight = index_eight * 2 + 1;",
+    "let price_one = price_one * 2 + 1;",
+    "let price_two = price_two * 2 + 1;",
+    "let price_three = price_three * 2 + 1;",
+    "let price_four = price_four * 2 + 1;",
+    "let price_five = price_five * 2 + 1;",
+    "let price_six = price_six * 2 + 1;",
+    "let price_seven = price_seven * 2 + 1;",
+    "let price_eight = price_eight * 2 + 1;",
+    "function tally(total) {",
+    "  total += total * 2;",
+    "  count += count * 2;",
+    "}"
+   ],
+   "line_tokens": [
+    6,
+    7,
+    7,
+    1,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    6,
+    7,
+    7,
+    1
+   ],
+   "sha256": "736c83465586f79f5f7daab112bb5ffd088ca314ffdcf4af41dfbc3eb6374263",
+   "unit": [
+    5,
+    44
+   ],
+   "overlap": 0,
+   "limit": 54,
+   "expected": [
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     29,
+     32
+    ],
+    [
+     33,
+     36
+    ],
+    [
+     37,
+     40
+    ],
+    [
+     41,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "P4-E4-javascript",
+   "base": "P4-E4",
+   "language": "javascript",
+   "lines": [
+    "function tally(total) {",
+    "  total += total * 2;",
+    "  count += count * 2;",
+    "  value += value * 2;",
+    "  index += index * 2;",
+    "  price += price * 2;",
+    "  width += width * 2;",
+    "}"
+   ],
+   "line_tokens": [
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    1
+   ],
+   "sha256": "73e6edc764e07d76705e3e9e41a7c34ddfbe3539f5c83a82ab95bca72c3e72b1",
+   "unit": [
+    1,
+    8
+   ],
+   "overlap": 2,
+   "limit": 30,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "P4-E6-javascript",
+   "base": "P4-E6",
+   "language": "javascript",
+   "lines": [
+    "function payload() {",
+    "  const data = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\";",
+    "  return data + \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"; }"
+   ],
+   "line_tokens": [
+    5,
+    8,
+    8
+   ],
+   "sha256": "fa0f12355894b772cbaff752a7acc00f6633e01d9a3a2b7f22860c3ddf6e72c8",
+   "unit": [
+    1,
+    3
+   ],
+   "overlap": 0,
+   "limit": 512,
+   "expected": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "P4-E7-javascript",
+   "base": "P4-E7",
+   "language": "javascript",
+   "lines": [
+    "function tally(total) {",
+    "  total += total * 2;",
+    "  count += count * 2;",
+    "  value += value * 2;",
+    "  return total; }"
+   ],
+   "line_tokens": [
+    6,
+    7,
+    7,
+    7,
+    4
+   ],
+   "sha256": "45cdb18a99a886fc9a3d0c70f7f0eef5493006f90019342abd4a44aea950915c",
+   "unit": [
+    1,
+    5
+   ],
+   "overlap": 0,
+   "limit": 31,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "P4-B1-javascript",
+   "base": "P4-B1",
+   "language": "javascript",
+   "lines": [
+    "function tally(total) {",
+    "  total += total * 2;",
+    "  const table = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159];",
+    "  count += count * 2;",
+    "}"
+   ],
+   "line_tokens": [
+    6,
+    7,
+    126,
+    7,
+    1
+   ],
+   "sha256": "20f43bf31b78e6305dea1a82042c2a242f0803a2b0e779e71218108fb19ebc4e",
+   "unit": [
+    1,
+    5
+   ],
+   "overlap": 0,
+   "limit": 15,
+   "expected": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "P4-B2-javascript",
+   "base": "P4-B2",
+   "language": "javascript",
+   "lines": [
+    "let total_one = total_one * 2 + 1;",
+    "let total_two = total_two * 2 + 1;",
+    "let total_three = \ftotal_three * 2 + 1;",
+    "let total_four = total_four * 2 + 1;",
+    "let total_five = total_five * 2 + 1;",
+    "let total_six = total_six * 2 + 1;",
+    "let total_seven = total_seven * 2 + 1;",
+    "let total_eight = total_eight * 2 + 1;",
+    "let count_one = count_one * 2 + 1;",
+    "let count_two = count_two * 2 + 1;",
+    "let count_three = count_three * 2 + 1;",
+    "let count_four = count_four * 2 + 1;"
+   ],
+   "line_tokens": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ],
+   "sha256": "abf96650ebdbf7645e45ca03de9300d1fbbe984d37355b1b6d02a48ef949df98",
+   "unit": [
+    1,
+    12
+   ],
+   "overlap": 0,
+   "limit": 54,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "P4-M2-typescript",
+   "base": "P4-M2",
+   "language": "typescript",
+   "lines": [
+    "function tally(total: number): number {",
+    "  total += total * 2;",
+    "  count += count * 2;",
+    "  value += value * 2;",
+    "  index += index * 2;",
+    "  price += price * 2;",
+    "  width += width * 2;",
+    "}"
+   ],
+   "line_tokens": [
+    10,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    1
+   ],
+   "sha256": "dc93fdcac1a3090b61c5d29cc0ab48730599a057a9ef0dbbb268c191524b4c61",
+   "unit": [
+    1,
+    8
+   ],
+   "overlap": 0,
+   "limit": 33,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "P4-E1-typescript",
+   "base": "P4-E1",
+   "language": "typescript",
+   "lines": [
+    "function tally(total: number): number {",
+    "  total += total * 2;",
+    "  count += count * 2;",
+    "}"
+   ],
+   "line_tokens": [
+    10,
+    7,
+    7,
+    1
+   ],
+   "sha256": "9f4788d8064b107e3949b777343c497cfd0a14e0acdf5a775b79c24f950ecb0c",
+   "unit": [
+    1,
+    4
+   ],
+   "overlap": 0,
+   "limit": 27,
+   "expected": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "P4-E2-typescript",
+   "base": "P4-E2",
+   "language": "typescript",
+   "lines": [
+    "let total_one: number = total_one * 2;",
+    "let total_two: number = total_two * 2;",
+    "let total_three: number = total_three * 2;",
+    "let total_four: number = total_four * 2;",
+    "let total_five: number = total_five * 2;",
+    "let total_six: number = total_six * 2;",
+    "let total_seven: number = total_seven * 2;",
+    "let total_eight: number = total_eight * 2;",
+    "let count_one: number = count_one * 2;",
+    "let count_two: number = count_two * 2;",
+    "let count_three: number = count_three * 2;",
+    "let count_four: number = count_four * 2;"
+   ],
+   "line_tokens": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ],
+   "sha256": "2cf1499b7cc95634ba44e4443850cfc79c81c8d945a985df647b78cd666e4ef1",
+   "unit": [
+    1,
+    12
+   ],
+   "overlap": 0,
+   "limit": 54,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "P4-E3-typescript",
+   "base": "P4-E3",
+   "language": "typescript",
+   "lines": [
+    "function tally(total: number): number {",
+    "  total += total * 2;",
+    "  count += count * 2;",
+    "}",
+    "let total_one: number = total_one * 2;",
+    "let total_two: number = total_two * 2;",
+    "let total_three: number = total_three * 2;",
+    "let total_four: number = total_four * 2;",
+    "let total_five: number = total_five * 2;",
+    "let total_six: number = total_six * 2;",
+    "let total_seven: number = total_seven * 2;",
+    "let total_eight: number = total_eight * 2;",
+    "let count_one: number = count_one * 2;",
+    "let count_two: number = count_two * 2;",
+    "let count_three: number = count_three * 2;",
+    "let count_four: number = count_four * 2;",
+    "let count_five: number = count_five * 2;",
+    "let count_six: number = count_six * 2;",
+    "let count_seven: number = count_seven * 2;",
+    "let count_eight: number = count_eight * 2;",
+    "let value_one: number = value_one * 2;",
+    "let value_two: number = value_two * 2;",
+    "let value_three: number = value_three * 2;",
+    "let value_four: number = value_four * 2;",
+    "let value_five: number = value_five * 2;",
+    "let value_six: number = value_six * 2;",
+    "let value_seven: number = value_seven * 2;",
+    "let value_eight: number = value_eight * 2;",
+    "let index_one: number = index_one * 2;",
+    "let index_two: number = index_two * 2;",
+    "let index_three: number = index_three * 2;",
+    "let index_four: number = index_four * 2;",
+    "let index_five: number = index_five * 2;",
+    "let index_six: number = index_six * 2;",
+    "let index_seven: number = index_seven * 2;",
+    "let index_eight: number = index_eight * 2;",
+    "let price_one: number = price_one * 2;",
+    "let price_two: number = price_two * 2;",
+    "let price_three: number = price_three * 2;",
+    "let price_four: number = price_four * 2;",
+    "let price_five: number = price_five * 2;",
+    "let price_six: number = price_six * 2;",
+    "let price_seven: number = price_seven * 2;",
+    "let price_eight: number = price_eight * 2;",
+    "function tally(total: number): number {",
+    "  total += total * 2;",
+    "  count += count * 2;",
+    "}"
+   ],
+   "line_tokens": [
+    10,
+    7,
+    7,
+    1,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    10,
+    7,
+    7,
+    1
+   ],
+   "sha256": "a61f7f2936dcc522268ea5e288b807f22aa750fbb48beec3a76dc3357757c437",
+   "unit": [
+    5,
+    44
+   ],
+   "overlap": 0,
+   "limit": 54,
+   "expected": [
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     29,
+     32
+    ],
+    [
+     33,
+     36
+    ],
+    [
+     37,
+     40
+    ],
+    [
+     41,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "P4-E4-typescript",
+   "base": "P4-E4",
+   "language": "typescript",
+   "lines": [
+    "function tally(total: number): number {",
+    "  total += total * 2;",
+    "  count += count * 2;",
+    "  value += value * 2;",
+    "  index += index * 2;",
+    "  price += price * 2;",
+    "  width += width * 2;",
+    "}"
+   ],
+   "line_tokens": [
+    10,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    1
+   ],
+   "sha256": "dc93fdcac1a3090b61c5d29cc0ab48730599a057a9ef0dbbb268c191524b4c61",
+   "unit": [
+    1,
+    8
+   ],
+   "overlap": 2,
+   "limit": 33,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "P4-E6-typescript",
+   "base": "P4-E6",
+   "language": "typescript",
+   "lines": [
+    "function payload(): string {",
+    "  const data: string = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\";",
+    "  return data + \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"; }"
+   ],
+   "line_tokens": [
+    7,
+    10,
+    8
+   ],
+   "sha256": "e2045754d6498d37fb0d38889f11fc86e38e56b5e9f8c2407e258b4d304b9eba",
+   "unit": [
+    1,
+    3
+   ],
+   "overlap": 0,
+   "limit": 512,
+   "expected": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "P4-E7-typescript",
+   "base": "P4-E7",
+   "language": "typescript",
+   "lines": [
+    "function tally(total: number): number {",
+    "  total += total * 2;",
+    "  count += count * 2;",
+    "  value += value * 2;",
+    "  return total; }"
+   ],
+   "line_tokens": [
+    10,
+    7,
+    7,
+    7,
+    4
+   ],
+   "sha256": "1276378cb9e3aae49b07fcb1de2bf6972883026f5cb55640737a0407109089c1",
+   "unit": [
+    1,
+    5
+   ],
+   "overlap": 0,
+   "limit": 35,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "P4-B1-typescript",
+   "base": "P4-B1",
+   "language": "typescript",
+   "lines": [
+    "function tally(total: number): number {",
+    "  total += total * 2;",
+    "  const table: number[] = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159];",
+    "  count += count * 2;",
+    "}"
+   ],
+   "line_tokens": [
+    10,
+    7,
+    130,
+    7,
+    1
+   ],
+   "sha256": "b6e1e164592c4354bf4a33740c747a756e1f085fe4bfb4c4df9b2cb646101ff1",
+   "unit": [
+    1,
+    5
+   ],
+   "overlap": 0,
+   "limit": 19,
+   "expected": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "P4-B2-typescript",
+   "base": "P4-B2",
+   "language": "typescript",
+   "lines": [
+    "let total_one: number = total_one * 2;",
+    "let total_two: number = total_two * 2;",
+    "let total_three: number = \ftotal_three * 2;",
+    "let total_four: number = total_four * 2;",
+    "let total_five: number = total_five * 2;",
+    "let total_six: number = total_six * 2;",
+    "let total_seven: number = total_seven * 2;",
+    "let total_eight: number = total_eight * 2;",
+    "let count_one: number = count_one * 2;",
+    "let count_two: number = count_two * 2;",
+    "let count_three: number = count_three * 2;",
+    "let count_four: number = count_four * 2;"
+   ],
+   "line_tokens": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+   ],
+   "sha256": "b263d392b60d77485b336bbd1e4701b57c27df7c2110514aec855d20da728757",
+   "unit": [
+    1,
+    12
+   ],
+   "overlap": 0,
+   "limit": 54,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "P4-M2-tsx",
+   "base": "P4-M2",
+   "language": "tsx",
+   "lines": [
+    "function Tally({ total }: Props) {",
+    "  const total = <b>{total}</b>;",
+    "  const count = <b>{total}</b>;",
+    "  const value = <b>{total}</b>;",
+    "  const index = <b>{total}</b>;",
+    "  const price = <b>{total}</b>;",
+    "  const width = <b>{total}</b>;",
+    "}"
+   ],
+   "line_tokens": [
+    10,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    1
+   ],
+   "sha256": "044aa96a57fa085e43ac546ac71f8d59642e7ef52ab5085429e0639e03f37b5b",
+   "unit": [
+    1,
+    8
+   ],
+   "overlap": 0,
+   "limit": 57,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "P4-E1-tsx",
+   "base": "P4-E1",
+   "language": "tsx",
+   "lines": [
+    "function Tally({ total }: Props) {",
+    "  const total = <b>{total}</b>;",
+    "  const count = <b>{total}</b>;",
+    "}"
+   ],
+   "line_tokens": [
+    10,
+    15,
+    15,
+    1
+   ],
+   "sha256": "848171dab02fd1aa45daec6517ac1371c921969876e7162aa9fb95f1df16f36e",
+   "unit": [
+    1,
+    4
+   ],
+   "overlap": 0,
+   "limit": 43,
+   "expected": [
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "P4-E2-tsx",
+   "base": "P4-E2",
+   "language": "tsx",
+   "lines": [
+    "const total_one = <b>{total}</b>;",
+    "const total_two = <b>{total}</b>;",
+    "const total_three = <b>{total}</b>;",
+    "const total_four = <b>{total}</b>;",
+    "const total_five = <b>{total}</b>;",
+    "const total_six = <b>{total}</b>;",
+    "const total_seven = <b>{total}</b>;",
+    "const total_eight = <b>{total}</b>;",
+    "const count_one = <b>{total}</b>;",
+    "const count_two = <b>{total}</b>;",
+    "const count_three = <b>{total}</b>;",
+    "const count_four = <b>{total}</b>;"
+   ],
+   "line_tokens": [
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17
+   ],
+   "sha256": "6c9c8e984ef608999513c81b41b7257d295f27516741d19b0217fb336fadd4c3",
+   "unit": [
+    1,
+    12
+   ],
+   "overlap": 0,
+   "limit": 70,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "P4-E3-tsx",
+   "base": "P4-E3",
+   "language": "tsx",
+   "lines": [
+    "function Tally({ total }: Props) {",
+    "  const total = <b>{total}</b>;",
+    "  const count = <b>{total}</b>;",
+    "}",
+    "const total_one = <b>{total}</b>;",
+    "const total_two = <b>{total}</b>;",
+    "const total_three = <b>{total}</b>;",
+    "const total_four = <b>{total}</b>;",
+    "const total_five = <b>{total}</b>;",
+    "const total_six = <b>{total}</b>;",
+    "const total_seven = <b>{total}</b>;",
+    "const total_eight = <b>{total}</b>;",
+    "const count_one = <b>{total}</b>;",
+    "const count_two = <b>{total}</b>;",
+    "const count_three = <b>{total}</b>;",
+    "const count_four = <b>{total}</b>;",
+    "const count_five = <b>{total}</b>;",
+    "const count_six = <b>{total}</b>;",
+    "const count_seven = <b>{total}</b>;",
+    "const count_eight = <b>{total}</b>;",
+    "const value_one = <b>{total}</b>;",
+    "const value_two = <b>{total}</b>;",
+    "const value_three = <b>{total}</b>;",
+    "const value_four = <b>{total}</b>;",
+    "const value_five = <b>{total}</b>;",
+    "const value_six = <b>{total}</b>;",
+    "const value_seven = <b>{total}</b>;",
+    "const value_eight = <b>{total}</b>;",
+    "const index_one = <b>{total}</b>;",
+    "const index_two = <b>{total}</b>;",
+    "const index_three = <b>{total}</b>;",
+    "const index_four = <b>{total}</b>;",
+    "const index_five = <b>{total}</b>;",
+    "const index_six = <b>{total}</b>;",
+    "const index_seven = <b>{total}</b>;",
+    "const index_eight = <b>{total}</b>;",
+    "const price_one = <b>{total}</b>;",
+    "const price_two = <b>{total}</b>;",
+    "const price_three = <b>{total}</b>;",
+    "const price_four = <b>{total}</b>;",
+    "const price_five = <b>{total}</b>;",
+    "const price_six = <b>{total}</b>;",
+    "const price_seven = <b>{total}</b>;",
+    "const price_eight = <b>{total}</b>;",
+    "function Tally({ total }: Props) {",
+    "  const total = <b>{total}</b>;",
+    "  const count = <b>{total}</b>;",
+    "}"
+   ],
+   "line_tokens": [
+    10,
+    15,
+    15,
+    1,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    10,
+    15,
+    15,
+    1
+   ],
+   "sha256": "b96186d17421e07f452321f5a7352f2ac50147cd9b7d11eadbab9fb2da0f2e20",
+   "unit": [
+    5,
+    44
+   ],
+   "overlap": 0,
+   "limit": 70,
+   "expected": [
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     29,
+     32
+    ],
+    [
+     33,
+     36
+    ],
+    [
+     37,
+     40
+    ],
+    [
+     41,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "P4-E4-tsx",
+   "base": "P4-E4",
+   "language": "tsx",
+   "lines": [
+    "function Tally({ total }: Props) {",
+    "  const total = <b>{total}</b>;",
+    "  const count = <b>{total}</b>;",
+    "  const value = <b>{total}</b>;",
+    "  const index = <b>{total}</b>;",
+    "  const price = <b>{total}</b>;",
+    "  const width = <b>{total}</b>;",
+    "}"
+   ],
+   "line_tokens": [
+    10,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    1
+   ],
+   "sha256": "044aa96a57fa085e43ac546ac71f8d59642e7ef52ab5085429e0639e03f37b5b",
+   "unit": [
+    1,
+    8
+   ],
+   "overlap": 2,
+   "limit": 62,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "P4-E6-tsx",
+   "base": "P4-E6",
+   "language": "tsx",
+   "lines": [
+    "function Payload() {",
+    "  const data = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\";",
+    "  return <p title={data}>bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</p>; }"
+   ],
+   "line_tokens": [
+    5,
+    8,
+    16
+   ],
+   "sha256": "7763de0a1c677983e813ed1eab1ecbfff9bfd2f536eaf6cb377df3017c89788b",
+   "unit": [
+    1,
+    3
+   ],
+   "overlap": 0,
+   "limit": 512,
+   "expected": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "P4-E7-tsx",
+   "base": "P4-E7",
+   "language": "tsx",
+   "lines": [
+    "function Tally({ total }: Props) {",
+    "  const total = <b>{total}</b>;",
+    "  const count = <b>{total}</b>;",
+    "  const value = <b>{total}</b>;",
+    "  return <i />; }"
+   ],
+   "line_tokens": [
+    10,
+    15,
+    15,
+    15,
+    7
+   ],
+   "sha256": "74ad77b8d915b93633232e7c11d3dc686ba95cab84ac6e0c5e901f0e4d7f8fd9",
+   "unit": [
+    1,
+    5
+   ],
+   "overlap": 0,
+   "limit": 62,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "P4-B1-tsx",
+   "base": "P4-B1",
+   "language": "tsx",
+   "lines": [
+    "function Tally({ total }: Props) {",
+    "  const total = <b>{total}</b>;",
+    "  const table = <ul><li>100</li><li>101</li><li>102</li><li>103</li><li>104</li><li>105</li><li>106</li><li>107</li><li>108</li><li>109</li><li>110</li><li>111</li></ul>;",
+    "  const count = <b>{total}</b>;",
+    "}"
+   ],
+   "line_tokens": [
+    10,
+    15,
+    108,
+    15,
+    1
+   ],
+   "sha256": "78818190c3e37b63db43299fd4ed82dec269070ef40e35f8f8ff926e7cc93f26",
+   "unit": [
+    1,
+    5
+   ],
+   "overlap": 0,
+   "limit": 27,
+   "expected": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "P4-B2-tsx",
+   "base": "P4-B2",
+   "language": "tsx",
+   "lines": [
+    "const total_one = <b>{total}</b>;",
+    "const total_two = <b>{total}</b>;",
+    "const total_three = \f<b>{total}</b>;",
+    "const total_four = <b>{total}</b>;",
+    "const total_five = <b>{total}</b>;",
+    "const total_six = <b>{total}</b>;",
+    "const total_seven = <b>{total}</b>;",
+    "const total_eight = <b>{total}</b>;",
+    "const count_one = <b>{total}</b>;",
+    "const count_two = <b>{total}</b>;",
+    "const count_three = <b>{total}</b>;",
+    "const count_four = <b>{total}</b>;"
+   ],
+   "line_tokens": [
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17
+   ],
+   "sha256": "13b52883d69053597aba93c8ee740d22fe6883498d6dfc713abdd56fc0cfa545",
+   "unit": [
+    1,
+    12
+   ],
+   "overlap": 0,
+   "limit": 70,
+   "expected": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "arms": {
+    "gte": {
+      "questions": {
+        "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261122-205222-p4-swap-index/freeze/questions.json"
+      },
+      "pool": {
+        "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261122-205222-p4-swap-index/freeze/fused.json"
+      },
+      "piece_text": {
+        "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261122-205222-p4-swap-index/freeze/chunks.json"
+      },
+      "truth": {
+        "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r5.json"
+      },
+      "judge": {
+        "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/retrieval.py"
+      },
+      "shared_settings": {
+        "text": "{\"batch\":4,\"threads\":8,\"dtype\":\"float32\",\"max_length\":8192,\"device\":\"cpu\",\"runtime\":{\"tokenizers\":\"0.22.2\",\"torch\":\"2.9.1+cpu\",\"transformers\":\"4.57.6\"}}"
+      },
+      "model_package": {
+        "text": "{\"arm\":\"gte-6d\",\"instruction\":null,\"model\":\"Alibaba-NLP/gte-reranker-modernbert-base\",\"onnx_mem_pool\":\"n/a (torch, not ONNX)\",\"revision\":\"f7481e6055501a30fb19d090657df9ec1f79ab2c\",\"score\":\"raw logit\",\"weight_sha256\":\"13c533d902d6a48fa97375c6856c3e60854f9228ea760e3fc18ebde057e0cf31\"}"
+      }
+    },
+    "qwen": {
+      "questions": {
+        "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261122-205222-p4-swap-index/freeze/questions.json"
+      },
+      "pool": {
+        "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261122-205222-p4-swap-index/freeze/fused.json"
+      },
+      "piece_text": {
+        "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/runs/20261122-205222-p4-swap-index/freeze/chunks.json"
+      },
+      "truth": {
+        "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r5.json"
+      },
+      "judge": {
+        "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/retrieval.py"
+      },
+      "shared_settings": {
+        "text": "{\"batch\":4,\"threads\":8,\"dtype\":\"float32\",\"max_length\":8192,\"device\":\"cpu\",\"runtime\":{\"tokenizers\":\"0.22.2\",\"torch\":\"2.9.1+cpu\",\"transformers\":\"4.57.6\"}}"
+      },
+      "model_package": {
+        "text": "{\"arm\":\"qwen-6d\",\"batch_order\":\"length-sorted within the question\",\"fp32_net\":null,\"head\":\"no and yes rows at the last real token\",\"instruction\":\"Given a question about a codebase, retrieve the code that answers it\",\"model\":\"Qwen/Qwen3-Reranker-0.6B\",\"onnx_mem_pool\":\"n/a (torch, not ONNX)\",\"padding\":\"left\",\"revision\":\"e61197ed45024b0ed8a2d74b80b4d909f1255473\",\"score\":\"P(yes) over [no, yes] at the last position\",\"variant\":\"C\",\"weight_sha256\":\"27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b\"}"
+      }
+    }
+  },
+  "allowed_diff": [
+    "model_package"
+  ]
+}

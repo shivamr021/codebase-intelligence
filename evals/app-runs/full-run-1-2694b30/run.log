@@ -1,0 +1,14 @@
+app 2694b30 base_url_host=ai.mongodb.com cap=7500000 embed=voyage-code-4 rerank=rerank-3 MAX_FILES=500 app_ledger_start=0
+[requests] files found 25 walked(indexed) 25 with_pieces 25 pieces 470 stored 470 status success ingest_tokens 85648 
+[requests] done answered 29/29 repo_tokens 526963 APP_LEDGER running_total=526963
+[flask] files found 49 walked(indexed) 49 with_pieces 46 pieces 635 stored 635 status success ingest_tokens 108780 
+[flask] done answered 31/31 repo_tokens 593747 APP_LEDGER running_total=1120710
+[chartjs] files found 740 walked(indexed) 500 with_pieces 497 pieces 2251 stored 2251 status success ingest_tokens 349075 
+[chartjs] done answered 57/57 repo_tokens 1149270 APP_LEDGER running_total=2269980
+[zod] files found 314 walked(indexed) 314 with_pieces 312 pieces 3324 stored 3307 status success ingest_tokens 445026 
+[zod] done answered 37/37 repo_tokens 939034 APP_LEDGER running_total=3209014
+[excalidraw] files found 561 walked(indexed) 500 with_pieces 496 pieces 6879 stored 6877 status success ingest_tokens 1111427 
+[excalidraw] done answered 51/51 repo_tokens 1876230 APP_LEDGER running_total=5085244
+APP_LEDGER tokens=5085244 answered=205/205
+exit=0
+NETWORK allowed=548 refused=0

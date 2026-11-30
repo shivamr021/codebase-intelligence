@@ -1,0 +1,144 @@
+{
+ "removed": [
+  {
+   "id": "R4-python-01",
+   "reason": "vague: views.py:44-45 docstring and views.py:66-76 attribute comment both answer"
+  },
+  {
+   "id": "R4-python-11",
+   "reason": "vague: ctx.py:271-273 docstring and ctx.py:488-496 pop() give the same teardown order"
+  },
+  {
+   "id": "R4-javascript-03",
+   "reason": "vague: core.scale.js:174-177 and core.controller.js:344-361 both answer where an axis id and type come from"
+  },
+  {
+   "id": "R4-javascript-19",
+   "reason": "vague: core.controller.js:136-137 and platform/index.js:6-11 both answer how the platform is picked"
+  },
+  {
+   "id": "R4-typescript-09",
+   "reason": "vague: the same nested sample object is in several bench files"
+  },
+  {
+   "id": "R4-typescript-14",
+   "reason": "bogus (PF H REMOVE-BOGUS): arrowOtherEndpointInitialBinding is null unconditionally (focus.ts:500), so the 'no initial binding' premise is wrong"
+  },
+  {
+   "id": "R4-typescript-19",
+   "reason": "vague: helpers.extras.ts:129-131 and plugin.decimation.js:187-191 hold the same limit logic"
+  },
+  {
+   "id": "R4-tsx-01",
+   "reason": "test-file gold, no library re-point: replaced by R4-tsx-01-r9"
+  },
+  {
+   "id": "R4-tsx-05",
+   "reason": "test-file gold, no library re-point: replaced by R4-tsx-05-r9"
+  },
+  {
+   "id": "R4-tsx-08",
+   "reason": "vague: og.png/route.tsx:81-89 and pages/api/_og.tsx:100-108 render the same logo"
+  },
+  {
+   "id": "R4-tsx-09",
+   "reason": "test-file gold, no library re-point: replaced by R4-tsx-09-r9"
+  },
+  {
+   "id": "R4-tsx-11",
+   "reason": "test-file gold, no library re-point: replaced by R4-tsx-11-r9"
+  },
+  {
+   "id": "R4-tsx-13",
+   "reason": "test-file gold, no library re-point: replaced by R4-tsx-13-r9"
+  },
+  {
+   "id": "R4-tsx-15",
+   "reason": "test-file gold, no library re-point: replaced by R4-tsx-15-r9"
+  },
+  {
+   "id": "R4-tsx-17",
+   "reason": "vague (CK-Q owner ruling): actionToggleSearchMenu.ts:57-57 and shortcuts.ts:115-115 both answer"
+  },
+  {
+   "id": "R5-python-02",
+   "reason": "vague (CK-Q owner ruling): exceptions.py:138-139 and models.py:958-959 both answer"
+  },
+  {
+   "id": "R5-python-08",
+   "reason": "vague: models.py:293-295 docstring and models.py:638-644 prepare_body both answer"
+  },
+  {
+   "id": "R5-python-10",
+   "reason": "test-file gold, no library re-point: replaced by R5-python-10-r9"
+  },
+  {
+   "id": "R5-tsx-02",
+   "reason": "vague: gold.tsx:46-53 and gold.tsx:32-32 are two equal new-tab links"
+  },
+  {
+   "id": "R5-tsx-05",
+   "reason": "test-file gold, no library re-point: replaced by R5-tsx-05-r9"
+  },
+  {
+   "id": "R6-python-02",
+   "reason": "vague: models.py:544-546 and models.py:119-121 both fill an empty path"
+  },
+  {
+   "id": "R6-javascript-06",
+   "reason": "vague: plugin.tooltip.js:173-174 sizing and :912-915 drawing both answer"
+  },
+  {
+   "id": "R6-typescript-03",
+   "reason": "vague: own-props.ts:21-24 and survey.ts:23-24 both judge accessor pairs"
+  },
+  {
+   "id": "R6-typescript-08",
+   "reason": "vague: staticSvgScene.ts:935-937 and :913-915 are two identical catch-and-log loops"
+  },
+  {
+   "id": "R6-tsx-02",
+   "reason": "vague (CK-Q owner ruling): App.tsx:6055-6060 and App.selectionTool.ts:258-265 both answer"
+  },
+  {
+   "id": "R6-tsx-04",
+   "reason": "test-file gold, no library re-point: replaced by R6-tsx-04-r9"
+  },
+  {
+   "id": "R6-tsx-05",
+   "reason": "vague (CK-Q owner ruling): App.viewport.ts:466-469 and App.viewport.ts:51-57 both answer"
+  },
+  {
+   "id": "R6-tsx-08",
+   "reason": "test-file gold, no library re-point: replaced by R6-tsx-08-r9"
+  },
+  {
+   "id": "R7-typescript-04",
+   "reason": "vague under A9: no version named; v3 ZodError.ts:290-292 and v4 errors.ts:240-244 build the same JSON message"
+  },
+  {
+   "id": "R7-typescript-05",
+   "reason": "vague under A9: no version named; v4 errors.ts:324-335 and v3 ZodError.ts:308-321 both build per-field arrays"
+  },
+  {
+   "id": "R7-typescript-09",
+   "reason": "vague: checks.ts:14-17 and api.ts:1702-1705 both answer which options decide when a refinement runs"
+  },
+  {
+   "id": "R7-tsx-01",
+   "reason": "vague: FontPickerList.tsx:169-177 and font-metadata.ts:87-95 answer equally"
+  },
+  {
+   "id": "R7-tsx-02",
+   "reason": "vague: ImageExportDialog.tsx:155-162 and blob.ts:247-252 both answer where the error comes from"
+  },
+  {
+   "id": "R7-tsx-04",
+   "reason": "vague (CK-Q owner ruling): shapeActionPredicates.ts:64-79 and comparisons.ts:3-14 both answer"
+  },
+  {
+   "id": "R7-tsx-09",
+   "reason": "vague: index.tsx:127-136 and types.ts:1181-1212 both answer the UI options"
+  }
+ ]
+}

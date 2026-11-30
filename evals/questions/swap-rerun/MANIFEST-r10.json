@@ -1,0 +1,28 @@
+{
+ "frozen": "2026-11-25",
+ "files": {
+  "r10-unseen/queries-r10-unseen.json": "f7666d5393b97721810d3b44ea831b7e0e382c6dc3d22d5346621c4976fb0b24",
+  "r10-unseen/queries-r10-unseen-candidates.json": "235ae1560c82deac9fb3a5de89565776a4a41da708aae77355fc49cf9506d6b4",
+  "r10-unseen/questions-dropped-r10.json": "38506fdc1e372f3c1abe821e45306dea3ff37948683629f11efdfbef09d4873b",
+  "r10-unseen/queries-r10-docstring.json": "a467be032ba032557b35b651d17bddf7ebb84c694c32c066d250d15ab5513d9b",
+  "r10-unseen/writer-checks-r10.json": "f6fef85dbe7843e07ff612ac62deb6a67e44635b00625d29b191f021c249d4f6",
+  "r10-unseen/build_docstring_set.py": "eb6cfdcf086fd796e3d6b96755dc3724bf8b045a665a035a633878822930f651"
+ },
+ "reader_evidence": {
+  "/home/anshu0312/worktrees/.lane-reports/quality-fix/prototypes/reports/SCORE-R8-READERS-AB.json": "b6dc77df225a99e9fd2bec691636b203489c1ada066fd6964684420d0ac138af",
+  "/home/anshu0312/worktrees/.lane-reports/quality-fix/prototypes/r8-reader-idmap.json": "de88a84a69318aaedd261ec8b838db6241788956367fdde337d569a90283ee16",
+  "/home/anshu0312/worktrees/.lane-reports/quality-fix/prototypes/r8-readers/A/VERDICTS.json": "2aba08ea31f7be7eadb34c873732c0ed970e5cad41feeddfe046581326c936c5",
+  "/home/anshu0312/worktrees/.lane-reports/quality-fix/prototypes/r8-readers/B/VERDICTS.json": "6f036bb8f4adcd23c5a3a163dfcb025b77bdd07ba5572391d478d95514c09f20",
+  "/home/anshu0312/worktrees/.lane-reports/quality-fix/prototypes/reports/P4-r8-reader-scoring-rule.md": "0038e7fc8da2fe281ff36aa90e7ad52d869df97ac5bb158a8462e952af76a8c5"
+ },
+ "counts": {
+  "queries": 40,
+  "per_repo": {
+   "flask": 8,
+   "requests": 8,
+   "chartjs": 8,
+   "excalidraw": 8,
+   "zod": 8
+  }
+ }
+}

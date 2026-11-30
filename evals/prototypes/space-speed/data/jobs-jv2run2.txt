@@ -1,0 +1,1 @@
+jina V2 ../.venv-app/bin/python dev scores-run2-dev

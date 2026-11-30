@@ -1,0 +1,21 @@
+{
+ "id": "R5-tsx-10",
+ "reader": "r2-excalidraw-c",
+ "packet": {
+  "stem": "When a rectangle is drawn over an arrow's tip, where does a text label clicked there get bound?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/components/App.arrowText.ts:83-90"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/components/App.arrowText.ts:83-90": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/excalidraw/components/App.arrowText.ts",
+  "packages/excalidraw/components/App.textTool.ts"
+ ]
+}

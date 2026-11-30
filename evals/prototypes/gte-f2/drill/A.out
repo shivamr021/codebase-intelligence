@@ -1,0 +1,18 @@
+PROGRESS phase=load ts=1795258523
+cache /home/anshu0312/personal/ai-feature-lab/p4-chunking/gte-f2/drill/A/scores-gte-6d-drill-4d192fe85064.jsonl: 0 cached, 60 to score of 60
+`torch_dtype` is deprecated! Use `dtype` instead!
+TIME q=R4-python-01 pairs=12 s=3.656
+PROGRESS done=12 total=60 ts=1795258530
+TIME q=R4-python-02 pairs=9 s=3.014
+PROGRESS done=21 total=60 ts=1795258533
+TIME q=R4-python-03 pairs=14 s=3.221
+PROGRESS done=35 total=60 ts=1795258536
+TIME q=R4-python-04 pairs=12 s=1.917
+PROGRESS done=47 total=60 ts=1795258538
+TIME q=R4-python-05 pairs=10 s=2.058
+PROGRESS done=57 total=60 ts=1795258540
+TIME q=R4-python-06 pairs=3 s=0.700
+PROGRESS done=60 total=60 ts=1795258541
+PEAK rss_mb=1123
+NETWORK calls=0
+DONE scored=60 s=14.57

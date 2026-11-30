@@ -1,0 +1,10 @@
+app c0ddafa base_url_host=ai.mongodb.com cap=3500000 embed=voyage-code-4 rerank=rerank-3 MAX_FILES=2000 app_ledger_start=0
+QUESTIONS chartjs dev=30 heldout=9 github=10 r10=8
+QUESTIONS excalidraw dev=27 heldout=10 github=6 r10=8
+[chartjs] files found 740 walked(indexed) 740 with_pieces 737 pieces 3170 stored 3170 status success ingest_tokens 587442 
+[chartjs] done answered 57/57 repo_tokens 1413574 APP_LEDGER running_total=1413574
+[excalidraw] files found 561 walked(indexed) 561 with_pieces 557 pieces 7685 stored 7683 status success ingest_tokens 1215580 
+[excalidraw] done answered 51/51 repo_tokens 1972278 APP_LEDGER running_total=3385852
+APP_LEDGER tokens=3385852 answered=108/108
+exit=0
+NETWORK allowed=325 refused=0

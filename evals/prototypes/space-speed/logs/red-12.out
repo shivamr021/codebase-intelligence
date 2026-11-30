@@ -1,0 +1,13 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_middle_fixes_and_losses_vs_v0 ______________________
+
+    def test_middle_fixes_and_losses_vs_v0():
+>       from variants import fixes_losses
+E       ImportError: cannot import name 'fixes_losses' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+
+test_speed.py:185: ImportError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_middle_fixes_and_losses_vs_v0 - ImportError: canno...
+1 failed, 23 deselected in 0.02s
+exit 1

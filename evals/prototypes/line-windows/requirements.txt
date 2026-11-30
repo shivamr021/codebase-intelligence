@@ -1,0 +1,5 @@
+rich
+tokenizers
+tree-sitter
+tree-sitter-python
+pytest

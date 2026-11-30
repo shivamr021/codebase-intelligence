@@ -1,0 +1,1 @@
+{"log": "../shared/data/runs/20261121-134921-p4-lab-trial-lab/logs/gte.log", "pairs": 164, "seconds": 55.7, "s_per_pair": 0.34, "peak_rss_mb": 1328, "projection_10000_pairs_s_x1.2": {"by_tokens": 2785, "by_pairs": 4077, "used": 4077}, "s_per_query_50_pairs_x1.2": 20.39}

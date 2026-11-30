@@ -1,0 +1,29 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________ test_bad_cache_with_other_settings_is_never_reused[threads-2] _________
+
+tmp_path = PosixPath('/tmp/pytest-of-anshu0312/pytest-110/test_bad_cache_with_other_sett0')
+field = 'threads', other = 2
+
+    @pytest.mark.parametrize("field, other", [("threads", 2), ("max_length", 512)])
+    def test_bad_cache_with_other_settings_is_never_reused(tmp_path, field, other):
+>       from variants import SettingsMismatch, read_scores
+E       ImportError: cannot import name 'SettingsMismatch' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+
+test_speed.py:106: ImportError
+______ test_bad_cache_with_other_settings_is_never_reused[max_length-512] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-anshu0312/pytest-110/test_bad_cache_with_other_sett1')
+field = 'max_length', other = 512
+
+    @pytest.mark.parametrize("field, other", [("threads", 2), ("max_length", 512)])
+    def test_bad_cache_with_other_settings_is_never_reused(tmp_path, field, other):
+>       from variants import SettingsMismatch, read_scores
+E       ImportError: cannot import name 'SettingsMismatch' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+
+test_speed.py:106: ImportError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_bad_cache_with_other_settings_is_never_reused[threads-2]
+FAILED test_speed.py::test_bad_cache_with_other_settings_is_never_reused[max_length-512]
+2 failed, 16 deselected in 0.01s
+exit 1

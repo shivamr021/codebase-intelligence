@@ -1,0 +1,21 @@
+{
+ "id": "R6-tsx-06",
+ "reader": "r2-excalidraw-c",
+ "packet": {
+  "stem": "Is the fill-pattern choice offered when the sticky note tool is picked?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/element/src/comparisons.ts:16-17"
+  ]
+ },
+ "answers": {
+  "packages/element/src/comparisons.ts:16-17": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/element/src/comparisons.ts",
+  "packages/excalidraw/components/shapeActionPredicates.ts"
+ ]
+}

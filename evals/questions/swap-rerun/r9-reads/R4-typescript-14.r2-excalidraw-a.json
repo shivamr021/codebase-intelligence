@@ -1,0 +1,26 @@
+{
+ "id": "R4-typescript-14",
+ "reader": "r2-excalidraw-a",
+ "packet": {
+  "stem": "What does the arrow focus helper return when no initial binding exists for the arrow's other end?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/element/src/arrows/focus.ts:499-501",
+   "packages/element/src/arrows/focus.ts:430-434"
+  ]
+ },
+ "answers": {
+  "packages/element/src/arrows/focus.ts:499-501": false,
+  "packages/element/src/arrows/focus.ts:430-434": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/element/src/arrows/focus.ts",
+  "packages/element/src/binding.ts",
+  "packages/element/src/linearElementEditor.ts",
+  "packages/excalidraw/components/App.selectionTool.ts",
+  "packages/excalidraw/components/App.tsx"
+ ]
+}

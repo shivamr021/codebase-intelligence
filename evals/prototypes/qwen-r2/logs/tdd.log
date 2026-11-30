@@ -1,0 +1,49 @@
+16:16:54 rc=1 test_middle_cache_keeps_each_score_by_question_and_piece_after_reopen :: E       ModuleNotFoundError: No module named 'r2lib'
+16:17:05 rc=0 test_middle_cache_keeps_each_score_by_question_and_piece_after_reopen :: 
+16:17:13 rc=1 test_bad_a_cache_line_written_under_other_settings_is_never_reused :: E       AssertionError: assert {('R4-tsx-07'...', 'bb'): 0.1} == {('R4-tsx-07', 'aa'): 0.9}
+16:17:24 rc=0 test_bad_a_cache_line_written_under_other_settings_is_never_reused :: 
+16:17:24 rc=1 test_bad_a_torn_last_line_is_skipped_not_parsed_and_the_next_append_stays_whole :: test_r2.py:46: 
+16:17:30 rc=0 test_bad_a_torn_last_line_is_skipped_not_parsed_and_the_next_append_stays_whole :: 
+16:17:41 rc=1 test_middle_rank5_match_is_per_question_and_a_tie_keeps_the_pool_order :: E       ImportError: cannot import name 'rank5_match' from 'r2lib' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2lib.py)
+16:17:52 rc=1 test_middle_rank5_match_is_per_question_and_a_tie_keeps_the_pool_order :: E       ImportError: cannot import name 'rank5_match' from 'r2lib' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2lib.py)
+16:17:57 rc=0 test_middle_rank5_match_is_per_question_and_a_tie_keeps_the_pool_order :: 
+16:18:06 rc=1 test_middle_pick_is_the_fastest_variant_whose_rank5_sets_match_a_on_every_canary_question :: E       ImportError: cannot import name 'pick' from 'r2lib' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2lib.py)
+16:18:06 rc=0 test_middle_pick_is_the_fastest_variant_whose_rank5_sets_match_a_on_every_canary_question :: 
+16:18:16 rc=0 test_edge_a_variant_matching_99_of_100_canary_questions_is_not_picked :: 
+16:18:16 rc=1 test_edge_a_variant_matching_99_of_100_canary_questions_is_not_picked :: E       AssertionError: assert 'D' == 'A'
+16:18:16 rc=0 test_edge_a_variant_matching_99_of_100_canary_questions_is_not_picked :: 
+16:18:27 rc=0 test_bad_a_scorer_giving_every_piece_the_same_score_fails_the_canary_and_is_not_picked :: 
+16:18:27 rc=1 test_bad_a_scorer_giving_every_piece_the_same_score_fails_the_canary_and_is_not_picked :: E       AssertionError: assert {'q1': True, 'q2': True} == {'q1': False, 'q2': False}
+16:18:27 rc=0 suite :: 
+16:18:52 rc=1 test_middle_drift_band_is_the_largest_bf16_vs_fp32_gap_per_input_length_band :: E       ImportError: cannot import name 'drift_bands' from 'r2lib' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2lib.py)
+16:18:52 rc=0 test_middle_drift_band_is_the_largest_bf16_vs_fp32_gap_per_input_length_band :: 
+16:19:02 rc=1 test_middle_f_rescores_only_pieces_whose_bf16_score_can_cross_the_rank_5_line :: E       ImportError: cannot import name 'rescore_set' from 'r2lib' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2lib.py)
+16:19:02 rc=0 test_middle_f_rescores_only_pieces_whose_bf16_score_can_cross_the_rank_5_line :: 
+16:19:13 rc=0 test_edge_a_piece_exactly_on_the_drift_band_edge_is_rescored :: 
+16:19:14 rc=1 test_edge_a_piece_exactly_on_the_drift_band_edge_is_rescored :: E       AssertionError: assert ['p4', 'p5', 'p6'] == ['p3', 'p4', 'p5', 'p6']
+16:19:14 rc=0 suite :: 
+16:19:32 rc=1 test_middle_canary_takes_one_whole_question_from_each_length_band_by_total_tokens :: E       ImportError: cannot import name 'canary' from 'r2lib' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2lib.py)
+16:19:32 rc=0 test_middle_canary_takes_one_whole_question_from_each_length_band_by_total_tokens :: 
+16:19:42 rc=1 test_middle_scoring_order_is_dev_misses_then_fragile_hits_at_ranks_4_5_then_the_rest :: E       ImportError: cannot import name 'score_order' from 'r2lib' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2lib.py)
+16:19:43 rc=0 test_middle_scoring_order_is_dev_misses_then_fragile_hits_at_ranks_4_5_then_the_rest :: 
+16:20:13 rc=1 test_middle_b_reads_yes_probability_from_the_yes_and_no_rows_only :: E       ModuleNotFoundError: No module named 'r2model'
+16:20:14 rc=0 test_middle_b_reads_yes_probability_from_the_yes_and_no_rows_only :: 
+16:20:21 rc=1 test_edge_the_last_real_token_is_read_with_left_padding_and_with_right_padding :: E       ImportError: cannot import name 'last_real' from 'r2model' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2model.py)
+16:20:22 rc=0 test_edge_the_last_real_token_is_read_with_left_padding_and_with_right_padding :: 
+16:20:39 rc=1 test_middle_c_length_sorted_batches_return_scores_in_pool_order :: E       ImportError: cannot import name 'Scorer' from 'r2model' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2model.py)
+16:20:49 rc=0 test_middle_c_length_sorted_batches_return_scores_in_pool_order :: 
+16:20:57 rc=1 test_middle_e_shared_prefix_is_the_question_common_token_prefix_leaving_each_piece_a_token :: E       ImportError: cannot import name 'common_prefix_len' from 'r2model' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2model.py)
+16:20:58 rc=0 test_middle_e_shared_prefix_is_the_question_common_token_prefix_leaving_each_piece_a_token :: 
+16:21:13 rc=0 test_edge_e_shared_prefix_score_equals_the_no_prefix_score_on_a_two_piece_case :: 
+16:21:26 rc=1 test_edge_e_shared_prefix_score_equals_the_no_prefix_score_on_a_two_piece_case :: E       assert [7] == [4, 3]
+16:21:37 rc=0 test_edge_e_shared_prefix_score_equals_the_no_prefix_score_on_a_two_piece_case :: 
+16:21:40 rc=0 suite :: 
+16:21:53 rc=1 test_middle_variant_a_keeps_the_round_1_fingerprint_and_every_other_variant_gets_its_own :: E       ModuleNotFoundError: No module named 'run2'
+16:23:09 rc=0 test_middle_variant_a_keeps_the_round_1_fingerprint_and_every_other_variant_gets_its_own :: 
+16:23:17 rc=0 suite :: 
+17:14:46 rc=1 test_edge_a_pool_of_five_or_fewer_has_no_rank_5_line_so_f_rescores_nothing :: test_r2.py:254: 
+17:14:54 rc=1 test_edge_a_pool_of_five_or_fewer_has_no_rank_5_line_so_f_rescores_nothing :: test_r2.py:254: 
+17:14:57 rc=1 suite :: test_r2.py:254: 
+17:15:09 rc=0 test_edge_a_pool_of_five_or_fewer_has_no_rank_5_line_so_f_rescores_nothing :: 
+17:15:12 rc=0 suite :: 
+18:06:02 rc=0 suite :: 

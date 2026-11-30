@@ -1,0 +1,20 @@
+{
+ "id": "R4-tsx-05-r9",
+ "reader": "r2-excalidraw-a",
+ "packet": {
+  "stem": "When does the editor throttle its canvas renders, and why is throttling never used on React 17 or older?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/reactUtils.ts:38-66"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/reactUtils.ts:38-66": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/excalidraw/reactUtils.ts"
+ ]
+}

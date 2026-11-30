@@ -1,0 +1,23 @@
+{
+ "id": "R7-typescript-04",
+ "reader": "r2-zod-b",
+ "packet": {
+  "stem": "ZodError.message should return a string, but results.error.message looks like an Array with an Error-Object. Why?",
+  "repo": "zod",
+  "pin": "e32e08836e451e26f53f5ff6efe4fb92b07a47ad",
+  "candidates": [
+   "packages/zod/src/v4/core/errors.ts:240-244",
+   "packages/zod/src/v3/ZodError.ts:290-292"
+  ]
+ },
+ "answers": {
+  "packages/zod/src/v4/core/errors.ts:240-244": true,
+  "packages/zod/src/v3/ZodError.ts:290-292": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "packages/zod/src/v4/core/errors.ts",
+  "packages/zod/src/v3/ZodError.ts"
+ ]
+}

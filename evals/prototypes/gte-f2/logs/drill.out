@@ -1,0 +1,8 @@
+A exit=0
+B killed pid=3511546 after: PROGRESS done=12 total=60
+B cache lines after kill: 13
+B resume exit=0
+cache /home/anshu0312/personal/ai-feature-lab/p4-chunking/gte-f2/drill/B/scores-gte-6d-drill-4d192fe85064.jsonl: 12 cached, 48 to score of 60
+DRILL A pairs 60, B pairs 60 (lines, duplicates would show), same keys True, max abs diff 0.0
+DRILL PASS
+exit=0

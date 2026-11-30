@@ -1,0 +1,16 @@
+Running as unit: run-p1352833-i1333762.scope; invocation ID: b288020d00a14007aa61d916aa5e0310
+PROGRESS phase=load ts=1795249201
+PROGRESS done=2 total=1979 ts=1795249203
+PROGRESS done=202 total=1979 ts=1795249231
+PROGRESS done=352 total=1979 ts=1795249251
+PROGRESS done=502 total=1979 ts=1795249271
+PROGRESS done=702 total=1979 ts=1795249296
+PROGRESS done=851 total=1979 ts=1795249316
+PROGRESS done=1000 total=1979 ts=1795249339
+PROGRESS done=1248 total=1979 ts=1795249363
+PROGRESS done=1443 total=1979 ts=1795249386
+PROGRESS done=1641 total=1979 ts=1795249415
+PROGRESS done=1741 total=1979 ts=1795249436
+PROGRESS done=1840 total=1979 ts=1795249457
+PROGRESS done=1979 total=1979 ts=1795249484
+{"pairs": 1979, "seconds": 280.9, "network_calls": 0, "settings": {"model_onnx_sha256": "0ef3f7978f7bc52360864d74edc1a0e03d159af770a7767c4d5943496e616012", "model": "models--jinaai--jina-reranker-v2-base-multilingual", "revision": "9cfeff2df7d40d1b78e75e5e9cebec92a99813c9", "batch": 4, "mem_pool": "off", "threads": 8, "fastembed": "0.9.1", "onnxruntime": "1.32.0", "max_length": 1024}, "peak_rss_kb": 2881848}

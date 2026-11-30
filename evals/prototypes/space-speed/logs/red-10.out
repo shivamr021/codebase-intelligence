@@ -1,0 +1,13 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_middle_v1_sorted_batches_return_scores_in_input_order __________
+
+    def test_middle_v1_sorted_batches_return_scores_in_input_order():
+>       from variants import SortedScorer
+E       ImportError: cannot import name 'SortedScorer' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+
+test_speed.py:163: ImportError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_middle_v1_sorted_batches_return_scores_in_input_order
+1 failed, 21 deselected in 0.01s
+exit 1

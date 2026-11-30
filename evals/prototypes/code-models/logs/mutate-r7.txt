@@ -1,0 +1,28 @@
+| unmutated test_wrapper_r7.py | rc 0 | 13 passed, 4 subtests passed in 0.86s |
+| unmutated test_embed.py | rc 0 | 6 passed in 0.04s |
+| cut >= not > | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestCutCounts::test_fake_lengths_give_counts_over_each_of_three_caps |
+| keep bar 5 | `wrapper_r7.py` | RED |  |
+| keep bar 7 | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestKeepRule::test_held_out_and_github_worse_for_m1_never_change_a_dev_keep |
+| languages 2 | `wrapper_r7.py` | RED |  |
+| losses allowed | `wrapper_r7.py` | RED |  |
+| one run enough | `wrapper_r7.py` | RED |  |
+| held-out decides (qad19 held_ok) | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestKeepRule::test_held_out_and_github_worse_for_m1_never_change_a_dev_keep |
+| near +11 | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestSideScores::test_three_hand_questions_give_near10_and_with_alternates_counts |
+| near/alt ignore repo | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestSideScores::test_three_hand_questions_give_near10_and_with_alternates_counts |
+| end_line not read_end_line | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestSideScores::test_three_hand_questions_give_near10_and_with_alternates_counts |
+| alternates ignored | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestSideScores::test_three_hand_questions_give_near10_and_with_alternates_counts |
+| unreachable by file only | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestUnreachableGold::test_gold_file_with_no_chunk_in_its_repo_is_listed_and_dropped_alone |
+| no embedder swap | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestLegSaving::test_each_leg_saves_its_own_top_200_and_the_fused_50_stays_as_it_was |
+| github ranked with dev list | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestWrapperSwap::test_one_hot_swap_gives_hand_top1_depth_and_span_hits_equal_to_plain_run_ |
+| github left in dev ranking | `wrapper_r7.py` | green (NOT caught) |  |
+| legs at 50 | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestLegSaving::test_each_leg_saves_its_own_top_200_and_the_fused_50_stays_as_it_was |
+| bm25 leg not saved | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestLegSaving::test_each_leg_saves_its_own_top_200_and_the_fused_50_stays_as_it_was |
+| no base repoint | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestRerankBase::test_rerank_reads_the_base_folder_it_was_given |
+| github not re-sorted | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestRerankBase::test_rerank_reads_the_base_folder_it_was_given |
+| no BaseMismatch | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestRerankBase::test_rerank_left_on_the_bge_base_raises_base_mismatch_before_scoring |
+| no GitHub gate | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestGithubSet::test_a_github_file_changed_by_one_byte_fails_the_gate_before_any_scoring |
+| no embed_model key | `wrapper_r7.py` | RED | test_wrapper_r7.py::TestWrapperSwap::test_one_hot_swap_gives_hand_top1_depth_and_span_hits_equal_to_plain_run_ |
+| batches shortest first | `embed.py` | RED | test_embed.py::TestTokenBudgetBatches::test_hand_lengths_give_longest_first_batches_within_the_padded_budget |
+| budget check < | `embed.py` | RED | test_embed.py::TestTokenBudgetBatches::test_hand_lengths_give_longest_first_batches_within_the_padded_budget |
+| raw not padded tokens | `embed.py` | RED | test_embed.py::TestTokenBudgetBatches::test_hand_lengths_give_longest_first_batches_within_the_padded_budget |
+| fixed batch size 16 | `embed.py` | RED | test_embed.py::TestTokenBudgetBatches::test_hand_lengths_give_longest_first_batches_within_the_padded_budget |

@@ -1,0 +1,23 @@
+{
+ "canary": [
+  "R6-typescript-05",
+  "R7-tsx-05",
+  "R4-javascript-09",
+  "R5-tsx-01",
+  "R4-javascript-05",
+  "R4-typescript-20"
+ ],
+ "timing": [
+  "R4-javascript-09",
+  "R5-tsx-01"
+ ],
+ "seed": 20261121,
+ "tokens": {
+  "R6-typescript-05": 14556,
+  "R7-tsx-05": 16981,
+  "R4-javascript-09": 18266,
+  "R5-tsx-01": 18742,
+  "R4-javascript-05": 20487,
+  "R4-typescript-20": 21547
+ }
+}
