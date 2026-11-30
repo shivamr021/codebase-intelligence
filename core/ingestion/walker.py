@@ -36,8 +36,13 @@ from config import MAX_FILES
 # -----------------------------------------------------------------------
 SUPPORTED_EXTENSIONS = {
     ".py":  "python",
+    ".pyi": "python",       # type stub files
     ".js":  "javascript",
+    ".mjs": "javascript",   # ES module JavaScript
+    ".cjs": "javascript",   # CommonJS JavaScript
     ".ts":  "typescript",
+    ".mts": "typescript",   # ES module TypeScript
+    ".cts": "typescript",   # CommonJS TypeScript
     ".jsx": "javascript",   # JSX uses the javascript grammar
     ".tsx": "typescript",   # TSX uses the typescript grammar
 }

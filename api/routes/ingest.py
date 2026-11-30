@@ -462,7 +462,7 @@ def _ingest_collection(request, repo_name, commit_sha, owner, repo, collection_n
                 status_code=400,
                 detail=(
                     f"No supported source files found in '{repo_name}'. "
-                    f"Supported: .py, .js, .ts, .jsx, .tsx"
+                    f"Supported: .py, .pyi, .js, .mjs, .cjs, .ts, .mts, .cts, .jsx, .tsx"
                 ),
             )
 
