@@ -124,6 +124,16 @@ def test_zip_over_size_cap_is_refused_before_extracting(monkeypatch, dirs):
     assert clone_with_caps(monkeypatch, dirs, max_bytes=11, max_entries=50) == ("error", [], [])
 
 
+def test_zip_over_size_cap_never_calls_extractall(monkeypatch, dirs):
+    # Bad, new (GAP-64 order). Break: the cap check moves after extractall; the error path's cleanup
+    # then deletes the files, so an empty-folder check passes while a zip bomb already hit the disk.
+    import zipfile
+    calls = []
+    monkeypatch.setattr(zipfile.ZipFile, "extractall", lambda self, *a, **k: calls.append(a))
+    status, _, _ = clone_with_caps(monkeypatch, dirs, max_bytes=11, max_entries=50)
+    assert (status, calls) == ("error", [])
+
+
 @pytest.mark.parametrize("max_bytes, max_entries, want", [
     (12, 2, ("cloned", ["repo-abc/a.py", "repo-abc/b.py"], [])),  # exactly at both caps: allowed
     (50, 1, ("error", [], [])),                                    # one entry over the entry cap: refused
