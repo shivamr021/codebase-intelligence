@@ -8,6 +8,7 @@ call time. The API key is only ever put in the request header; it is never print
 """
 
 import json
+import math
 import threading
 import time
 import urllib.error
@@ -196,3 +197,28 @@ def embed_documents(texts: list[str]) -> list[list[float]]:
 def embed_query(text: str) -> list[float]:
     """Vector for one question (input_type query, the question text only)."""
     return _embed([text], "query")[0]
+
+
+RERANK_TOP_K, DOC_CAP = 50, 32000  # lab rerank_r1.py:53-54: scores asked for, bge tokens counted per document
+
+
+def rerank(query: str, documents: list[str]) -> list[float]:
+    """rerank-3 relevance scores by input position (lab rerank_body and check_reply)."""
+    body = {"query": query, "documents": list(documents), "model": config.VOYAGE_RERANK_MODEL,
+            "top_k": RERANK_TOP_K, "truncation": TRUNCATION}
+    q = count_tokens(query)
+    estimate = sum(min(count_tokens(d), DOC_CAP) + q for d in documents)  # lab request_estimate
+    doc = _post("/rerank", body, estimate)
+    rows, n = doc.get("data", doc.get("results")), len(documents)
+    if not isinstance(rows, list) or len(rows) != n:
+        raise VoyageError(f"Voyage rerank reply holds {len(rows) if isinstance(rows, list) else None} "
+                          f"scores for {n} documents")
+    scores = [None] * n
+    for row in rows:
+        i, s = row.get("index"), row.get("relevance_score")
+        if not isinstance(i, int) or isinstance(i, bool) or not 0 <= i < n or scores[i] is not None:
+            raise VoyageError(f"Voyage rerank reply index {i}")
+        if not isinstance(s, (int, float)) or isinstance(s, bool) or not math.isfinite(s):
+            raise VoyageError(f"Voyage rerank reply score {s} at index {i}")
+        scores[i] = float(s)
+    return scores

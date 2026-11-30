@@ -73,6 +73,21 @@ def test_voyage_429_and_5xx_are_retried_six_times_then_the_search_fails(harness,
         503, "Voyage unavailable: Voyage 503 after 6 retries", 7, [2, 4, 8, 16, 32, 64])
 
 
+FILLERS = "".join(f"def filler_{i:02d}(value):\n    # keeps the filler step number {i}\n    return value + {i}\n\n\n"
+                  for i in range(55))  # 55 pieces: more than the 50 the vector leg returns
+TARGET = "def receipt_window(order):\n    return RECEIPT_TTL_SECONDS\n"
+
+
+def test_question_only_bm25_matches_still_reaches_the_answer(harness, ingest):
+    # Edge (BM25 leg + RRF). The target's vector points away from every question, so it ranks last of 56 in the
+    # vector leg and misses its top 50. Break: no BM25 leg, a BM25 leg without the split identifier parts, or RRF
+    # that drops the keyword leg, so receipt_window never reaches the rerank.
+    harness.voyage.vectors["shop.py :: receipt_window\n" + TARGET.rstrip("\n")] = [0.0] * 1023 + [-1.0]
+    assert ingest({"shop.py": FILLERS + TARGET}).status_code == 200
+    response = ask("What is RECEIPT_TTL_SECONDS?")
+    assert (response.status_code, response.json()["sources"][0]["name"]) == (200, "receipt_window")
+
+
 QUESTION = "Where is the cart total computed?"  # word tokenizer: 6 words + [CLS] + [SEP] = 8 tokens
 
 

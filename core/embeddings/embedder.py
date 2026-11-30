@@ -28,6 +28,7 @@ from qdrant_client.http.models import Distance, PayloadSchemaType, PointStruct, 
 
 from config import QDRANT_URL, QDRANT_API_KEY, QDRANT_TIMEOUT
 from core.embeddings import voyage
+from core.retrieval import keyword
 
 _qdrant: QdrantClient | None = None
 
@@ -56,6 +57,7 @@ def _upload(coll: str, chunks: Iterable[dict], repo_name: str, commit_hash: str 
                 name: VectorParams(size=len(vecs[0]), distance=Distance.COSINE)})
         get_client().upsert(coll, points=[PointStruct(id=i, vector={name: v}, payload=p)
                                      for i, v, p in zip(ids, vecs, payloads)])
+        keyword.forget(coll)  # the BM25 corpus of this collection changed
         written += [str(uuid.UUID(i)) for i in ids]
     return written
 
@@ -175,6 +177,7 @@ def _delete_if_exists(collection_name: str) -> None:
     existing = [c.name for c in get_client().get_collections().collections]
     if collection_name in existing:
         get_client().delete_collection(collection_name)
+        keyword.forget(collection_name)
         print(f"[embedder.py] Deleted existing collection '{collection_name}'")
 
 
@@ -318,6 +321,7 @@ def delete_points(collection_name: str, ids: set[str]) -> int:
     from qdrant_client.models import PointIdsList
 
     get_client().delete(collection_name=collection_name, points_selector=PointIdsList(points=sorted(ids)))
+    keyword.forget(collection_name)
     print(f"[embedder.py] Deleted {len(ids)} stale points from '{collection_name}'")
     return len(ids)
 
@@ -331,3 +335,4 @@ def retag_commit(collection_name: str, commit_hash: str) -> None:
     from qdrant_client.models import Filter
 
     get_client().set_payload(collection_name, payload={"commit_hash": commit_hash}, points=Filter(must=[]))
+    keyword.forget(collection_name)

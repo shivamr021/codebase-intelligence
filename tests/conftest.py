@@ -191,7 +191,7 @@ def harness(shell_env, monkeypatch, model_cache):
             patch(name)
 
     h.patch, h.reload = patch, reload
-    reload()
+    reload(*[name for name in ("core.retrieval.keyword",) if importlib.util.find_spec(name)])  # no BM25 index from an earlier store
     list(map(patch, (*QDRANT_ATTRS, "core.llm.client", *([VOYAGE] if importlib.util.find_spec(VOYAGE) else []))))
     yield h
     monkeypatch.undo()

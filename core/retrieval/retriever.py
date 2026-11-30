@@ -33,6 +33,7 @@ from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedR
 from config import QDRANT_URL, QDRANT_API_KEY, QDRANT_TIMEOUT
 # Same model and vector name as embedder.py — see module docstring above
 from core.embeddings import voyage
+from core.retrieval import keyword
 
 _qdrant: QdrantClient | None = None
 
@@ -45,10 +46,45 @@ def get_client() -> QdrantClient:
     return _qdrant
 
 
-# Default number of chunks to retrieve per query.
-# 5 chunks × ~750 tokens each = ~3750 tokens of context.
-# Well within Groq's 6000 TPM limit per request.
+# Default number of chunks to retrieve per query: the lab R1c top_k (collapse k=5).
+# 5 pieces of at most 512 bge tokens each is about 2,600 tokens of context. Groq's per-minute
+# token limit for the model is unverified here (the old comment said 6000 TPM; never checked, GAP-51).
 DEFAULT_TOP_K = 5
+
+# R1c numbers, all lab values (ADR 0001)
+RRF_K, RRF_PER_LEG = 60, 50  # lab shared/retrieval.py:861
+RERANK_DEPTH = 50  # fused ids sent to rerank-3 (lab rerank_r1.py TOP_K, arm r1c "V1's fused 50")
+COLLAPSE_WALK = 50  # ranked pieces the collapse looks through (lab fixplan/collapse.py:8)
+
+
+def rrf(legs: list[list[str]], k: int = RRF_K, n: int = RRF_PER_LEG) -> list[str]:
+    """Reciprocal rank fusion (lab retrieval.rrf): sum of 1 / (k + rank) over the top n of each
+    leg; ties keep first-appearance order, the vector leg read first."""
+    score: dict[str, float] = {}
+    for leg in legs:
+        for rank, ident in enumerate(leg[:n], start=1):
+            score[ident] = score.get(ident, 0.0) + 1 / (k + rank)
+    return sorted(score, key=lambda i: -score[i])
+
+
+def rank_positions(scores: list[float]) -> list[int]:
+    """Positions sorted by score, best first, ties by input position (lab rerank_r1.rank_positions)."""
+    return sorted(range(len(scores)), key=lambda k: (-scores[k], k))
+
+
+def _overlaps(a: dict, b: dict) -> bool:
+    """Same file and shared lines (lab collapse._overlaps; one collection is one repo, and a
+    piece is whole lines, so its read end is its end_line)."""
+    return a["file_path"] == b["file_path"] and a["start_line"] <= b["end_line"] and a["end_line"] >= b["start_line"]
+
+
+def collapse_top(ranked: list[tuple[dict, float]], k: int) -> list[tuple[dict, float]]:
+    """The first k of the top COLLAPSE_WALK pieces that overlap no higher kept piece (lab collapse_top)."""
+    kept: list[tuple[dict, float]] = []
+    for piece, score in ranked[:COLLAPSE_WALK]:
+        if len(kept) < k and not any(_overlaps(piece, higher) for higher, _ in kept):
+            kept.append((piece, score))
+    return kept
 
 
 def retrieve_chunks(
@@ -110,30 +146,35 @@ def retrieve_chunks(
             ]
         )
 
-    # Perform semantic search
+    # R1c search (lab order): vector leg 50 + BM25 leg 50 -> RRF -> rerank-3 over the fused 50
+    # -> collapse -> top_k
     try:
-        results = get_client().query_points(
+        vector_leg = [(str(p.id), p.payload) for p in get_client().query_points(
             collection_name=coll,
             query=voyage.embed_query(query),
             using=voyage.vector_name(),
             query_filter=query_filter,
-            limit=top_k,
+            limit=RRF_PER_LEG,
             with_payload=True,
-        ).points
+        ).points]
+        keyword_leg = keyword.search(get_client(), coll, commit_hash, query, RRF_PER_LEG)
 
-        # Each point has: .id, .score, .payload (what we stored)
+        payloads = dict(vector_leg + keyword_leg)
+        fused = rrf([[i for i, _ in vector_leg], [i for i, _ in keyword_leg]])[:RERANK_DEPTH]
+        if not fused:
+            return []
+        scores = voyage.rerank(query, [payloads[i]["text"] for i in fused])
+        ranked = [(payloads[fused[k]], scores[k]) for k in rank_positions(scores)]
+
         chunks = []
-        for result in results:
+        for payload, score in collapse_top(ranked, top_k):
             # Drop "document": qdrant-client 1.9.1 also stored the text there
-            chunk = {k: v for k, v in result.payload.items() if k != "document"}
-
-            # Add the similarity score — useful for debugging and
-            # for filtering low-quality results
-            chunk["score"] = round(result.score, 4)
+            chunk = {k: v for k, v in payload.items() if k != "document"}
+            chunk["score"] = round(score, 4)  # the rerank-3 relevance score
             chunks.append(chunk)
 
         print(
-            f"[retriever.py] Query: '{query[:50]}...' → "
+            f"[retriever.py] Query: {query!r} → "
             f"{len(chunks)} chunks retrieved from '{repo_name}'"
         )
         return chunks
