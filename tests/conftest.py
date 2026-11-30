@@ -70,15 +70,18 @@ def x1_model(harness, monkeypatch):  # opt-in X1; the default fake stays for eve
     monkeypatch.setattr(qdrant_fastembed.QdrantFastembedMixin, "embedding_models", {})
     return WordEmbedding
 
-@pytest.fixture
-def x2_tokenizer(tmp_path):  # X2: word-level tokenizer.json, one token per whitespace word, plus [CLS] and [SEP]
+def word_tokenizer():  # one token per whitespace word, plus [CLS] and [SEP]: hand-countable token numbers
     from tokenizers import Tokenizer, models, pre_tokenizers, processors
     tok = Tokenizer(models.WordLevel(vocab={"[UNK]": 0, "[CLS]": 1, "[SEP]": 2}, unk_token="[UNK]"))
     tok.pre_tokenizer = pre_tokenizers.WhitespaceSplit()
     tok.post_processor = processors.TemplateProcessing(single="[CLS] $A [SEP]", special_tokens=[("[CLS]", 1), ("[SEP]", 2)])
+    return tok
+
+@pytest.fixture
+def x2_tokenizer(tmp_path):  # X2: word-level tokenizer.json, one token per whitespace word, plus [CLS] and [SEP]
     path = tmp_path / "model" / "tokenizer.json"
     path.parent.mkdir(exist_ok=True)
-    tok.save(str(path))
+    word_tokenizer().save(str(path))
     return path
 
 @pytest.fixture
@@ -92,6 +95,7 @@ def model_cache(tmp_path_factory):  # X3: the baked cache as the Dockerfile leav
         snapshot(cache, model).mkdir(parents=True)
         for name in MODEL_FILES:
             (snapshot(cache, model) / name).write_text("")  # names only; the fake model never reads them
+        word_tokenizer().save(str(snapshot(cache, model) / "tokenizer.json"))  # the window counter reads this one
         (snapshot(cache, model).parents[1] / "refs").mkdir()
         (snapshot(cache, model).parents[1] / "refs" / "main").write_text("0" * 40)
     return cache

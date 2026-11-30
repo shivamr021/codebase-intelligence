@@ -58,6 +58,7 @@ from core.ingestion.cloner import resolve_repo, clone_repo
 from core.ingestion.walker import walk_repo
 from core.ingestion.chunker import INDEX_VERSION, chunk_files, read_index_version
 from core.ingestion.diff import compute_file_diff
+from core.ingestion.windows import headed_windows
 from core.embeddings.embedder import (
     count_points,
     embed_and_store,
@@ -546,7 +547,7 @@ def _ingest_collection(request, repo_name, commit_sha, owner, repo, collection_n
             # ── Chunk and upsert ONLY changed files, streamed ──────────
             files_to_chunk = diff["added"] + diff["modified"]
             largest = {}  # each changed file's largest chunk, for the architecture
-            new_chunks = track_largest(chunk_files(files_to_chunk), largest)
+            new_chunks = headed_windows(track_largest(chunk_files(files_to_chunk), largest), files_to_chunk)
 
             chunks_stored, new_ids = 0, []
             if files_to_chunk:
@@ -615,7 +616,8 @@ def _ingest_collection(request, repo_name, commit_sha, owner, repo, collection_n
             # The first chunk is read before embed_and_store() replaces
             # the old collection, so an empty stream never touches it.
             largest = {}  # each file's largest chunk, for the architecture
-            stream = track_largest(chunk_files(file_list), largest)
+            # R1c units: headed line windows (core/ingestion/windows.py); the architecture keeps the units
+            stream = headed_windows(track_largest(chunk_files(file_list), largest), file_list)
             first = next(stream, None)
 
             if first is None:
