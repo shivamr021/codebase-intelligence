@@ -33,6 +33,10 @@ class VoyageError(RuntimeError):
     """A Voyage call failed; the message never holds the key."""
 
 
+class TokenLimitError(VoyageError):
+    """Voyage answered 400 about tokens: the request held too many for one batch."""
+
+
 def vector_name() -> str:
     """The Qdrant vector name of the stored pieces: the embedding model's name."""
     return config.VOYAGE_EMBED_MODEL
@@ -140,6 +144,8 @@ def _attempt(path: str, body: dict, estimate: int) -> tuple[dict | None, str]:
             raise VoyageError(f"Voyage auth refused (status {status})")
         if status == 402 or (status in (403, 429) and "quota" in detail):
             raise VoyageError(f"Voyage quota reached (status {status})")
+        if status == 400 and "token" in detail:  # lab voyage_v1.py:385: the caller splits the group
+            raise TokenLimitError(f"Voyage status {status} (token limit)")
         if not (status == 429 or 500 <= status <= 599):
             raise VoyageError(f"Voyage status {status}")
         billed = estimate
@@ -181,11 +187,24 @@ def _vectors(doc: dict, n: int) -> list[list[float]]:
     return out
 
 
+def _embed_body(body: dict) -> list[list[float]]:
+    """Vectors of one request body. On a token-limit 400 the group is split in half (len // 2),
+    first half first, as lab voyage_v1.py:385-394 does; a lone text that still gets it raises."""
+    texts = body["input"]
+    estimate = sum(count_tokens(t) for t in texts)  # lab: the bge count of the request's texts
+    try:
+        return _vectors(_post("/embeddings", body, estimate), len(texts))
+    except TokenLimitError:
+        if len(texts) == 1:
+            raise
+    half = len(texts) // 2
+    return _embed_body(dict(body, input=texts[:half])) + _embed_body(dict(body, input=texts[half:]))
+
+
 def _embed(texts: list[str], input_type: str) -> list[list[float]]:
     out = []
     for body in batch_bodies(texts, input_type):
-        estimate = sum(count_tokens(t) for t in body["input"])  # lab: the bge count of the request's texts
-        out += _vectors(_post("/embeddings", body, estimate), len(body["input"]))
+        out += _embed_body(body)
     return out
 
 

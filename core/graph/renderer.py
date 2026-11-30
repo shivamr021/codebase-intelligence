@@ -88,10 +88,13 @@ def render_graph_html(G: nx.DiGraph) -> str:
     # -----------------------------------------------------------------------
     # Detect which nodes are part of circular dependencies.
     # We'll colour these red to make them immediately visible.
+    # A node is on a cycle iff its strongly connected group has 2+ nodes
+    # (self-imports add no edge); linear time, unlike listing every cycle.
     # -----------------------------------------------------------------------
     cycle_nodes = set()
-    for cycle in nx.simple_cycles(G):
-        cycle_nodes.update(cycle)
+    for group in nx.strongly_connected_components(G):
+        if len(group) > 1:
+            cycle_nodes.update(group)
 
     # -----------------------------------------------------------------------
     # Create Pyvis Network object.

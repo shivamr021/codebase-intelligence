@@ -14,11 +14,15 @@ import shutil
 import stat
 import zipfile
 import tempfile
+import time
 
 import requests
 from urllib3.exceptions import ReadTimeoutError
 
-from config import TMP_DIR, GITHUB_TOKEN, MAX_ZIP_BYTES, MAX_ZIP_ENTRIES
+from config import (
+    TMP_DIR, GITHUB_TOKEN, MAX_ZIP_BYTES, MAX_ZIP_ENTRIES, DOWNLOAD_DEADLINE_SECONDS,
+    MAX_DOWNLOAD_BYTES,
+)
 
 
 def fetch_head_commit(owner: str, repo: str) -> str | None:
@@ -261,6 +265,11 @@ DOWNLOAD_CHUNK_BYTES = 64 * 1024
 TIMEOUT_MESSAGE = "Download timed out after 60s. Repository may be too large."
 
 
+def _download_error(message: str) -> dict:
+    print(f"[cloner.py] {message}")
+    return {"status": "error", "message": message, "repo_name": None, "local_path": None}
+
+
 def _is_read_timeout(exc: Exception) -> bool:
     """iter_content re-raises a urllib3 read timeout as requests ConnectionError."""
     return isinstance(exc, requests.exceptions.ConnectionError) and any(
@@ -325,6 +334,7 @@ def clone_repo(
         print(f"[cloner.py] Downloading default branch...")
 
     zip_path = None
+    started = time.monotonic()
     try:
         # Try each URL in order (single URL for branch/commit, main+master for default)
         # stream=True: the body is read piece by piece below, never held whole
@@ -355,8 +365,19 @@ def clone_repo(
         ) as f:
             zip_path = f.name
             for piece in response.iter_content(chunk_size=DOWNLOAD_CHUNK_BYTES):
-                f.write(piece)
                 size += len(piece)
+                # Stop mid-stream (F2); `finally` deletes the half file.
+                if size > MAX_DOWNLOAD_BYTES:
+                    return _download_error(
+                        f"Repository archive is larger than the "
+                        f"{MAX_DOWNLOAD_BYTES / 1024 / 1024:.0f} MB download limit."
+                    )
+                if time.monotonic() - started > DOWNLOAD_DEADLINE_SECONDS:
+                    return _download_error(
+                        f"Download took longer than {DOWNLOAD_DEADLINE_SECONDS}s. "
+                        f"Repository may be too large."
+                    )
+                f.write(piece)
 
         print(f"[cloner.py] Downloaded {size / 1024:.1f} KB, extracting...")
 

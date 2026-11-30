@@ -82,6 +82,16 @@ MAX_FILES: int = int(os.getenv("MAX_FILES", "2000"))
 MAX_ZIP_BYTES: int = int(os.getenv("MAX_ZIP_BYTES", str(500 * 1024 * 1024)))
 MAX_ZIP_ENTRIES: int = int(os.getenv("MAX_ZIP_ENTRIES", "50000"))
 
+# Cap on the compressed archive while it streams to disk (F2). 200 MB fits
+# the Space's disk and the 300 s deadline; never above the unzipped cap.
+MAX_DOWNLOAD_BYTES: int = int(
+    os.getenv("MAX_DOWNLOAD_BYTES", str(min(200 * 1024 * 1024, MAX_ZIP_BYTES)))
+)
+
+# Total time allowed for downloading one repo archive (seconds). The per-read
+# timeout alone never fires on a slow but steady stream (F2).
+DOWNLOAD_DEADLINE_SECONDS: int = int(os.getenv("DOWNLOAD_DEADLINE_SECONDS", "300"))
+
 # -----------------------------------------------------------------------
 # Model settings (optional, typed by a person into a dashboard)
 # An empty value falls back to the default. A value that is not a whole

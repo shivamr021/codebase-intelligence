@@ -9,6 +9,10 @@ from core.llm.prompts import (
 # Summary returned when the architecture step fails; callers must not save it.
 ARCHITECTURE_FAILED = "Architecture generation failed."
 
+# Most file paths listed in the Groq prompt (F4): 300 paths stay near 3k tokens,
+# inside the 6000 TPM tier; repos at or under it still list every file (AD7).
+MAX_PROMPT_PATHS = 300
+
 
 _RESERVED_IDS = ("graph", "end", "subgraph", "flowchart")
 _LABEL_OR_ID = re.compile(
@@ -71,7 +75,18 @@ def generate_architecture(
         for chunk in chunks
     })
 
-    repo_structure = "\n".join(files)
+    if len(files) > MAX_PROMPT_PATHS:
+        # Files whose code is sampled are listed first, so the prompt never
+        # names more than the cap and the samples stay inside the structure.
+        sampled = {chunk["file_path"] for chunk in chunks} & set(files)
+        kept = sorted(sampled)[:MAX_PROMPT_PATHS]
+        kept += [f for f in files if f not in sampled][:MAX_PROMPT_PATHS - len(kept)]
+        files_shown = sorted(kept)
+    else:
+        files_shown = files
+    repo_structure = "\n".join(files_shown)
+    if len(files) > MAX_PROMPT_PATHS:
+        repo_structure += f"\n... and {len(files) - MAX_PROMPT_PATHS} more files not listed"
 
     prompt = EXPLAIN_ARCHITECTURE.format(
         node_count=architecture_context["node_count"],

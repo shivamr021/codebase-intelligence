@@ -14,6 +14,7 @@ which an incremental ingest no longer has as one sequence.
 
 import re
 import threading
+from collections import OrderedDict
 
 import numpy as np
 from qdrant_client.models import FieldCondition, Filter, MatchValue
@@ -22,7 +23,9 @@ WORD = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*|[0-9]+")
 CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 SCROLL_PAGE = 1000  # points per scroll page when loading a corpus
 
-_cache: dict[tuple[str, str | None], "BM25Index"] = {}
+MAX_BM25_INDEXES = 8  # (collection, commit) indexes kept in memory, least recently used evicted first (F7)
+
+_cache: "OrderedDict[tuple[str, str | None], BM25Index]" = OrderedDict()  # least recently used first
 _writes: dict[str, int] = {}  # writes seen per collection, so an index built across a write is not kept
 _lock = threading.Lock()
 
@@ -69,13 +72,19 @@ def _corpus(client, coll: str, commit_hash: str | None) -> list[tuple[str, dict]
 
 def search(client, coll: str, commit_hash: str | None, question: str, k: int) -> list[tuple[str, dict]]:
     """The BM25 top k of one collection (only `commit_hash` points when given)."""
+    key = (coll, commit_hash)
     with _lock:
-        index, generation = _cache.get((coll, commit_hash)), _writes.get(coll, 0)
+        index, generation = _cache.get(key), _writes.get(coll, 0)
+        if index is not None:
+            _cache.move_to_end(key)  # now the most recently used
     if index is None:
         index = BM25Index(_corpus(client, coll, commit_hash))
         with _lock:
             if _writes.get(coll, 0) == generation:  # no write landed while it was built
-                _cache[(coll, commit_hash)] = index
+                _cache[key] = index
+                _cache.move_to_end(key)
+                while len(_cache) > MAX_BM25_INDEXES:
+                    _cache.popitem(last=False)
     return index.search(question, k)
 
 

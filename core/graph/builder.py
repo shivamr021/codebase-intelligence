@@ -39,6 +39,8 @@ Interview talking point:
 """
 
 import os
+from itertools import islice
+
 import networkx as nx
 from tree_sitter import Language, Parser
 import tree_sitter_python as tspython
@@ -56,6 +58,15 @@ LANGUAGE_MAP = {
     "javascript": JS_LANGUAGE,
     "typescript": TS_LANGUAGE,
 }
+
+# A dense import knot has billions of simple cycles; the stats count stops here
+# (F1). Counting is lazy, so reaching the cap never lists the rest.
+CYCLE_COUNT_CAP = 1000
+
+
+def count_cycles(G: nx.DiGraph, cap: int = CYCLE_COUNT_CAP) -> int:
+    """Number of simple cycles in G, exact up to `cap`, never more than `cap`."""
+    return sum(1 for _ in islice(nx.simple_cycles(G), cap))
 
 
 def _get_python_imports(source_bytes: bytes, parser: Parser) -> list[str]:
@@ -457,9 +468,9 @@ def build_dependency_graph(file_list: list[dict]) -> nx.DiGraph:
     )
 
     # Detect and log circular dependencies (cycles in the directed graph)
-    cycles = list(nx.simple_cycles(G))
+    cycles = list(islice(nx.simple_cycles(G), 5))
     if cycles:
-        print(f"[builder.py] Found {len(cycles)} circular dependencies:")
+        print("[builder.py] Found circular dependencies, for example:")
         for cycle in cycles[:5]:  # Log first 5 only
             print(f"  {' → '.join(cycle)} → {cycle[0]}")
     else:
@@ -487,13 +498,10 @@ def get_graph_stats(G: nx.DiGraph) -> dict:
         if count > 0
     ]
 
-    # Count cycles
-    cycles = list(nx.simple_cycles(G))
-
     return {
         "nodes":            G.number_of_nodes(),
         "edges":            G.number_of_edges(),
-        "cycles":           len(cycles),
+        "cycles":           count_cycles(G),
         "most_depended_on": most_depended,
     }
 

@@ -42,6 +42,7 @@ def get_client() -> QdrantClient:
 
 
 UPLOAD_GROUP = 100  # points per Qdrant upsert request, and texts per Voyage embed call group (AD7 streaming)
+UPSERT_ATTEMPTS = 3  # tries per upload group when Qdrant answers an error (F5); a blip must not fail the run
 
 
 def _upload(coll: str, chunks: Iterable[dict], repo_name: str, commit_hash: str | None) -> list[str]:
@@ -55,8 +56,14 @@ def _upload(coll: str, chunks: Iterable[dict], repo_name: str, commit_hash: str 
         if not written and not get_client().collection_exists(coll):
             get_client().create_collection(coll, vectors_config={
                 name: VectorParams(size=len(vecs[0]), distance=Distance.COSINE)})
-        get_client().upsert(coll, points=[PointStruct(id=i, vector={name: v}, payload=p)
-                                     for i, v, p in zip(ids, vecs, payloads)])
+        points = [PointStruct(id=i, vector={name: v}, payload=p) for i, v, p in zip(ids, vecs, payloads)]
+        for attempt in range(1, UPSERT_ATTEMPTS + 1):  # the vectors are kept: a retry never re-embeds
+            try:
+                get_client().upsert(coll, points=points)
+                break
+            except UnexpectedResponse:
+                if attempt == UPSERT_ATTEMPTS:
+                    raise
         keyword.forget(coll)  # the BM25 corpus of this collection changed
         written += [str(uuid.UUID(i)) for i in ids]
     return written
