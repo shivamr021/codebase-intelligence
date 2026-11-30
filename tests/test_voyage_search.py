@@ -1,6 +1,13 @@
 """tests/test_voyage_search.py — lane voyage-search: the R1c port (line windows + `file :: name` headers, Voyage vectors,
 BM25, RRF, rerank-3, collapse, top_k) and the Voyage token ledger. Voyage, Groq and GitHub are faked at their HTTP edge;
 Qdrant is the harness in-memory store."""
+import ast
+import importlib.util
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
 import pytest
 import requests
 from fastapi.testclient import TestClient
@@ -103,6 +110,108 @@ def test_piece_overlapping_a_higher_ranked_piece_is_dropped_from_the_sources(har
     assert ingest({"cart.py": "\n".join(CART) + "\n"}).status_code == 200
     sources = ask("How does the cart total work?").json()["sources"]
     assert [(s["name"], s["lines"], s["score"]) for s in sources] == [("total", "2-4", 0.9), ("clear", "6-8", 0.7)]
+
+
+RESTARTED = """
+import sys
+from qdrant_client import QdrantClient
+from core.retrieval import keyword
+client = QdrantClient(path=sys.argv[1])
+print([payload["name"] for _, payload in keyword.search(client, "o--demo", None, "cart_total", 50)])
+"""
+
+
+def test_bm25_index_survives_a_restart_after_an_unchanged_reingest(harness, ingest, tmp_path):
+    # Edge (BM25 storage). A Qdrant kept on disk stands in for Qdrant Cloud (the one exception to ":memory:": a new
+    # process must open the same store). Break: the BM25 index lives only in the ingesting process, or the
+    # unchanged re-ingest drops it.
+    import subprocess, sys  # noqa: E401
+    from qdrant_client import QdrantClient
+    from conftest import QDRANT_ATTRS
+    disk = QdrantClient(path=str(tmp_path / "qdrant"))
+    for name in QDRANT_ATTRS:
+        harness.patch(name, disk)
+    assert [ingest(SHOP).status_code, ingest(SHOP).status_code] == [200, 200]
+    disk.close()
+    run = subprocess.run([sys.executable, "-c", RESTARTED, str(tmp_path / "qdrant")], capture_output=True, text=True,
+                         cwd=str(__import__("pathlib").Path(__file__).parents[1]), timeout=60)
+    assert (run.returncode, run.stdout.strip()) == (0, "['cart_total']"), run.stderr[-2000:]
+
+
+LAB = Path("/home/anshu0312/personal/ai-feature-lab/p4-chunking")  # the source of truth, read only (ADR 0001)
+PARITY = {"cart.py": "\n".join(CART) + "\n\n\ndef cart_discount(cart, rate):\n    # the discount on the cart total\n"
+                     "    return cart.total() * rate\n",
+          "steps.py": "def count_steps(n):\n" + "    n += 1\n" * 180 + "    return n\n\n\n"
+                      "def tally_total(rows):\n    # the total of every tally row\n    return sum(rows)\n"}
+# The app chunker's units of PARITY (the lab cuts the app's units too): (file, name, start, end)
+UNITS = [("cart.py", "Cart", 1, 8), ("cart.py", "total", 2, 4), ("cart.py", "clear", 6, 8),
+         ("cart.py", "cart_discount", 11, 13), ("steps.py", "count_steps", 1, 182), ("steps.py", "tally_total", 185, 187)]
+
+
+@pytest.fixture
+def lab(monkeypatch):  # the lab's pure modules, loaded by path; sys.path, bytecode flag and sys.modules restored after
+    if not LAB.is_dir():
+        pytest.skip(f"lab not found at {LAB}: the parity test needs the lab's own code")
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    monkeypatch.setattr(sys, "dont_write_bytecode", sys.dont_write_bytecode)
+    before = set(sys.modules)
+
+    def load(rel):
+        spec = importlib.util.spec_from_file_location("lab_" + Path(rel).stem, LAB / rel)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+    # line-windows/main.py imports tree-sitter 0.22 at module level (scorer.py:50), which this app pins at 0.21;
+    # so only its make_splitter function is compiled from the file, unchanged.
+    source = (LAB / "line-windows/main.py").read_text()
+    node = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == "make_splitter")
+    space = {}
+    exec(compile(ast.Module([node], []), str(LAB / "line-windows/main.py"), "exec"), space)
+    yield SimpleNamespace(bm25=load("shared/bm25.py"), R=load("shared/retrieval.py"), H=load("swap-rerun/r8/header_h.py"),
+                          collapse=load("swap-rerun/fixplan/collapse.py"), rerank=load("swap-rerun/r1/rerank_r1.py"),
+                          make_splitter=space["make_splitter"])
+    for name in set(sys.modules) - before:
+        del sys.modules[name]
+
+
+def lab_ranked(lab, harness, question, k=5):  # the lab's R1c answer on PARITY, fed the same fake vectors and scores
+    from core.ingestion.windows import count_tokens  # the app's bge counter over the harness tokenizer.json
+    lines_of = {f: text.split("\n") for f, text in PARITY.items()}
+    pieces = []
+    for file, name, start, end in UNITS:  # fixplan/index.py finalize_n: whole unit, or windows sized with the header
+        base = {"repo": "demo", "file": file, "name": name, "language": "python", "unit_start": start, "kind": None,
+                "part": None, "unit": len(pieces)}
+        whole = "\n".join(lines_of[file][start - 1:end])
+        if count_tokens(whole) <= lab.R.LIMIT:
+            pieces.append(dict(base, start_line=start, end_line=end, text=whole))
+            continue
+        head = lab.R.name_header(file, name) + "\n"
+        windows = lab.make_splitter(lambda t: count_tokens(head + t), 0)(PARITY[file], start, end, lab.R.LIMIT)
+        pieces += [dict(base, start_line=s, end_line=e, text=head + t if i else t) for i, (s, e, t) in enumerate(windows)]
+    pieces, _ = lab.H.header(pieces, lines_of.get, count_tokens, lab.make_splitter)  # every piece headed
+    pieces.sort(key=lambda p: (p["file"], p["start_line"], p["end_line"], p["name"]))  # the app's corpus order
+    for n, p in enumerate(pieces):
+        p["id"], p["read_end_line"] = n, p["end_line"]
+    q = np.array(harness.voyage.vector(question))
+    cos = [float(np.dot(q, v) / (np.linalg.norm(q) * np.linalg.norm(v)))
+           for v in (np.array(harness.voyage.vector(p["text"])) for p in pieces)]
+    vector_leg = [pieces[i]["id"] for i in np.argsort(-np.array(cos), kind="stable")[:lab.R.RRF_PER_LEG]]
+    keyword_leg = [p["id"] for p in lab.bm25.BM25Index(pieces).search(question, lab.R.RRF_PER_LEG)]
+    fused = lab.R.rrf([vector_leg, keyword_leg])[:lab.rerank.TOP_K]
+    scores = [harness.voyage.score(question, pieces[i]["text"]) for i in fused]
+    ranked = [pieces[fused[j]] for j in lab.rerank.rank_positions(scores)]
+    return [(p["file"], p["start_line"], p["end_line"]) for p in lab.collapse.collapse_top(ranked, k)]
+
+
+@pytest.mark.parametrize("question", ["How does the cart total work?", "Where are the steps counted?"])
+def test_app_returns_the_same_ranked_pieces_as_the_lab(harness, ingest, lab, question):
+    # Middle (lab vs app). Only the lab's pure functions run (make_splitter, name_header, header, BM25Index, rrf,
+    # rank_positions, collapse_top); no lab HTTP, ledger or cache. Break: any app stage that differs from the lab:
+    # window cut or header, BM25 tokens, RRF k or depth, rerank order or collapse.
+    from core.retrieval.retriever import retrieve_chunks
+    assert ingest(PARITY).status_code == 200
+    app = [(c["file_path"], c["start_line"], c["end_line"]) for c in retrieve_chunks(query=question, repo_name=NAME)]
+    assert app == lab_ranked(lab, harness, question)
 
 
 QUESTION = "Where is the cart total computed?"  # word tokenizer: 6 words + [CLS] + [SEP] = 8 tokens
