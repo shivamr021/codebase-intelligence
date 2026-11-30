@@ -34,11 +34,16 @@ from config import QDRANT_URL, QDRANT_API_KEY
 # Same model and vector name as embedder.py — see module docstring above
 from core.embeddings import vectors
 
-_qdrant = QdrantClient(
-    url=QDRANT_URL,
-    api_key=QDRANT_API_KEY,
-    timeout=60,
-)
+_qdrant: QdrantClient | None = None
+
+
+def get_client() -> QdrantClient:
+    """The Qdrant client, built on first use, never at import (GAP-38; the check.py pattern)."""
+    global _qdrant
+    if _qdrant is None:
+        _qdrant = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY, timeout=60)
+    return _qdrant
+
 
 # Default number of chunks to retrieve per query.
 # 5 chunks × ~750 tokens each = ~3750 tokens of context.
@@ -83,7 +88,7 @@ def retrieve_chunks(
 
     # First check the collection exists
     try:
-        if not _qdrant.collection_exists(coll):
+        if not get_client().collection_exists(coll):
             print(
                 f"[retriever.py] Collection '{coll}' not found. "
                 f"Has this repo been ingested yet?"
@@ -107,7 +112,7 @@ def retrieve_chunks(
 
     # Perform semantic search
     try:
-        results = _qdrant.query_points(
+        results = get_client().query_points(
             collection_name=coll,
             query=vectors.query_vector(query),
             using=vectors.dense_name(),
@@ -155,7 +160,7 @@ def retrieve_all_chunks(repo_name: str, limit: int = 50) -> list[dict]:
     try:
         # scroll() returns (list_of_records, next_page_offset)
         # We only need the first page for our use case
-        records, _ = _qdrant.scroll(
+        records, _ = get_client().scroll(
             collection_name=repo_name,
             limit=limit,
             with_payload=True,

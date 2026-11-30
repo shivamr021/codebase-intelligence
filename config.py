@@ -157,6 +157,6 @@ def validate_config() -> None:
 
     require_model_cache()  # a missing baked model fails startup, never downloads (ruling 4)
     try:
-        print(f"Qdrant server version {repo_metadata._client.info().version}")
+        print(f"Qdrant server version {repo_metadata.get_client().info().version}")
     except Exception as e:
         print(f"Qdrant server version unknown: {type(e).__name__}: {e}")

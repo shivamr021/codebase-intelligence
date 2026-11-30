@@ -28,11 +28,16 @@ from qdrant_client.http.models import Distance, PayloadSchemaType, PointStruct, 
 from config import QDRANT_URL, QDRANT_API_KEY
 from core.embeddings import vectors
 
-_qdrant = QdrantClient(
-    url=QDRANT_URL,
-    api_key=QDRANT_API_KEY,
-    timeout=60,
-)
+_qdrant: QdrantClient | None = None
+
+
+def get_client() -> QdrantClient:
+    """The Qdrant client, built on first use, never at import (GAP-38; the check.py pattern)."""
+    global _qdrant
+    if _qdrant is None:
+        _qdrant = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY, timeout=60)
+    return _qdrant
+
 
 UPLOAD_GROUP = 100  # points per Qdrant upsert request; sets network chunking only (AD7)
 
@@ -48,10 +53,10 @@ def _upload(coll: str, chunks: Iterable[dict], repo_name: str, commit_hash: str 
         ids, texts, payloads = _build_ids_and_payloads(group, repo_name, commit_hash)
         vecs = [v for s in range(0, len(texts), EMBED_BATCH)
                 for v in vectors.passage_vectors(texts[s:s + EMBED_BATCH])]
-        if stored == 0 and not _qdrant.collection_exists(coll):
-            _qdrant.create_collection(coll, vectors_config={
+        if stored == 0 and not get_client().collection_exists(coll):
+            get_client().create_collection(coll, vectors_config={
                 name: VectorParams(size=len(vecs[0]), distance=Distance.COSINE)})
-        _qdrant.upsert(coll, points=[PointStruct(id=i, vector={name: v}, payload=p)
+        get_client().upsert(coll, points=[PointStruct(id=i, vector={name: v}, payload=p)
                                      for i, v, p in zip(ids, vecs, payloads)])
         stored += len(group)
     return stored
@@ -59,7 +64,7 @@ def _upload(coll: str, chunks: Iterable[dict], repo_name: str, commit_hash: str 
 
 def count_points(coll: str) -> int:
     """Points stored in a collection; 0 when it does not exist."""
-    return _qdrant.count(coll).count if _qdrant.collection_exists(coll) else 0
+    return get_client().count(coll).count if get_client().collection_exists(coll) else 0
 
 
 def _chunk_id(
@@ -148,7 +153,7 @@ def _ensure_payload_index(collection_name: str) -> None:
     """
     for field in ("file_path", "commit_hash"):
         try:
-            _qdrant.create_payload_index(
+            get_client().create_payload_index(
                 collection_name=collection_name,
                 field_name=field,
                 field_schema=PayloadSchemaType.KEYWORD,
@@ -169,9 +174,9 @@ def _delete_if_exists(collection_name: str) -> None:
     A failed check or delete raises (AD11): new points must never be mixed
     into the old collection, so the caller stops the run.
     """
-    existing = [c.name for c in _qdrant.get_collections().collections]
+    existing = [c.name for c in get_client().get_collections().collections]
     if collection_name in existing:
-        _qdrant.delete_collection(collection_name)
+        get_client().delete_collection(collection_name)
         print(f"[embedder.py] Deleted existing collection '{collection_name}'")
 
 
@@ -298,7 +303,7 @@ def delete_file_chunks(repo_name: str, file_paths: list[str]) -> int:
             MatchAny,
         )
 
-        _qdrant.delete(
+        get_client().delete(
             collection_name=repo_name,
             points_selector=Filter(
                 must=[

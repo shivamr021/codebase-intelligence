@@ -11,11 +11,16 @@ from config import (
 )
 from core.ingestion.chunker import INDEX_VERSION, read_index_version
 
-# Separate client so this module is self-contained
-_client = QdrantClient(
-    url=QDRANT_URL,
-    api_key=QDRANT_API_KEY,
-)
+# Separate client so this module is self-contained; built on first use (GAP-38)
+_client: QdrantClient | None = None
+
+
+def get_client() -> QdrantClient:
+    """The Qdrant client, built on first use, never at import (GAP-38; the check.py pattern)."""
+    global _client
+    if _client is None:
+        _client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
+    return _client
 
 
 def ensure_metadata_collection():
@@ -26,7 +31,7 @@ def ensure_metadata_collection():
     We'll use a tiny dummy vector.
     """
 
-    collections = _client.get_collections().collections
+    collections = get_client().get_collections().collections
 
     existing = {c.name for c in collections}
 
@@ -35,7 +40,7 @@ def ensure_metadata_collection():
 
     from qdrant_client.http.models import PayloadSchemaType
 
-    _client.create_collection(
+    get_client().create_collection(
         collection_name=QDRANT_METADATA_COLLECTION,
         vectors_config=VectorParams(
             size=1,
@@ -43,7 +48,7 @@ def ensure_metadata_collection():
         ),
     )
 
-    _client.create_payload_index(
+    get_client().create_payload_index(
         collection_name=QDRANT_METADATA_COLLECTION,
         field_name="repo_name",
         field_schema=PayloadSchemaType.KEYWORD,
@@ -98,7 +103,7 @@ def save_repo_metadata(
         },
     )
 
-    _client.upsert(
+    get_client().upsert(
         collection_name=QDRANT_METADATA_COLLECTION,
         wait=True,
         points=[point],
@@ -117,10 +122,10 @@ def get_repo_metadata(repo_name: str):
     where the metadata collection does not exist.
     """
 
-    if not _client.collection_exists(QDRANT_METADATA_COLLECTION):
+    if not get_client().collection_exists(QDRANT_METADATA_COLLECTION):
         return None
 
-    results, _ = _client.scroll(
+    results, _ = get_client().scroll(
         collection_name=QDRANT_METADATA_COLLECTION,
         scroll_filter=Filter(
             must=[
@@ -153,7 +158,7 @@ def is_index_compatible(collection_name: str, metadata: dict | None) -> bool:
 
     expected = f"fast-{EMBEDDING_MODEL.split('/')[-1].lower()}"
     try:
-        vectors = _client.get_collection(collection_name).config.params.vectors
+        vectors = get_client().get_collection(collection_name).config.params.vectors
     except Exception:
         return False
 
