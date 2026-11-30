@@ -60,7 +60,7 @@ def _parse_bug_json(llm_response: str) -> list[dict]:
         bugs = json.loads(json_str)
     except json.JSONDecodeError as e:
         print(f"[bugs.py] JSON parse error: {e}")
-        print(f"[bugs.py] Raw response: {llm_response[:500]}")
+        print(f"[bugs.py] Raw response: {llm_response}")  # GAP-88: whole, the cause is often at the end
         raise ValueError(f"Bug scan failed: the model's JSON array could not be parsed ({e}).") from e
 
     # Validate it's actually a list

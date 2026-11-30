@@ -101,7 +101,7 @@ def generate_architecture(
     # block is a failure: return the sentinel so nothing gets saved and the
     # next ingest retries, instead of storing a fake "Generation Failed" chart.
     if llm_response.startswith("[LLM Error]"):
-        print(f"[architecture.py] {llm_response[:300]}")
+        print(f"[architecture.py] {llm_response}")  # GAP-88: whole, the cause is often at the end
         return ARCHITECTURE_FAILED, ""
 
     summary, mermaid = (parse_architecture_response(llm_response))

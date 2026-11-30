@@ -133,3 +133,38 @@ def test_architecture_keywords_match_whole_path_words_not_substrings():
     from core.llm.context_selector import score_file
     got = (score_file("ui/feedback.py"), score_file("app/db/models.py"), score_file("api/routes/query.py"))
     assert got == (0, 20, 40)
+
+
+def test_long_failure_text_is_logged_whole_by_bugs_and_architecture(harness, monkeypatch, capsys):
+    # GAP-88 bad, new. Breaks: bugs.py logs the raw reply cut at [:500], architecture.py the LLM error cut at [:300],
+    # so the tail that names the real cause (here "TAIL-BUGS" / "TAIL-ARCH", past char 600) never reaches the log.
+    import httpx
+    from openai import APIStatusError
+    from openai.types.chat import ChatCompletion, ChatCompletionMessage
+    from openai.types.chat.chat_completion import Choice
+    from core.embeddings.embedder import embed_and_store
+    from core.llm.architecture import ARCHITECTURE_FAILED, generate_architecture
+    bad_json = "[{oops " + "z" * 600 + " TAIL-BUGS}]"
+
+    def broken_json_reply(**kwargs):
+        harness.groq.requests.append(kwargs)
+        msg = ChatCompletionMessage(role="assistant", content=bad_json)
+        return ChatCompletion(id="c1", object="chat.completion", created=0, model=kwargs["model"],
+                              choices=[Choice(index=0, finish_reason="stop", message=msg)])
+
+    monkeypatch.setattr(harness.groq.chat.completions, "create", broken_json_reply)
+    embed_and_store(FOUR, "demo")
+    bugs = client().get("/api/v1/bugs", params={"repo_name": "demo"})
+
+    def server_error(**kwargs):
+        harness.groq.requests.append(kwargs)
+        req = httpx.Request("POST", "https://api.groq.com/openai/v1/chat/completions")
+        raise APIStatusError("upstream " + "y" * 600 + " TAIL-ARCH", response=httpx.Response(500, request=req), body=None)
+
+    monkeypatch.setattr(harness.groq.chat.completions, "create", server_error)
+    ctx = {"node_count": 1, "edge_count": 0, "entry_points": [], "most_depended_on": [], "largest_modules": [],
+           "dependencies": []}
+    arch = generate_architecture(FOUR, ctx, file_paths=["a1.py"])
+    out = capsys.readouterr().out
+    assert (bugs.status_code, arch[0] == ARCHITECTURE_FAILED, bad_json in out, "TAIL-ARCH" in out,
+            len(harness.groq.requests)) == (502, True, True, True, 2)
