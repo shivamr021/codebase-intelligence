@@ -73,6 +73,44 @@ def test_voyage_429_and_5xx_are_retried_six_times_then_the_search_fails(harness,
         503, "Voyage unavailable: Voyage 503 after 6 retries", 7, [2, 4, 8, 16, 32, 64])
 
 
+QUESTION = "Where is the cart total computed?"  # word tokenizer: 6 words + [CLS] + [SEP] = 8 tokens
+
+
+def ledger(harness):  # Voyage tokens recorded in the ledger point of repo_metadata
+    points = harness.store.scroll("repo_metadata", limit=100)[0]
+    return next(p.payload["voyage_tokens"] for p in points if p.payload["repo_name"] == ":voyage-token-ledger")
+
+
+@pytest.fixture
+def capped(harness):  # VOYAGE_TOKEN_CAP=100, and a ledger seeded by one billed call: seed(n) leaves the ledger at n
+    harness.reload("core.embeddings.voyage", env={"VOYAGE_TOKEN_CAP": "100"})
+    from core.embeddings import voyage
+
+    def seed(tokens):
+        harness.voyage.tokens = tokens
+        voyage.embed_query("seed")  # estimate 3 (1 word + 2 specials); billed `tokens`
+        harness.voyage.tokens = 5
+    return voyage, seed
+
+
+def test_call_that_lands_exactly_on_the_cap_is_sent_and_billed(harness, capped):
+    # Edge (ledger == cap after the estimate). Break: the gate uses >= (refuses at the cap), or the reply's
+    # usage.total_tokens is not added, or the ledger is kept outside Qdrant.
+    voyage, seed = capped
+    seed(92)
+    voyage.embed_query(QUESTION)  # 92 + 8 == 100
+    assert (len(harness.voyage.requests), ledger(harness)) == (2, 97)
+
+
+def test_call_that_would_pass_the_cap_is_refused_before_it_is_sent(harness, capped):
+    # Bad. Break: the gate runs after the send (2 requests), ignores the estimate, or bills the refused call.
+    voyage, seed = capped
+    seed(93)
+    with pytest.raises(voyage.VoyageError, match=r"^Voyage token cap: ledger 93 \+ in-flight 0 \+ estimate 8 > cap 100$"):
+        voyage.embed_query(QUESTION)  # 93 + 8 == 101
+    assert (len(harness.voyage.requests), ledger(harness)) == (1, 93)
+
+
 def test_file_shorter_than_one_window_is_stored_as_one_headed_piece(harness, ingest):
     # Edge (windows + headers). Break: no `file :: name` header on the piece, a cut inside a short unit, or the app's
     # node text instead of the unit's whole lines.

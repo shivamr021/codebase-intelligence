@@ -145,6 +145,27 @@ def get_repo_metadata(repo_name: str):
     return results[0].payload
 
 
+# The Voyage token ledger: one fixed point in this collection (ADR 0001). Its repo_name holds
+# a colon, which no GitHub owner or repo name can, so it never matches a real repo.
+VOYAGE_LEDGER = ":voyage-token-ledger"
+_LEDGER_ID = hashlib.md5(VOYAGE_LEDGER.encode()).hexdigest()
+
+
+def read_voyage_tokens() -> int:
+    """Voyage tokens billed so far (embed + rerank); 0 before the first billed call."""
+    if not get_client().collection_exists(QDRANT_METADATA_COLLECTION):
+        return 0
+    found = get_client().retrieve(QDRANT_METADATA_COLLECTION, ids=[_LEDGER_ID], with_payload=True)
+    return int(found[0].payload.get("voyage_tokens", 0)) if found else 0
+
+
+def write_voyage_tokens(total: int) -> None:
+    """Store the new ledger total; raises when Qdrant refuses."""
+    ensure_metadata_collection()
+    get_client().upsert(QDRANT_METADATA_COLLECTION, wait=True, points=[PointStruct(
+        id=_LEDGER_ID, vector=[0.0], payload={"repo_name": VOYAGE_LEDGER, "voyage_tokens": total})])
+
+
 def is_index_compatible(collection_name: str, metadata: dict | None) -> bool:
     """
     True when the stored index can be reused by the current code (AD4, AD12):

@@ -8,12 +8,14 @@ call time. The API key is only ever put in the request header; it is never print
 """
 
 import json
+import threading
 import time
 import urllib.error
 import urllib.request
 
 import config
 from core.ingestion.windows import count_tokens
+from core.storage import repo_metadata
 
 DIMS, DTYPE, TRUNCATION = 1024, "float", True  # lab voyage_v1.py:57, VOYAGE_PIN truncation
 MAX_TEXTS, MAX_BATCH_TOKENS = 128, 60000  # lab voyage_v1.py:60: texts and bge tokens per embed request
@@ -22,6 +24,8 @@ RETRY_ERRORS = (TimeoutError, urllib.error.URLError, ConnectionError)  # lab voy
 
 _urlopen = urllib.request.urlopen  # the HTTP boundary (tests replace it)
 _sleep = time.sleep  # the wait between retries (tests replace it)
+_ledger_lock = threading.Lock()  # one gate-and-reserve or settle at a time in this process
+_in_flight = 0  # estimates of requests sent and not yet settled
 
 
 class VoyageError(RuntimeError):
@@ -82,33 +86,78 @@ def _detail(text: str) -> str:
     return (got if isinstance(got, str) else json.dumps(got) if got is not None else "").lower()
 
 
-def _post(path: str, body: dict) -> dict:
-    """The reply as JSON, with the lab retry rule (request_all): 429 (not quota), 5xx, timeouts,
-    URL and connection errors and bad JSON are retried RETRIES times with waits 2^k s (k = 1..6);
-    401/403 auth, 402 or quota and any other status stop at once."""
+def _gate(estimate: int) -> None:
+    """Lab ledger_gate: refuse before the send when ledger + in-flight + estimate > VOYAGE_TOKEN_CAP;
+    else reserve the estimate until the reply is billed."""
+    global _in_flight
+    with _ledger_lock:
+        spent = repo_metadata.read_voyage_tokens()
+        if spent + _in_flight + estimate > config.VOYAGE_TOKEN_CAP:
+            raise VoyageError(f"Voyage token cap: ledger {spent} + in-flight {_in_flight} + estimate {estimate} "
+                              f"> cap {config.VOYAGE_TOKEN_CAP}")
+        _in_flight += estimate
+
+
+def _settle(estimate: int, tokens: int | None) -> None:
+    """Release the reservation; add `tokens` to the ledger unless None (lab: a reply adds its
+    usage.total_tokens, a retried failure its estimate, a stop nothing)."""
+    global _in_flight
+    with _ledger_lock:
+        _in_flight -= estimate
+        if tokens:
+            repo_metadata.write_voyage_tokens(repo_metadata.read_voyage_tokens() + tokens)
+
+
+def _usage(doc) -> int:
+    tokens = (doc.get("usage") or {}).get("total_tokens") if isinstance(doc, dict) else None
+    if not isinstance(tokens, int) or tokens < 0:
+        raise VoyageError(f"Voyage reply usage {tokens}")
+    return tokens
+
+
+def _attempt(path: str, body: dict, estimate: int) -> tuple[dict | None, str]:
+    """One gated send: (reply, "") on success, (None, reason) for a failure the lab retries;
+    raises VoyageError for one it stops on."""
+    _gate(estimate)
+    billed = None
+    try:
+        try:
+            status, text = _send(path, body)
+        except RETRY_ERRORS as err:
+            billed = estimate
+            return None, type(err).__name__
+        if status == 200:
+            try:
+                doc = json.loads(text)
+            except ValueError as err:
+                billed = estimate
+                return None, type(err).__name__
+            billed = _usage(doc)
+            return doc, ""
+        detail = _detail(text)
+        if status == 401 or (status == 403 and "quota" not in detail):
+            raise VoyageError(f"Voyage auth refused (status {status})")
+        if status == 402 or (status in (403, 429) and "quota" in detail):
+            raise VoyageError(f"Voyage quota reached (status {status})")
+        if not (status == 429 or 500 <= status <= 599):
+            raise VoyageError(f"Voyage status {status}")
+        billed = estimate
+        return None, str(status)
+    finally:
+        _settle(estimate, billed)
+
+
+def _post(path: str, body: dict, estimate: int) -> dict:
+    """The reply as JSON, with the lab rules (request_all): the ledger gate before every send; 429
+    (not quota), 5xx, timeouts, URL and connection errors and bad JSON are retried RETRIES times
+    with waits 2^k s (k = 1..6); 401/403 auth, 402 or quota and any other status stop at once."""
     if not config.VOYAGE_API_KEY:
         raise VoyageError("VOYAGE_API_KEY is not set")
     k = 0
     while True:
-        try:
-            status, text = _send(path, body)
-        except RETRY_ERRORS as err:
-            label = type(err).__name__
-        else:
-            if status == 200:
-                try:
-                    return json.loads(text)
-                except ValueError as err:
-                    label = type(err).__name__
-            else:
-                detail = _detail(text)
-                if status == 401 or (status == 403 and "quota" not in detail):
-                    raise VoyageError(f"Voyage auth refused (status {status})")
-                if status == 402 or (status in (403, 429) and "quota" in detail):
-                    raise VoyageError(f"Voyage quota reached (status {status})")
-                if not (status == 429 or 500 <= status <= 599):
-                    raise VoyageError(f"Voyage status {status}")
-                label = str(status)
+        doc, label = _attempt(path, body, estimate)
+        if doc is not None:
+            return doc
         if k >= RETRIES:
             raise VoyageError(f"Voyage {label} after {k} retries")
         k += 1
@@ -134,7 +183,8 @@ def _vectors(doc: dict, n: int) -> list[list[float]]:
 def _embed(texts: list[str], input_type: str) -> list[list[float]]:
     out = []
     for body in batch_bodies(texts, input_type):
-        out += _vectors(_post("/embeddings", body), len(body["input"]))
+        estimate = sum(count_tokens(t) for t in body["input"])  # lab: the bge count of the request's texts
+        out += _vectors(_post("/embeddings", body, estimate), len(body["input"]))
     return out
 
 

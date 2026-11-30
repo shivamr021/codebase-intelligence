@@ -10,6 +10,7 @@ tree-sitter-typescript==0.21.2
 
 # Vector DB + embeddings
 qdrant-client[fastembed]==1.20.0
+rank-bm25==0.2.2  # BM25 leg of the R1c search (lab shared/bm25.py)
 
 # LLM — Groq via OpenAI-compatible SDK
 openai==1.30.1
