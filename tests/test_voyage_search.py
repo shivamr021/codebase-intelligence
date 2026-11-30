@@ -87,11 +87,12 @@ TARGET = "def receipt_window(order):\n    return RECEIPT_TTL_SECONDS\n"
 
 def test_question_only_bm25_matches_still_reaches_the_answer(harness, ingest):
     # Edge (BM25 leg + RRF). The target's vector points away from every question, so it ranks last of 56 in the
-    # vector leg and misses its top 50. Break: no BM25 leg, a BM25 leg without the split identifier parts, or RRF
-    # that drops the keyword leg, so receipt_window never reaches the rerank.
+    # vector leg and misses its top 50. The question names only the parts "receipt" and "ttl" of RECEIPT_TTL_SECONDS.
+    # Break: no BM25 leg, a BM25 leg without the split identifier parts, or RRF that drops the keyword leg, so
+    # receipt_window never reaches the rerank.
     harness.voyage.vectors["shop.py :: receipt_window\n" + TARGET.rstrip("\n")] = [0.0] * 1023 + [-1.0]
     assert ingest({"shop.py": FILLERS + TARGET}).status_code == 200
-    response = ask("What is RECEIPT_TTL_SECONDS?")
+    response = ask("Where is the receipt TTL set?")
     assert (response.status_code, response.json()["sources"][0]["name"]) == (200, "receipt_window")
 
 
@@ -212,6 +213,16 @@ def test_app_returns_the_same_ranked_pieces_as_the_lab(harness, ingest, lab, que
     assert ingest(PARITY).status_code == 200
     app = [(c["file_path"], c["start_line"], c["end_line"]) for c in retrieve_chunks(query=question, repo_name=NAME)]
     assert app == lab_ranked(lab, harness, question)
+
+
+def test_app_fusion_orders_two_disagreeing_legs_as_the_lab_rrf(lab):
+    # Middle (RRF alone; the parity corpus above is small enough that every piece reaches the rerank, so it cannot
+    # see k or the per-leg cut). 60 ids per leg, the keyword leg reversed. Break: RRF k other than 60, a per-leg cut
+    # other than 50, or ties not kept in first-appearance order.
+    from core.retrieval.retriever import rrf
+    vector_leg = [f"v{i}" for i in range(40)] + [f"s{i}" for i in range(20)]
+    keyword_leg = [f"s{i}" for i in reversed(range(20))] + [f"k{i}" for i in range(40)]
+    assert rrf([vector_leg, keyword_leg]) == lab.R.rrf([vector_leg, keyword_leg])
 
 
 QUESTION = "Where is the cart total computed?"  # word tokenizer: 6 words + [CLS] + [SEP] = 8 tokens
