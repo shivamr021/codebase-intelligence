@@ -106,3 +106,22 @@ def test_groq_timeout_is_bounded_by_config_and_gives_llm_error_502(harness, monk
     embed_and_store(FOUR, "demo")
     r = ask({})
     assert (built, r.status_code, r.json()["detail"][:11], len(harness.groq.requests)) == ((7.0, 1), 502, "[LLM Error]", 1)
+
+
+def test_diagram_cache_miss_gives_the_one_reingest_404(harness):
+    # GAP-85 bad, new. Break: the existence scroll stays -> a repo with no chunks gets a second, different 404
+    # ("No indexed data ... Run /ingest first.") instead of the one "Re-ingest" 404.
+    r = client().get("/api/v1/diagram", params={"repo_name": "ghost"})
+    assert (r.status_code, r.json()["detail"]) == (404, "No cached architecture found for 'ghost'. Re-ingest the repository.")
+
+
+def test_diagram_cache_hit_returns_the_stored_diagram_without_the_model(harness):
+    # GAP-85 middle, new. Break: removing the dead code also drops the cache-hit return (404),
+    # or the hit regenerates via Groq instead of returning what ingest stored.
+    from core.storage.repo_metadata import save_repo_metadata
+    save_repo_metadata(repo_name="demo", summary="Stored summary.", mermaid="flowchart TD\nA-->B",
+                       graph_stats={"nodes": 2}, graph_data={"nodes": ["a.py", "b.py"], "edges": []})
+    r = client().get("/api/v1/diagram", params={"repo_name": "demo"})
+    body = r.json()
+    assert (r.status_code, body.get("summary"), body.get("mermaid"), len(harness.groq.requests)) == \
+        (200, "Stored summary.", "flowchart TD\nA-->B", 0)
