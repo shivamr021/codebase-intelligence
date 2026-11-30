@@ -202,8 +202,9 @@ def walk_repo(local_path: str) -> list[dict]:
             # suspiciously large files that might cause token overflow.
             try:
                 size = os.path.getsize(full_path)
-            except OSError:
+            except OSError as e:
                 # File disappeared between walk and stat (rare, but possible)
+                print(f"[walker.py] Skipping unreadable file: {rel_path} ({e})")
                 continue
 
             # Skip empty files — nothing to analyse
@@ -225,7 +226,8 @@ def walk_repo(local_path: str) -> list[dict]:
             try:
                 with open(full_path, "rb") as fh:
                     data = fh.read()
-            except OSError:
+            except OSError as e:
+                print(f"[walker.py] Skipping unreadable file: {rel_path} ({e})")
                 continue
 
             # A NUL byte in the first 8 KB means a binary file, not source code

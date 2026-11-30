@@ -63,3 +63,40 @@ def test_nul_only_past_first_8_kb_is_kept_and_nul_at_last_byte_of_window_is_skip
     (tmp_path / "late.py").write_bytes(head + b"\n" + b"\x00")    # NUL at offset 8192: outside window
     (tmp_path / "edge.py").write_bytes(head + b"\x00")            # NUL at offset 8191: last byte of window
     assert [f["rel_path"] for f in walk_repo(str(tmp_path))] == ["late.py"]
+
+
+def test_unreadable_file_is_logged_and_walk_keeps_other_files(tmp_path, capsys):
+    # Bad, new (GAP-12). Break: walker.py swallows the OSError from open() with a bare continue,
+    # so a permission problem silently drops code; or it raises and the whole walk fails.
+    (tmp_path / "ok.js").write_text(JS)
+    locked = tmp_path / "locked.js"
+    locked.write_text(JS)
+    locked.chmod(0)
+    try:
+        files = [f["rel_path"] for f in walk_repo(str(tmp_path))]
+    finally:
+        locked.chmod(0o644)
+    assert files == ["ok.js"]
+    log = [line for line in capsys.readouterr().out.splitlines() if "locked.js" in line]
+    assert len(log) == 1 and "permission denied" in log[0].lower()
+
+
+def test_clone_folder_cleanup_failure_is_logged_and_ingest_still_succeeds(harness, monkeypatch, tmp_path, capsys):
+    # Bad, new (GAP-12). Break: ingest.py's final cleanup swallows the rmtree error with `pass`, so a
+    # leaking TMP_DIR (disk fills on Railway) leaves no trace; or the error escapes and fails a good ingest.
+    import requests
+    import shutil
+    from test_temp_folder import FILES_A, FakeGitHub, call_ingest, zip_of
+    harness.reload(env={"TMP_DIR": str(tmp_path)})
+    monkeypatch.setattr("core.ingestion.cloner.TMP_DIR", str(tmp_path))
+    monkeypatch.setattr(requests, "get", FakeGitHub({None: zip_of("x-a", FILES_A)}).get)
+    tried = []
+    def busy_rmtree(path, *args, **kwargs):  # the OS refuses the delete (open handle, NFS lock, ...)
+        tried.append(path)
+        raise OSError(16, "Device or resource busy", path)
+    monkeypatch.setattr(shutil, "rmtree", busy_rmtree)
+    r = call_ingest("fastapi")
+    assert getattr(r, "files_indexed", r) == 2
+    assert len(tried) == 1
+    log = [line for line in capsys.readouterr().out.splitlines() if tried[0] in line and "busy" in line]
+    assert len(log) == 1
