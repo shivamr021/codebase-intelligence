@@ -125,3 +125,11 @@ def test_diagram_cache_hit_returns_the_stored_diagram_without_the_model(harness)
     body = r.json()
     assert (r.status_code, body.get("summary"), body.get("mermaid"), len(harness.groq.requests)) == \
         (200, "Stored summary.", "flowchart TD\nA-->B", 0)
+
+
+def test_architecture_keywords_match_whole_path_words_not_substrings():
+    # GAP-87 edge, new. Breaks: substring match ("db" inside "feedback" -> 20, not 0); a word match that drops
+    # real folders ("db" in app/db -> 0) or plural folders ("routes" -> api only, 20 not 40).
+    from core.llm.context_selector import score_file
+    got = (score_file("ui/feedback.py"), score_file("app/db/models.py"), score_file("api/routes/query.py"))
+    assert got == (0, 20, 40)
