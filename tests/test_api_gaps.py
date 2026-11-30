@@ -30,3 +30,19 @@ def test_ask_requests_default_top_k_chunks(harness, monkeypatch):
     monkeypatch.setattr(query, "DEFAULT_TOP_K", 3, raising=False)
     r = ask({})
     assert (r.status_code, r.json().get("chunks_used")) == (200, 3)
+
+
+def test_question_of_2001_chars_is_rejected_with_422_before_the_model(harness):
+    # GAP-54 bad, new. Break: no max_length on AskRequest.question -> a huge question is searched and sent to Groq.
+    from core.embeddings.embedder import embed_and_store
+    embed_and_store(FOUR, "demo")
+    r = client().post("/api/v1/ask", json={"repo_name": "demo", "question": "q" * 2001})
+    assert (r.status_code, len(harness.groq.requests)) == (422, 0)
+
+
+def test_question_of_exactly_2000_chars_is_answered(harness):
+    # GAP-54 edge, new. Break: limit set off by one (max_length=1999) -> a 2000-char question gets 422.
+    from core.embeddings.embedder import embed_and_store
+    embed_and_store(FOUR, "demo")
+    r = client().post("/api/v1/ask", json={"repo_name": "demo", "question": "q" * 2000})
+    assert (r.status_code, len(harness.groq.requests)) == (200, 1)
