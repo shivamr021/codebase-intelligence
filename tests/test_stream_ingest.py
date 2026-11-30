@@ -112,6 +112,19 @@ def test_full_ingest_architecture_input_lists_every_walked_file(api, harness):
     response = api.post()
     assert (response.status_code, len(harness.groq.requests), missing_files(arch_prompt(harness))) == (200, 1, [])
 
+@pytest.mark.parametrize("extra", [0, 1])
+def test_architecture_input_lists_all_files_at_the_path_cap_and_cap_files_one_over(api, harness, extra):
+    # F4 edge (owner ruling 2026-11-30 over AD7 above the cap). Break: no cap (cap+1 lists every file), or the cap
+    # off by one (`>=`: a repo exactly at the cap loses a file).
+    from core.llm import architecture
+    cap = getattr(architecture, "MAX_PROMPT_PATHS", None)
+    assert cap and cap < 2000, f"architecture.MAX_PROMPT_PATHS missing or not below MAX_FILES 2000: {cap}"
+    stems = [f"f{i:04d}" for i in range(cap + extra)]  # same width: no name is a substring of another
+    api.push(SHA1, repo(stems, 1))
+    response = api.post()
+    prompt = arch_prompt(harness)
+    assert (response.status_code, sum(f"{s}.py" in prompt for s in stems)) == (200, cap)
+
 def test_incremental_architecture_names_every_file_with_code_only_from_changed(api, harness):
     # P8-M4 (ruling 2). Break: unchanged a.py, c.py re-chunked for the architecture (ingest.py:513), or no code sent at all.
     incremental(api, harness)
@@ -169,7 +182,7 @@ def test_qdrant_refusing_a_later_upload_group_fails_the_first_ingest(api, harnes
     def upsert(collection_name, points, **kwargs):  # Qdrant refuses the 2nd group of chunk points
         if collection_name == NAME:
             groups.append(len(points))
-            if len(groups) == 2:
+            if len(groups) >= 2:
                 raise RuntimeError("qdrant refused group 2")
         return real_upsert(collection_name, points, **kwargs)
     monkeypatch.setattr(harness.store, "upsert", upsert)
