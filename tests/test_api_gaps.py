@@ -1,6 +1,7 @@
 """tests/test_api_gaps.py — voyage-api lane: GAP-51/54/56/66/77/85/87/88 through the public routes.
 Fakes only at the outside: Groq via harness.groq (FakeGroq), Qdrant via harness.store (:memory:)."""
 from fastapi.testclient import TestClient
+from test_reindex import NAME, OLD, FakeGitHub, ingest, seed  # noqa: F401  (ingest is a fixture)
 
 SHA = "abcdef0123456789abcdef0123456789abcdef01"  # 40 hex; its sha8 is "abcdef01"
 
@@ -63,3 +64,22 @@ def test_ask_with_commit_hash_and_no_versioned_collection_falls_back_to_the_filt
     embed_and_store(FOUR, "demo", commit_hash=SHA)
     hit, other = ask({"commit_hash": SHA}), ask({"commit_hash": "0" * 40})
     assert (hit.status_code, hit.json().get("chunks_used"), other.status_code) == (200, 4, 404)
+
+
+def test_21_graphs_drop_the_least_recently_used_and_both_graph_and_ingest_still_see_it(harness, ingest):
+    # GAP-66 edge, new. Breaks: no cap (o--demo stays cached, 21 entries); FIFO not LRU (g1 dropped, read last);
+    # graph_ready from `in graph_cache` (fast-path ingest of the dropped o--demo says False though its graph is stored).
+    from api.routes.ingest import graph_cache
+    from core.storage.repo_metadata import save_repo_metadata
+    seed(harness)  # "o--demo": stored chunks + metadata with a 2-node graph, commit OLD
+    for i in [1, *range(3, 22)]:
+        save_repo_metadata(repo_name=f"g{i}", summary="", mermaid="", graph_stats={"nodes": 1},
+                           graph_data={"nodes": [f"g{i}.py"], "edges": []})
+    graph_cache.clear()
+    c = client()
+    for name in ["g1", NAME, *[f"g{i}" for i in range(3, 21)], "g1", "g21"]:  # g1 read again just before the 21st
+        assert c.get("/api/v1/graph", params={"repo_name": name}).status_code == 200
+    cached = (len(graph_cache), NAME in graph_cache, "g1" in graph_cache)
+    fast = ingest(FakeGitHub(OLD)).json()
+    again = c.get("/api/v1/graph", params={"repo_name": NAME})
+    assert (cached, fast["graph_ready"], again.status_code, again.json()["stats"]) == ((20, False, True), True, 200, {"nodes": 2})

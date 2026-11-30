@@ -92,8 +92,30 @@ router = APIRouter()
 # In-memory graph cache.
 # Key:   collection_name (str) — may include branch/commit suffix
 # Value: dict with "graph" (nx.DiGraph) and "html" (str) and "stats" (dict)
+# GAP-66: at most GRAPH_CACHE_MAX graphs; the least recently used is
+# dropped. /graph rebuilds a dropped graph from the stored metadata.
 # -----------------------------------------------------------------------
-graph_cache: dict = {}
+from collections import OrderedDict  # noqa: E402  (kept beside the cache it serves)
+
+GRAPH_CACHE_MAX = 20
+
+
+class _GraphCache(OrderedDict):
+    """A dict that keeps the GRAPH_CACHE_MAX most recently read or written graphs."""
+
+    def __getitem__(self, key):
+        value = super().__getitem__(key)
+        self.move_to_end(key)
+        return value
+
+    def __setitem__(self, key, value):
+        super().__setitem__(key, value)
+        self.move_to_end(key)
+        while len(self) > GRAPH_CACHE_MAX:
+            self.popitem(last=False)
+
+
+graph_cache: dict = _GraphCache()
 
 
 def _build_collection_name(
@@ -426,7 +448,7 @@ def _ingest_collection(request, repo_name, commit_sha, owner, repo, collection_n
             repo_name=collection_name,
             files_indexed=0,
             chunks_stored=0,
-            graph_ready=collection_name in graph_cache,
+            graph_ready=bool((existing_metadata or {}).get("graph_data")),  # the cache may have dropped it
             message=message,
             incremental=False,
             commit_sha=commit_sha,
@@ -519,7 +541,7 @@ def _ingest_collection(request, repo_name, commit_sha, owner, repo, collection_n
                     repo_name=collection_name,
                     files_indexed=len(file_list),
                     chunks_stored=0,
-                    graph_ready=collection_name in graph_cache,
+                    graph_ready=bool((existing_metadata or {}).get("graph_data")),  # the cache may have dropped it
                     message=message,
                     incremental=True,
                     files_added=0,
