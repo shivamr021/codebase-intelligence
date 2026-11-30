@@ -36,8 +36,13 @@ from config import MAX_FILES
 # -----------------------------------------------------------------------
 SUPPORTED_EXTENSIONS = {
     ".py":  "python",
+    ".pyi": "python",       # type stub files
     ".js":  "javascript",
+    ".mjs": "javascript",   # ES module JavaScript
+    ".cjs": "javascript",   # CommonJS JavaScript
     ".ts":  "typescript",
+    ".mts": "typescript",   # ES module TypeScript
+    ".cts": "typescript",   # CommonJS TypeScript
     ".jsx": "javascript",   # JSX uses the javascript grammar
     ".tsx": "typescript",   # TSX uses the typescript grammar
 }
@@ -82,6 +87,9 @@ SKIP_SUFFIXES = (
     "_pb2.py",      # Protobuf generated files
     ".generated.ts",
 )
+
+# How much of a file to check for a NUL byte when deciding it is binary
+BINARY_SNIFF_BYTES = 8 * 1024
 
 # Files to skip by exact name
 SKIP_FILENAMES = {
@@ -175,7 +183,9 @@ def walk_repo(local_path: str) -> list[dict]:
                 continue
 
             # Check if the extension is one we support
+            # Lower case so X.PY or Y.TSX match like x.py or y.tsx
             _, ext = os.path.splitext(filename)
+            ext = ext.lower()
             if ext not in SUPPORTED_EXTENSIONS:
                 continue
 
@@ -192,8 +202,9 @@ def walk_repo(local_path: str) -> list[dict]:
             # suspiciously large files that might cause token overflow.
             try:
                 size = os.path.getsize(full_path)
-            except OSError:
+            except OSError as e:
                 # File disappeared between walk and stat (rare, but possible)
+                print(f"[walker.py] Skipping unreadable file: {rel_path} ({e})")
                 continue
 
             # Skip empty files — nothing to analyse
@@ -214,9 +225,17 @@ def walk_repo(local_path: str) -> list[dict]:
             # the hash catches that and avoids unnecessary re-embedding.
             try:
                 with open(full_path, "rb") as fh:
-                    content_hash = hashlib.sha256(fh.read()).hexdigest()
-            except OSError:
+                    data = fh.read()
+            except OSError as e:
+                print(f"[walker.py] Skipping unreadable file: {rel_path} ({e})")
                 continue
+
+            # A NUL byte in the first 8 KB means a binary file, not source code
+            if b"\x00" in data[:BINARY_SNIFF_BYTES]:
+                print(f"[walker.py] Skipping binary file: {rel_path}")
+                continue
+
+            content_hash = hashlib.sha256(data).hexdigest()
 
             found_files.append({
                 "path":         full_path,

@@ -465,7 +465,7 @@ def _ingest_collection(request, repo_name, commit_sha, owner, repo, collection_n
                 status_code=400,
                 detail=(
                     f"No supported source files found in '{repo_name}'. "
-                    f"Supported: .py, .js, .ts, .jsx, .tsx"
+                    f"Supported: .py, .pyi, .js, .mjs, .cjs, .ts, .mts, .cts, .jsx, .tsx"
                 ),
             )
 
@@ -677,5 +677,6 @@ def _ingest_collection(request, repo_name, commit_sha, owner, repo, collection_n
         try:
             shutil.rmtree(work_dir, onerror=_force_remove_readonly)
             print(f"[ingest] Cleaned up {work_dir}")
-        except Exception:
-            pass  # cleanup failure is non-critical
+        except Exception as e:
+            # Non-critical for this request, but a leaking folder fills the disk
+            print(f"[ingest] Could not clean up {work_dir}: {e}")

@@ -77,6 +77,11 @@ TMP_DIR: str = os.getenv("TMP_DIR", "").strip() or os.path.join(os.path.dirname(
 # -----------------------------------------------------------------------
 MAX_FILES: int = int(os.getenv("MAX_FILES", "500"))
 
+# Zip safety caps, checked before extracting a downloaded repo archive:
+# total uncompressed size (500 MB) and number of entries (50,000).
+MAX_ZIP_BYTES: int = int(os.getenv("MAX_ZIP_BYTES", str(500 * 1024 * 1024)))
+MAX_ZIP_ENTRIES: int = int(os.getenv("MAX_ZIP_ENTRIES", "50000"))
+
 # -----------------------------------------------------------------------
 # Model settings (optional, typed by a person into a dashboard)
 # An empty value falls back to the default. A value that is not a whole

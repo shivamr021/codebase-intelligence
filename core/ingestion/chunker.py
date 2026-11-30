@@ -155,7 +155,7 @@ def _get_parser(language: str, file_path: str = "") -> Parser | None:
     lang_obj = LANGUAGE_MAP.get(language)
     if lang_obj is None:
         return None
-    if language == "typescript" and file_path.endswith(".tsx"):
+    if language == "typescript" and file_path.lower().endswith(".tsx"):
         lang_obj = TSX_LANGUAGE  # JSX needs the TSX grammar; label stays "typescript"
 
     parser = Parser()
@@ -204,6 +204,7 @@ def _chunk_by_ast(
             "text":          "def authenticate(user, pwd):\n    ...",
             "file_path":     "src/auth.py",
             "chunk_type":    "function",
+            "node_type":     "function_definition",
             "name":          "authenticate",
             "start_line":    14,
             "end_line":      38,
@@ -287,6 +288,7 @@ def _chunk_by_ast(
                 "text":       chunk_text,
                 "file_path":  file_rel_path,
                 "chunk_type": chunk_type,
+                "node_type":  node_type_str,  # tree-sitter type, e.g. function_definition
                 "name":       name,
                 "start_line": start_line,
                 "end_line":   end_line,

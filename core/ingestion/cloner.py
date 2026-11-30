@@ -18,7 +18,7 @@ import tempfile
 import requests
 from urllib3.exceptions import ReadTimeoutError
 
-from config import TMP_DIR, GITHUB_TOKEN
+from config import TMP_DIR, GITHUB_TOKEN, MAX_ZIP_BYTES, MAX_ZIP_ENTRIES
 
 
 def fetch_head_commit(owner: str, repo: str) -> str | None:
@@ -362,6 +362,27 @@ def clone_repo(
 
         # Extract zip into this run's own folder
         with zipfile.ZipFile(zip_path, "r") as zf:
+            # Refuse a zip bomb before writing anything: the sizes in the
+            # zip's own directory say how much extractall would write.
+            infos = zf.infolist()
+            total_bytes = sum(info.file_size for info in infos)
+            if len(infos) > MAX_ZIP_ENTRIES or total_bytes > MAX_ZIP_BYTES:
+                print(
+                    f"[cloner.py] Refusing archive: {len(infos)} entries, "
+                    f"{total_bytes} bytes uncompressed"
+                )
+                return {
+                    "status": "error",
+                    "message": (
+                        f"Repository archive is too large to index "
+                        f"({len(infos)} files, {total_bytes / 1024 / 1024:.0f} MB uncompressed; "
+                        f"limits are {MAX_ZIP_ENTRIES} files and "
+                        f"{MAX_ZIP_BYTES / 1024 / 1024:.0f} MB)."
+                    ),
+                    "repo_name": None,
+                    "local_path": None,
+                }
+
             # GitHub zips have a top-level folder like "repo-main/" or "repo-master/"
             names = zf.namelist()
             top_level = names[0].split("/")[0]  # e.g. "flask-boilerplate-main"
