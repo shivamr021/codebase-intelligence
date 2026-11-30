@@ -16,11 +16,31 @@ from fastapi.responses import JSONResponse
 
 from api.models import AskRequest, AskResponse, AskSource
 from api.routes import ingest as ingest_routes  # module access: a reload rebinds its busy sets
+from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
+
+from core.retrieval import retriever  # module access: the harness patches its Qdrant client
 from core.retrieval.retriever import DEFAULT_TOP_K, retrieve_chunks
 from core.llm.client import LLM_ERROR_PREFIX, call_llm_reply
 from core.llm.prompts import ANSWER_QUESTION, REFUSAL_SENTENCE, format_chunks_for_prompt
 
 router = APIRouter()
+
+
+def _ask_target(repo_name: str, commit_hash: str | None) -> tuple[str | None, str | None]:
+    """
+    (collection_name, commit_hash filter) for retrieve_chunks.
+    A commit with its own versioned collection "repo@<sha8>" (the name
+    ingest builds) is searched there, unfiltered; otherwise repo_name is
+    searched with the commit filter. Only a collection check, no search.
+    """
+    if not commit_hash:
+        return None, None
+    versioned = f"{repo_name}@{commit_hash[:8]}"
+    try:
+        exists = retriever._qdrant.collection_exists(versioned)
+    except (ResponseHandlingException, UnexpectedResponse) as e:
+        raise retriever._store_down(e) from e
+    return (versioned, None) if exists else (None, commit_hash)
 
 
 @router.post(
@@ -48,12 +68,16 @@ def ask_question(request: AskRequest):
             detail=f"'{request.repo_name}' is being re-indexed, try again in a minute.",
         )
 
-    # Retrieve the DEFAULT_TOP_K most relevant chunks for this question
+    # Retrieve the DEFAULT_TOP_K most relevant chunks for this question.
+    # GAP-56: a pinned ingest writes "repo@<sha8>"; search it when it exists,
+    # else search repo_name filtered to the commit.
+    collection_name, commit_filter = _ask_target(request.repo_name, request.commit_hash)
     chunks = retrieve_chunks(
         query=request.question,
         repo_name=request.repo_name,
         top_k=DEFAULT_TOP_K,
-        commit_hash=request.commit_hash,
+        commit_hash=commit_filter,
+        collection_name=collection_name,
     )
 
     if not chunks:

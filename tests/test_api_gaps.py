@@ -46,3 +46,20 @@ def test_question_of_exactly_2000_chars_is_answered(harness):
     embed_and_store(FOUR, "demo")
     r = client().post("/api/v1/ask", json={"repo_name": "demo", "question": "q" * 2000})
     assert (r.status_code, len(harness.groq.requests)) == (200, 1)
+
+
+def test_ask_with_commit_hash_searches_the_versioned_collection(harness):
+    # GAP-56 middle, new. Break: /ask searches only `repo_name`, so a pinned ingest in "demo@abcdef01" answers 404.
+    from core.embeddings.embedder import embed_and_store
+    embed_and_store(FOUR, "demo", commit_hash=SHA, collection_name="demo@abcdef01")
+    r = ask({"commit_hash": SHA})
+    assert (r.status_code, r.json().get("chunks_used"), len(harness.groq.requests)) == (200, 4, 1)
+
+
+def test_ask_with_commit_hash_and_no_versioned_collection_falls_back_to_the_filtered_repo(harness):
+    # GAP-56 edge, new. Breaks: fallback dropped (always "demo@<sha8>" -> 404 for SHA),
+    # or the commit filter dropped on fallback (another commit's hash would get demo's chunks, not 404).
+    from core.embeddings.embedder import embed_and_store
+    embed_and_store(FOUR, "demo", commit_hash=SHA)
+    hit, other = ask({"commit_hash": SHA}), ask({"commit_hash": "0" * 40})
+    assert (hit.status_code, hit.json().get("chunks_used"), other.status_code) == (200, 4, 404)
