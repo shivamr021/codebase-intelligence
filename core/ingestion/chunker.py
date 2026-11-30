@@ -154,7 +154,7 @@ def _get_parser(language: str, file_path: str = "") -> Parser | None:
     lang_obj = LANGUAGE_MAP.get(language)
     if lang_obj is None:
         return None
-    if language == "typescript" and file_path.endswith(".tsx"):
+    if language == "typescript" and file_path.lower().endswith(".tsx"):
         lang_obj = TSX_LANGUAGE  # JSX needs the TSX grammar; label stays "typescript"
 
     parser = Parser()

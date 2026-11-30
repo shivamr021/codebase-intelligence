@@ -180,7 +180,9 @@ def walk_repo(local_path: str) -> list[dict]:
                 continue
 
             # Check if the extension is one we support
+            # Lower case so X.PY or Y.TSX match like x.py or y.tsx
             _, ext = os.path.splitext(filename)
+            ext = ext.lower()
             if ext not in SUPPORTED_EXTENSIONS:
                 continue
 
