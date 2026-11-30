@@ -88,6 +88,23 @@ def test_question_only_bm25_matches_still_reaches_the_answer(harness, ingest):
     assert (response.status_code, response.json()["sources"][0]["name"]) == (200, "receipt_window")
 
 
+CART = ["class Cart:", "    def total(self, items):", "        # adds every cart item price",
+        "        return sum(i.price for i in items)", "", "    def clear(self):", "        # empties the cart items list",
+        "        self.items = []"]  # chunker units: Cart 1-8, total 2-4, clear 6-8
+
+
+def test_piece_overlapping_a_higher_ranked_piece_is_dropped_from_the_sources(harness, ingest):
+    # Middle (rerank order + collapse). rerank-3 ranks total 0.9 > Cart 0.8 > clear 0.7; Cart (1-8) holds total's
+    # lines, clear (6-8) does not. Break: no collapse (Cart sent twice over), collapse that compares the wrong
+    # line ends, or the fused order kept instead of the rerank order.
+    harness.voyage.scores.update({"cart.py :: total\n" + "\n".join(CART[1:4]): 0.9,
+                                  "cart.py :: Cart\n" + "\n".join(CART): 0.8,
+                                  "cart.py :: clear\n" + "\n".join(CART[5:8]): 0.7})
+    assert ingest({"cart.py": "\n".join(CART) + "\n"}).status_code == 200
+    sources = ask("How does the cart total work?").json()["sources"]
+    assert [(s["name"], s["lines"], s["score"]) for s in sources] == [("total", "2-4", 0.9), ("clear", "6-8", 0.7)]
+
+
 QUESTION = "Where is the cart total computed?"  # word tokenizer: 6 words + [CLS] + [SEP] = 8 tokens
 
 
