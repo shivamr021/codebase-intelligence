@@ -4,11 +4,11 @@ from qdrant_client.models import FieldCondition, Filter, MatchValue, PointStruct
 import hashlib
 
 from config import (
-    EMBEDDING_MODEL,
     QDRANT_URL,
     QDRANT_API_KEY,
     QDRANT_METADATA_COLLECTION,
     QDRANT_TIMEOUT,
+    VOYAGE_EMBED_MODEL,
 )
 from core.ingestion.chunker import INDEX_VERSION, read_index_version
 
@@ -148,16 +148,15 @@ def get_repo_metadata(repo_name: str):
 def is_index_compatible(collection_name: str, metadata: dict | None) -> bool:
     """
     True when the stored index can be reused by the current code (AD4, AD12):
-    the collection's vector name matches the configured embedding model
-    (qdrant-client names it "fast-<model>", e.g. fast-bge-small-en-v1.5),
-    and the stored index_version is not older than INDEX_VERSION.
-    Missing metadata, a missing collection or any lookup error count as
-    not compatible, so the caller re-indexes instead of trusting stale data.
+    the collection's vector name matches the configured Voyage embedding model
+    (e.g. voyage-code-4, ADR 0001), and the stored index_version is not older
+    than INDEX_VERSION. Missing metadata, a missing collection or any lookup
+    error count as not compatible, so the caller re-indexes instead of trusting stale data.
     """
     if read_index_version(metadata) < INDEX_VERSION:
         return False
 
-    expected = f"fast-{EMBEDDING_MODEL.split('/')[-1].lower()}"
+    expected = VOYAGE_EMBED_MODEL
     try:
         vectors = get_client().get_collection(collection_name).config.params.vectors
     except Exception:

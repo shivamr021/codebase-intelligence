@@ -32,7 +32,7 @@ from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedR
 
 from config import QDRANT_URL, QDRANT_API_KEY, QDRANT_TIMEOUT
 # Same model and vector name as embedder.py — see module docstring above
-from core.embeddings import vectors
+from core.embeddings import voyage
 
 _qdrant: QdrantClient | None = None
 
@@ -114,8 +114,8 @@ def retrieve_chunks(
     try:
         results = get_client().query_points(
             collection_name=coll,
-            query=vectors.query_vector(query),
-            using=vectors.dense_name(),
+            query=voyage.embed_query(query),
+            using=voyage.vector_name(),
             query_filter=query_filter,
             limit=top_k,
             with_payload=True,

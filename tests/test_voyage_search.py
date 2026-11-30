@@ -29,6 +29,28 @@ def stored(harness, name=NAME):  # (file, start, end, text) of every stored poin
                   for p in points)
 
 
+SHOP = {"shop.py": ("def apply_discount(price, rate):\n    return price * (1 - rate)\n\n\n"
+                    "def send_receipt(email):\n    return mailer.send(email)\n\n\n"
+                    "def cart_total(items):\n    return sum(item.price for item in items)\n")}
+
+
+def ask(question, commit_hash=None):
+    from main import app
+    with TestClient(app) as client:
+        return client.post("/api/v1/ask", json={"repo_name": NAME, "question": question,
+                                                **({"commit_hash": commit_hash} if commit_hash else {})})
+
+
+def test_ask_whose_answer_is_a_named_function_gets_that_function_first(harness, ingest):
+    # Middle (Voyage vector leg). Break: pieces or the question not embedded by Voyage (document/query input types),
+    # or the vector leg searching another vector name, so cart_total is not the first source.
+    assert ingest(SHOP).status_code == 200
+    response = ask("Where is the cart total computed?")
+    kinds = [body["input_type"] for path, body in harness.voyage.requests if path == "embeddings"]
+    assert (response.status_code, response.json()["sources"][0]["name"], kinds) == (200, "cart_total",
+                                                                                     ["document", "query"])
+
+
 def test_file_shorter_than_one_window_is_stored_as_one_headed_piece(harness, ingest):
     # Edge (windows + headers). Break: no `file :: name` header on the piece, a cut inside a short unit, or the app's
     # node text instead of the unit's whole lines.

@@ -36,8 +36,8 @@ def ingest(harness, monkeypatch, tmp_path, seed=None):
     monkeypatch.setattr("core.ingestion.cloner.TMP_DIR", str(tmp_path), raising=False)
     if seed is not None:  # metadata as a previous ingest left it, written straight to the store
         harness.store.create_collection("repo_metadata", vectors_config=VectorParams(size=1, distance=Distance.COSINE))
-        # the stored "o--demo" index, under the current model's vector name (config.py:114), so only the version can differ
-        harness.store.create_collection(NAME, vectors_config={"fast-bge-small-en-v1.5": VectorParams(size=384, distance=Distance.COSINE)})
+        # the stored "o--demo" index, under the current model's vector name (VOYAGE_EMBED_MODEL), so only the version can differ
+        harness.store.create_collection(NAME, vectors_config={"voyage-code-4": VectorParams(size=1024, distance=Distance.COSINE)})
         payload = {"repo_name": NAME, "summary": "old summary", "mermaid": "flowchart TD\nA-->B", "graph_stats": {},
                    "graph_data": {}, "architecture_context": None, **seed}
         harness.store.upsert("repo_metadata", [PointStruct(id=hashlib.md5(NAME.encode()).hexdigest(), vector=[0.0], payload=payload)])

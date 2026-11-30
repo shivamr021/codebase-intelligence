@@ -18,7 +18,7 @@ import threading
 from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
 
-from config import EMBED_CACHE_DIR
+import config  # EMBED_CACHE_DIR is read at first count, not at import
 
 WINDOW_TOKENS = 512  # lab R.LIMIT and header_h.CAP: the bge-small window, 2 special tokens included
 TOKENIZER_REPO = "Qdrant/bge-small-en-v1.5-onnx-Q"  # lab header_h.EMBED_MODEL id; its tokenizer.json is baked
@@ -38,7 +38,7 @@ def count_tokens(text: str) -> int:
     with _lock:
         if _tokenizer is None:
             from tokenizers import Tokenizer
-            repo = Path(EMBED_CACHE_DIR, "models--" + TOKENIZER_REPO.replace("/", "--"))
+            repo = Path(config.EMBED_CACHE_DIR, "models--" + TOKENIZER_REPO.replace("/", "--"))
             snapshot = (repo / "refs" / "main").read_text().strip()
             tok = Tokenizer.from_file(str(repo / "snapshots" / snapshot / "tokenizer.json"))
             tok.no_truncation()

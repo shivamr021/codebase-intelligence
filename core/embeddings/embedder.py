@@ -13,8 +13,8 @@ Key design decision: deterministic point IDs.
   This means the same code chunk always gets the same ID, enabling upserts
   (Qdrant overwrites existing points with matching IDs) and targeted deletes.
 
-Vectors come from vector_space (core/embeddings/vectors.py): it owns the model,
-the vector name and the thread count. This file only stores them with upsert().
+Vectors come from Voyage (core/embeddings/voyage.py, ADR 0001): it owns the model,
+the vector name and the HTTP calls. This file only stores them with upsert().
 """
 
 import hashlib
@@ -27,7 +27,7 @@ from qdrant_client.http.exceptions import UnexpectedResponse
 from qdrant_client.http.models import Distance, PayloadSchemaType, PointStruct, VectorParams
 
 from config import QDRANT_URL, QDRANT_API_KEY, QDRANT_TIMEOUT
-from core.embeddings import vectors
+from core.embeddings import voyage
 
 _qdrant: QdrantClient | None = None
 
@@ -40,21 +40,17 @@ def get_client() -> QdrantClient:
     return _qdrant
 
 
-UPLOAD_GROUP = 100  # points per Qdrant upsert request; sets network chunking only (AD7)
-
-# Texts per model call. Batch 1 peaks near 14 MB, batch 100 near 3.3 GB [measured, AD7 sweep3, 2 CPUs].
-EMBED_BATCH = 1
+UPLOAD_GROUP = 100  # points per Qdrant upsert request, and texts per Voyage embed call group (AD7 streaming)
 
 
 def _upload(coll: str, chunks: Iterable[dict], repo_name: str, commit_hash: str | None) -> list[str]:
     """Stream chunks: embed EMBED_BATCH texts per model call, upsert UPLOAD_GROUP points per
     request, create the collection on the first group. Returns the point ids written, in
     Qdrant's own form (a UUID string), one per chunk."""
-    name, written, stream = vectors.dense_name(), [], iter(chunks)
+    name, written, stream = voyage.vector_name(), [], iter(chunks)
     while group := list(islice(stream, UPLOAD_GROUP)):
         ids, texts, payloads = _build_ids_and_payloads(group, repo_name, commit_hash)
-        vecs = [v for s in range(0, len(texts), EMBED_BATCH)
-                for v in vectors.passage_vectors(texts[s:s + EMBED_BATCH])]
+        vecs = voyage.embed_documents(texts)
         if not written and not get_client().collection_exists(coll):
             get_client().create_collection(coll, vectors_config={
                 name: VectorParams(size=len(vecs[0]), distance=Distance.COSINE)})

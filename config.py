@@ -123,6 +123,15 @@ EMBED_THREADS: int = _int_env("EMBED_THREADS", 2)
 # Seconds each Qdrant request may take, for all 4 clients (GAP-68); 60 was the hard-coded value.
 QDRANT_TIMEOUT: int = _int_env("QDRANT_TIMEOUT", 60)
 
+# Voyage vectors and rerank (ADR 0001). The key is read at first use, so a missing key
+# fails the first search or ingest with a clear message, never the import.
+VOYAGE_API_KEY: str = os.getenv("VOYAGE_API_KEY", "").strip()
+VOYAGE_EMBED_MODEL: str = _str_env("VOYAGE_EMBED_MODEL", "voyage-code-4")
+VOYAGE_RERANK_MODEL: str = _str_env("VOYAGE_RERANK_MODEL", "rerank-3")  # lab rerank_r1.py:53
+VOYAGE_BASE_URL: str = _str_env("VOYAGE_BASE_URL", "https://ai.mongodb.com/v1")  # lab voyage_v1.py:55
+# Voyage tokens this app may spend in all (embed + rerank), kept in Qdrant so a restart keeps the count.
+VOYAGE_TOKEN_CAP: int = _int_env("VOYAGE_TOKEN_CAP", 100_000_000)
+
 
 # -----------------------------------------------------------------------
 # STARTUP VALIDATION

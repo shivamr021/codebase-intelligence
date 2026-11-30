@@ -1,6 +1,8 @@
 """tests/conftest.py — shared harness (B1a): one in-memory Qdrant, dummy env, fake Groq server, fake model loader."""
+import hashlib
 import importlib
 import importlib.util
+import io
 import re
 from pathlib import Path
 from types import SimpleNamespace
@@ -13,8 +15,10 @@ from openai.types.chat.chat_completion import Choice
 from qdrant_client import QdrantClient, qdrant_fastembed
 
 DUMMY_ENV = {"GROQ_API_KEY": "test-dummy-groq-key", "QDRANT_URL": "http://qdrant.invalid:6333",
-             "QDRANT_API_KEY": "test-dummy-qdrant-key"}
-UNSET_ENV = ("GROQ_MODEL", "GROQ_MAX_TOKENS", "EMBEDDING_MODEL", "TMP_DIR", "GITHUB_TOKEN", "EMBED_THREADS", "FASTEMBED_CACHE_PATH")
+             "QDRANT_API_KEY": "test-dummy-qdrant-key", "VOYAGE_API_KEY": "test-dummy-voyage-key"}
+UNSET_ENV = ("GROQ_MODEL", "GROQ_MAX_TOKENS", "EMBEDDING_MODEL", "TMP_DIR", "GITHUB_TOKEN", "EMBED_THREADS", "FASTEMBED_CACHE_PATH",
+             "QDRANT_TIMEOUT", "VOYAGE_EMBED_MODEL", "VOYAGE_RERANK_MODEL", "VOYAGE_BASE_URL", "VOYAGE_TOKEN_CAP")
+VOYAGE = "core.embeddings.voyage"  # the module whose _urlopen (HTTP) and _sleep (retry wait) the harness fakes
 QDRANT_ATTRS = {"core.embeddings.embedder": "_qdrant", "core.retrieval.retriever": "_qdrant",
                 "core.storage.repo_metadata": "_client", "api.routes.check": "_qdrant"}
 CHUNKS = [{"file_path": f"src/{n}.py", "name": n, "text": f"def {n}(): return {i}", "chunk_type": "function",
@@ -41,6 +45,50 @@ class FakeTextEmbedding:  # fastembed.TextEmbedding, the model-download boundary
         FakeTextEmbedding.inits.append((model_name, threads))
     embed = passage_embed = lambda self, documents, **kwargs: (np.full(self.dim, 0.1) for _ in documents)  # noqa: E731
     query_embed = lambda self, query, **kwargs: self.embed([query])  # noqa: E731
+
+class FakeVoyage:  # the Voyage HTTP API behind urllib (/embeddings, /rerank): records (path, body) of each request
+    DIMS = 1024  # voyage-code-4 output_dimension the app asks for
+
+    def __init__(self):
+        self.requests, self.vectors, self.scores, self.queue, self.tokens = [], {}, {}, [], 0
+    def __call__(self, request, timeout=None):
+        import json, urllib.error  # noqa: E401
+        path, body = request.full_url.rsplit("/", 1)[-1], json.loads(request.data)
+        self.requests.append((path, body))
+        if self.queue:  # a queued failure: an exception instance, or (status, text) for an HTTP error
+            failure = self.queue.pop(0)
+            if isinstance(failure, BaseException):
+                raise failure
+            raise urllib.error.HTTPError(request.full_url, failure[0], "fake", {}, io.BytesIO(failure[1].encode()))
+        if path == "embeddings":
+            data = [{"object": "embedding", "embedding": self.vector(t), "index": i} for i, t in enumerate(body["input"])]
+        else:
+            scores = [self.score(body["query"], d) for d in body["documents"]]
+            order = sorted(range(len(scores)), key=lambda i: -scores[i])[:body.get("top_k") or len(scores)]
+            data = [{"index": i, "relevance_score": scores[i]} for i in order]
+        return FakeReply(json.dumps({"object": "list", "data": data, "model": body["model"],
+                                     "usage": {"total_tokens": self.tokens}}))
+    def vector(self, text):  # a set vector, else a bag of words hashed into DIMS, plus 1.0 in the last dim
+        if text in self.vectors:
+            return list(self.vectors[text])
+        v = [0.0] * self.DIMS
+        v[-1] = 1.0
+        for word in re.findall(r"[a-z]+", text.lower()):
+            v[int(hashlib.md5(word.encode()).hexdigest(), 16) % (self.DIMS - 1)] += 1.0
+        return v
+    def score(self, query, doc):  # a set score, else the share of the query's words found in the document
+        if doc in self.scores:
+            return self.scores[doc]
+        q, d = set(re.findall(r"[a-z]+", query.lower())), set(re.findall(r"[a-z]+", doc.lower()))
+        return len(q & d) / max(len(q), 1)
+
+class FakeReply:  # urllib's response: a context manager with .status and .read()
+    def __init__(self, text, status=200):
+        self.status, self.text = status, text
+    def read(self):
+        return self.text.encode()
+    __enter__ = lambda self: self  # noqa: E731
+    __exit__ = lambda self, *exc: False  # noqa: E731
 
 class FakeGroq:  # the Groq server behind OpenAI(...).chat.completions: records each request
     def __init__(self):
@@ -118,15 +166,19 @@ def harness(shell_env, monkeypatch, model_cache):
     for record in ("loads", "inits", "downloads"):
         monkeypatch.setattr(FakeTextEmbedding, record, [])
     h = SimpleNamespace(store=QdrantClient(":memory:"), groq=FakeGroq(), loads=FakeTextEmbedding.loads, chunks=CHUNKS,
-                        inits=FakeTextEmbedding.inits, downloads=FakeTextEmbedding.downloads, model=FakeTextEmbedding)
+                        inits=FakeTextEmbedding.inits, downloads=FakeTextEmbedding.downloads, model=FakeTextEmbedding,
+                        voyage=FakeVoyage(), waits=[])
     reloaded = []
 
-    def patch(name, store=None):  # point a module's Qdrant client at `store` (default: the shared one); Groq at fake
+    def patch(name, store=None):  # point a module's Qdrant client at `store` (default: the shared one); Groq, Voyage at fakes
         module = importlib.import_module(name)
         if name in QDRANT_ATTRS:
             monkeypatch.setattr(module, QDRANT_ATTRS[name], store or h.store)
         if name == "core.llm.client":
             monkeypatch.setattr(module, "_client", h.groq)
+        if name == VOYAGE:
+            monkeypatch.setattr(module, "_urlopen", h.voyage)
+            monkeypatch.setattr(module, "_sleep", h.waits.append)
 
     def reload(*names, env=None):  # set env, reload config then each module so copied values see it; re-patch
         for key, value in (env or {}).items():
@@ -140,7 +192,7 @@ def harness(shell_env, monkeypatch, model_cache):
 
     h.patch, h.reload = patch, reload
     reload()
-    list(map(patch, (*QDRANT_ATTRS, "core.llm.client")))
+    list(map(patch, (*QDRANT_ATTRS, "core.llm.client", *([VOYAGE] if importlib.util.find_spec(VOYAGE) else []))))
     yield h
     monkeypatch.undo()
     vectors = ["core.embeddings.vectors"] if importlib.util.find_spec("core.embeddings.vectors") else []
