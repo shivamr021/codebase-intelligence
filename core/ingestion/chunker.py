@@ -134,7 +134,8 @@ MODULE_CHUNK_LINES = 50
 # built by older code count as stale and get a full re-index.
 #   1: functions, classes and types only (before module chunks)
 #   2: plus module chunks for top-level code
-INDEX_VERSION = 2
+#   3: QAD17 chunk-id key (85d985a) and the R1c port (Voyage vectors, line windows, `file :: name` headers)
+INDEX_VERSION = 3
 
 
 def read_index_version(metadata: dict | None) -> int:
