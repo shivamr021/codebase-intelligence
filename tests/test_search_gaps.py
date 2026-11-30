@@ -12,13 +12,13 @@ def test_chunk_id_without_end_line_and_text_raises_type_error(harness):
         _chunk_id("demo", "src/a.py", "alpha", 1, "sha1")
 
 
-def test_index_stored_at_version_2_is_not_compatible(harness):
-    # GAP-37. Break: INDEX_VERSION stays 2 after the 85d985a id-key change and the R1c port, so an old index is reused.
+def test_index_stored_at_version_3_is_not_compatible(harness):
+    # GAP-37 + linefix. Break: INDEX_VERSION stays 3 after the last-whole-line cut, so a version-3 index is reused;
+    # or the check is inverted/too strict, so the current version 4 is rebuilt.
     from core.embeddings.embedder import embed_and_store
     from core.storage.repo_metadata import is_index_compatible
     embed_and_store(harness.chunks, "demo")
-    assert (is_index_compatible("demo", {"index_version": 2}), is_index_compatible("demo", {"index_version": 3})) == (
-        False, True)
+    assert tuple(is_index_compatible("demo", {"index_version": v}) for v in (2, 3, 4)) == (False, False, True)
 
 
 LAZY = ("core.embeddings.embedder", "core.retrieval.retriever", "core.storage.repo_metadata")

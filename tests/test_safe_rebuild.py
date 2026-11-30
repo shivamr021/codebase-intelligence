@@ -94,20 +94,21 @@ def test_failed_collection_delete_stops_the_rebuild_and_keeps_the_old_points(wor
     assert (status, points(harness), stored_version(harness)) == (500, OLD_FIVE, 0)
 
 # P10-M1, P10-B4: brief puts them in tests/test_index_version.py (sealed by qf-p9-test); P6/P11 lanes update `2` here.
-def test_forced_rebuild_that_succeeds_stores_index_version_3(world, harness):
-    # Break (P10-M1): the full path passes 0, not INDEX_VERSION (ingest.py:597), so the marker is never replaced.
+def test_forced_rebuild_that_succeeds_stores_index_version_4(world, harness):
+    # Break (P10-M1): the full path passes 0, not INDEX_VERSION (ingest.py:597), or a build still at version 3 stores 3.
     client, gh = world(FILES_A)
     codes = (ingest(client).status_code, ingest(client, force=True).status_code)
-    assert (codes, len(gh.archives), stored_version(harness)) == ((200, 200), 2, 3)
+    assert (codes, len(gh.archives), stored_version(harness)) == ((200, 200), 2, 4)
 
 def test_failed_marker_write_stops_the_rebuild_before_the_delete(world, harness, monkeypatch):
-    # Break (P10-B4): the delete runs before the version-0 marker, so a refused marker write leaves no old points.
+    # Break (P10-B4): the delete runs before the version-0 marker, so a refused marker write leaves no old points
+    # and no stored version 4.
     client, _ = world(FIVE)
     assert (ingest(client).status_code, points(harness)) == (200, OLD_FIVE)
     marker = lambda *a, **k: any((p.payload or {}).get("index_version") == 0 for p in k.get("points") or [])  # noqa: E731
     qdrant_raises(harness, monkeypatch, "upsert", marker)
     status = ingest(client, force=True).status_code
-    assert (status, points(harness), stored_version(harness)) == (500, OLD_FIVE, 3)
+    assert (status, points(harness), stored_version(harness)) == (500, OLD_FIVE, 4)
 
 def test_stored_points_keep_the_old_readers_shape(harness):
     # Break (P10-E2): a payload key or the dense vector name the 5e48365 reader uses is renamed or dropped.

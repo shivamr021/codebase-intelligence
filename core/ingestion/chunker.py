@@ -135,7 +135,29 @@ MODULE_CHUNK_LINES = 50
 #   1: functions, classes and types only (before module chunks)
 #   2: plus module chunks for top-level code
 #   3: QAD17 chunk-id key (85d985a) and the R1c port (Voyage vectors, line windows, `file :: name` headers)
-INDEX_VERSION = 3
+#   4: long chunks cut at the last whole line; end_line names the last kept line
+#      (stored windows still cover the full node span via _node_end_line)
+INDEX_VERSION = 4
+
+TRUNCATED_MARK = "\n... [truncated]"
+
+
+def _cut_whole_lines(text: str) -> tuple[str, int]:
+    """
+    Shorten text over MAX_CHUNK_CHARS to its leading whole lines whose
+    "\n"-joined length is at most MAX_CHUNK_CHARS, then add the marker.
+    A first line alone over the limit is kept whole, so every cut chunk
+    keeps at least one line. Returns (text, number of kept lines), so the
+    caller can set end_line to the real file line of the last kept line.
+    """
+    lines = text.split("\n")
+    if len(text) <= MAX_CHUNK_CHARS:
+        return text, len(lines)
+    kept, size = 1, len(lines[0])
+    while kept < len(lines) and size + 1 + len(lines[kept]) <= MAX_CHUNK_CHARS:
+        size += 1 + len(lines[kept])
+        kept += 1
+    return "\n".join(lines[:kept]) + TRUNCATED_MARK, kept
 
 
 def read_index_version(metadata: dict | None) -> int:
@@ -262,16 +284,15 @@ def _chunk_by_ast(
                 stack.extend(node.children)
                 continue
 
-            if len(chunk_text) > MAX_CHUNK_CHARS:
-                # Too large — truncate to MAX_CHUNK_CHARS
-                # We keep the beginning (function signature + first logic)
-                # which is the most semantically rich part.
-                chunk_text = chunk_text[:MAX_CHUNK_CHARS] + "\n... [truncated]"
+            # Too large — keep the leading whole lines (function signature
+            # + first logic, the most semantically rich part) up to
+            # MAX_CHUNK_CHARS, so end_line can name the last line shown.
+            chunk_text, kept_lines = _cut_whole_lines(chunk_text)
 
             # node.start_point is a (row, column) tuple, 0-indexed.
             # We add 1 to make it 1-indexed (matching editor line numbers).
             start_line = node.start_point[0] + 1
-            end_line   = node.end_point[0] + 1
+            end_line   = start_line + kept_lines - 1
 
             # Determine chunk type from node type
             node_type_str = node.type
@@ -293,6 +314,10 @@ def _chunk_by_ast(
                 "start_line": start_line,
                 "end_line":   end_line,
                 "language":   language,
+                # Full node span: module-chunk coverage, and the stored
+                # windows (windows.unit_pieces), so cut-off body lines are
+                # stored once, in this unit's pieces; never in payload or id.
+                "_node_end_line": node.end_point[0] + 1,
             })
 
             # IMPORTANT: after adding a chunk, we still push children.
@@ -328,7 +353,7 @@ def _module_chunks(
     lines = source_code.split("\n")
     covered = set()
     for chunk in ast_chunks:
-        covered.update(range(chunk["start_line"], chunk["end_line"] + 1))
+        covered.update(range(chunk["start_line"], chunk["_node_end_line"] + 1))
 
     gaps, start = [], None
     for line_no in range(1, len(lines) + 2):
@@ -356,15 +381,14 @@ def _module_chunks(
             chunk_text = "\n".join(lines[piece_start - 1 : piece_end])
             if len(chunk_text.strip()) < MIN_CHUNK_CHARS:
                 continue
-            if len(chunk_text) > MAX_CHUNK_CHARS:
-                chunk_text = chunk_text[:MAX_CHUNK_CHARS] + "\n... [truncated]"
+            chunk_text, kept_lines = _cut_whole_lines(chunk_text)
             chunks.append({
                 "text":       chunk_text,
                 "file_path":  file_rel_path,
                 "chunk_type": "module",
                 "name":       f"module_{piece_start}_{piece_end}",
                 "start_line": piece_start,
-                "end_line":   piece_end,
+                "end_line":   piece_start + kept_lines - 1,
                 "language":   language,
             })
 
@@ -429,6 +453,8 @@ def chunk_file(file_info: dict) -> list[dict]:
     }
 
     Returns a list of chunk dicts (may be empty if file is unreadable).
+    AST chunks also carry `_node_end_line` (the node's full end), which
+    windows.unit_pieces reads and drops; it never reaches payload or id.
 
     Flow:
       1. Read file → 2. Try AST chunking, plus module chunks for the

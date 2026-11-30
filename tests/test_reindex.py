@@ -39,7 +39,7 @@ def arch_reply(**kwargs):  # a valid architecture answer, so the metadata save n
     return ChatCompletion(id="c1", object="chat.completion", created=0, model=kwargs["model"],
                           choices=[Choice(index=0, finish_reason="stop", message=msg)])
 
-def seed(h, sha=OLD, vector=None, version=3, hashes=HASHES):
+def seed(h, sha=OLD, vector=None, version=4, hashes=HASHES):
     # Stored index for "o--demo": vector=None -> the app's own embed_and_store (current name); else a raw old collection.
     if vector:
         h.store.create_collection(NAME, vectors_config={vector: qm.VectorParams(size=384, distance=qm.Distance.COSINE)})

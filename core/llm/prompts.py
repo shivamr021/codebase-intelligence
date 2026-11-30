@@ -23,6 +23,8 @@ With it, you get answers like "in src/auth.py at line 34" which are
 verifiable and make the system feel trustworthy.
 """
 
+from core.ingestion.windows import name_header
+
 # -----------------------------------------------------------------------
 # ANSWER_QUESTION
 # Used by: api/routes/query.py
@@ -47,6 +49,7 @@ Based ONLY on the code above, answer this question:
 Rules:
 - Cite the exact file path and line number for every claim you make.
   Example: "The authentication logic is in src/auth.py at line 34."
+  The number before "| " on each code line is its real file line number; cite that number.
 - If the code context does not contain enough information to answer,
   say "I cannot find enough information in the indexed code to answer this."
   Do NOT guess or hallucinate.
@@ -493,14 +496,20 @@ def format_chunks_for_prompt(chunks: list[dict]) -> str:
     Output: formatted string like:
 
       --- File: src/auth.py | Function: authenticate | Lines: 14-38 ---
-      def authenticate(user, pwd):
-          ...
+      src/auth.py :: authenticate
+      14| def authenticate(user, pwd):
+      15|     ...
 
       --- File: src/models.py | Class: User | Lines: 5-45 ---
-      class User:
-          ...
+      src/models.py :: User
+      5| class User:
+      6|     ...
 
-    This format makes it easy for the LLM to cite specific locations.
+    Each code line carries its real file line number, so the LLM cites
+    lines without counting. A stored piece's first line is its
+    `file :: name` title (windows.name_header), not a file line, so it
+    gets no number. The "... [truncated]" marker gets no number either.
+    The chunk dicts are never changed (their text feeds ids and embeddings).
     """
     if not chunks:
         return "No code context available."
@@ -513,7 +522,17 @@ def format_chunks_for_prompt(chunks: list[dict]) -> str:
             f"{chunk['chunk_type'].capitalize()}: {chunk['name']} | "
             f"Lines: {chunk['start_line']}-{chunk['end_line']} ---"
         )
-        formatted_parts.append(f"{header}\n{chunk['text']}")
+        lines = chunk["text"].split("\n")
+        marker = lines.pop() if lines[-1] == "... [truncated]" else None
+        if lines and lines[-1] == "":
+            lines.pop()  # empty text or a trailing "\n" is not a file line
+        # A stored piece starts with its `file :: name` title; start_line is the line after it
+        is_title = lines and lines[0] == name_header(chunk["file_path"], chunk["name"])
+        title = [lines.pop(0)] if is_title else []
+        shown = title + [f"{chunk['start_line'] + i}| {line}" for i, line in enumerate(lines)]
+        if marker:
+            shown.append(marker)
+        formatted_parts.append("\n".join([header, *shown]))
 
     # Join with double newline so each chunk is visually separated
     return "\n\n".join(formatted_parts)

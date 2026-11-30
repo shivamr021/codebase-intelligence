@@ -64,10 +64,14 @@ def line_windows(lines: list[str], start: int, end: int, limit: int,
 
 def unit_pieces(chunk: dict, lines: list[str], count: Callable[[str], int] = count_tokens,
                 limit: int = WINDOW_TOKENS) -> list[dict]:
-    """One chunker unit -> its headed windows; every other chunk field is kept."""
+    """One chunker unit -> its headed windows; every other chunk field is kept.
+    Windows cover the unit's full node span (`_node_end_line`, else end_line), so the lines a cut unit's
+    text left out are still stored; `_node_end_line` itself never reaches a piece."""
     head = name_header(chunk["file_path"], chunk["name"]) + "\n"
-    windows = line_windows(lines, chunk["start_line"], chunk["end_line"], limit, lambda text: count(head + text))
-    return [dict(chunk, start_line=first, end_line=last, text=head + body) for first, last, body in windows]
+    end = chunk.get("_node_end_line", chunk["end_line"])
+    windows = line_windows(lines, chunk["start_line"], end, limit, lambda text: count(head + text))
+    base = {k: v for k, v in chunk.items() if k != "_node_end_line"}
+    return [dict(base, start_line=first, end_line=last, text=head + body) for first, last, body in windows]
 
 
 def headed_windows(chunks: Iterable[dict], file_list: list[dict]) -> Iterator[dict]:

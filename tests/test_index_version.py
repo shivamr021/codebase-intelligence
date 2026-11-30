@@ -49,17 +49,17 @@ def stored_version(harness):  # raw payload key, never through a reader that map
     assert [p.payload["repo_name"] for p in points] == ["o--demo"]
     return points[0].payload.get("index_version", "MISSING")
 
-def test_full_ingest_stores_index_version_3(harness, monkeypatch, tmp_path):
-    # Break: save_repo_metadata writes no index_version (today, ingest.py:160-169), so old and new chunks look alike.
+def test_full_ingest_stores_index_version_4(harness, monkeypatch, tmp_path):
+    # Break: save_repo_metadata writes no index_version (ingest.py:160-169), or a build still at version 3 stores 3.
     response, _ = ingest(harness, monkeypatch, tmp_path)
     assert (response.status_code, response.json()["incremental"]) == (200, False)
-    assert stored_version(harness) == 3
+    assert stored_version(harness) == 4
 
 def test_fast_path_same_sha_leaves_stored_version_unchanged_and_downloads_nothing(harness, monkeypatch, tmp_path):
     # Break: fast path skipped (`ingest.py:260` -> False), archive fetched and payload rewritten without index_version.
-    response, gh = ingest(harness, monkeypatch, tmp_path, seed={"commit_sha": SHA, "file_hashes": {"app.py": "0" * 64}, "index_version": 3})
+    response, gh = ingest(harness, monkeypatch, tmp_path, seed={"commit_sha": SHA, "file_hashes": {"app.py": "0" * 64}, "index_version": 4})
     assert (response.status_code, [u for u in gh.urls if "/archive/" in u]) == (200, [])
-    assert stored_version(harness) == 3
+    assert stored_version(harness) == 4
 
 @pytest.mark.parametrize("stored_hash", [
     pytest.param("0" * 64, id="file-modified"),  # ingest.py:404-407 rewrites via _run_graph_and_architecture
@@ -67,10 +67,10 @@ def test_fast_path_same_sha_leaves_stored_version_unchanged_and_downloads_nothin
 ])
 def test_incremental_ingest_leaves_stored_version_unchanged(harness, monkeypatch, tmp_path, stored_hash):
     # Break: the incremental save drops index_version (today), or overwrites the stored version it never rebuilt.
-    seed = {"commit_sha": "0123456789abcdef0123456789abcdef01234567", "file_hashes": {"app.py": stored_hash}, "index_version": 3}
+    seed = {"commit_sha": "0123456789abcdef0123456789abcdef01234567", "file_hashes": {"app.py": stored_hash}, "index_version": 4}
     response, _ = ingest(harness, monkeypatch, tmp_path, seed=seed)
     assert (response.status_code, response.json()["incremental"]) == (200, True)
-    assert stored_version(harness) == 3
+    assert stored_version(harness) == 4
 
 def read(metadata):
     from core.ingestion.chunker import read_index_version  # B2b's new name; imported here so one missing name reds only these

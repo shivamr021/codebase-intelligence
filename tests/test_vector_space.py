@@ -36,7 +36,7 @@ def test_index_built_today_counts_as_compatible_in_check(harness):
     from core.storage.repo_metadata import get_repo_metadata, is_index_compatible, save_repo_metadata
     from main import app
     embed_and_store(harness.chunks, "demo")
-    save_repo_metadata("demo", "summary", "graph TD", {}, {}, commit_sha="abc123", extra={"index_version": 3})
+    save_repo_metadata("demo", "summary", "graph TD", {}, {}, commit_sha="abc123", extra={"index_version": 4})
     with TestClient(app) as client:
         body = client.get("/api/v1/check", params={"repo_name": "demo"}).json()
     assert (is_index_compatible("demo", get_repo_metadata("demo")), body["compatible"], body["chunks"]) == (True, True, 2)

@@ -126,12 +126,14 @@ def test_architecture_input_lists_all_files_at_the_path_cap_and_cap_files_one_ov
     assert (response.status_code, sum(f"{s}.py" in prompt for s in stems)) == (200, cap)
 
 def test_incremental_architecture_names_every_file_with_code_only_from_changed(api, harness):
-    # P8-M4 (ruling 2). Break: unchanged a.py, c.py re-chunked for the architecture (ingest.py:513), or no code sent at all.
+    # P8-M4 (ruling 2). Break: unchanged a.py, c.py re-chunked for the architecture (ingest.py:570), or no code sent at all
+    # (ingest.py:609). Code lines carry their file line number (prompts.py:523), so only the `def bnew_0():` line text is matched.
     incremental(api, harness)
     response = api.post()
     prompt = arch_prompt(harness)
     assert (response.status_code, len(harness.groq.requests)) == (200, 2)
-    assert ([f for f in ("a.py", "b.py", "c.py") if f in prompt], B_NEW[0] in prompt) == (["a.py", "b.py", "c.py"], True)
+    changed_def = B_NEW[0].splitlines()[0]  # "def bnew_0():"
+    assert ([f for f in ("a.py", "b.py", "c.py") if f in prompt], changed_def in prompt) == (["a.py", "b.py", "c.py"], True)
     assert [body for body in ("def a_0():", "def a_1():", "def c_0():", "def c_1():") if body in prompt] == []
 
 def test_1001_chunks_are_stored_not_refused(api, harness):

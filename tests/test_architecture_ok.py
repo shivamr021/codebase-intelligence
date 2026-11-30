@@ -45,7 +45,7 @@ def test_old_metadata_without_the_flag_counts_as_ok_and_keeps_the_fast_path(api,
     harness.store.upsert("repo_metadata", [PointStruct(id=1, vector=[0.0], payload={  # a record saved before B3b
         "repo_name": "o--demo", "summary": "Old summary.", "mermaid": "flowchart TD\nX-->Y", "graph_stats": {},
         "graph_data": {}, "architecture_context": None, "commit_sha": SHA1, "file_hashes": {"app.py": "h1"},
-        "index_version": 3})])
+        "index_version": 4})])
     server, urls = groq(monkeypatch), github(monkeypatch, SHA1)
     body = ingest(api).json()
     assert (sum("/archive/" in u for u in urls), len(server.requests), "already up to date" in body["message"]) == (0, 0, True)
