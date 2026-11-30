@@ -72,10 +72,10 @@ TMP_DIR: str = os.getenv("TMP_DIR", "").strip() or os.path.join(os.path.dirname(
 # -----------------------------------------------------------------------
 # MAX_FILES
 # Safety limit — prevents enormous repos from taking 10 minutes to index.
-# 500 files is enough to demonstrate the system on any real project.
-# You can raise this later once you've confirmed Railway memory stays stable.
+# 2000 files covers every test repo (largest, chartjs, has 740 files);
+# the old 500 default cut excalidraw (561) and chartjs and lost dev gold files.
 # -----------------------------------------------------------------------
-MAX_FILES: int = int(os.getenv("MAX_FILES", "500"))
+MAX_FILES: int = int(os.getenv("MAX_FILES", "2000"))
 
 # Zip safety caps, checked before extracting a downloaded repo archive:
 # total uncompressed size (500 MB) and number of entries (50,000).
