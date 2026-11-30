@@ -324,3 +324,14 @@ def delete_points(collection_name: str, ids: set[str]) -> int:
     get_client().delete(collection_name=collection_name, points_selector=PointIdsList(points=sorted(ids)))
     print(f"[embedder.py] Deleted {len(ids)} stale points from '{collection_name}'")
     return len(ids)
+
+
+def retag_commit(collection_name: str, commit_hash: str) -> None:
+    """
+    Set commit_hash on every point of the collection (GAP-55), so a commit-filtered
+    /ask also finds the unchanged files an incremental ingest did not rewrite.
+    Point ids keep the commit they were first written at; only the payload tag moves.
+    """
+    from qdrant_client.models import Filter
+
+    get_client().set_payload(collection_name, payload={"commit_hash": commit_hash}, points=Filter(must=[]))

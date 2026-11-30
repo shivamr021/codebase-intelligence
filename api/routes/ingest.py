@@ -64,6 +64,7 @@ from core.embeddings.embedder import (
     upsert_chunks,
     point_ids_for_files,
     delete_points,
+    retag_commit,
 )
 from core.graph.builder import (
     build_dependency_graph,
@@ -532,8 +533,10 @@ def _ingest_collection(request, repo_name, commit_sha, owner, repo, collection_n
             # ── Upsert first, then delete stale points by id (GAP-60) ──
             # (a) list the old point ids of deleted and modified files;
             # (b) upsert the new chunks — an error stops the run and deletes nothing;
-            # (c) delete only the old ids not written again, by id (ids hash the commit).
-            # A failed lookup or delete stops the run before any metadata is saved (AD7).
+            # (c) delete only the old ids not written again, by id (ids hash the commit);
+            # (d) last, tag every remaining point with this commit (GAP-55), so the
+            #     commit filter of /ask also finds the unchanged files.
+            # A failed lookup, delete or re-tag stops the run before any metadata is saved (AD7).
             files_to_delete = diff["deleted"] + [f["rel_path"] for f in diff["modified"]]
             try:
                 old_ids = point_ids_for_files(collection_name, files_to_delete)
@@ -562,6 +565,8 @@ def _ingest_collection(request, repo_name, commit_sha, owner, repo, collection_n
 
             try:
                 deleted = delete_points(collection_name, old_ids - set(new_ids))
+                if commit_sha:
+                    retag_commit(collection_name, commit_sha)
             except Exception as e:
                 raise HTTPException(status_code=500, detail=f"Stale-chunk delete failed: {e}")
             print(f"[ingest] Deleted {deleted} stale points of {len(files_to_delete)} files")

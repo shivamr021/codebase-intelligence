@@ -111,6 +111,17 @@ def test_failed_upsert_keeps_old_points_and_success_keeps_only_new_ids(harness, 
         True, 1, set())
 
 
+def test_unchanged_file_is_found_by_a_commit_filtered_ask_after_incremental_ingest(harness, two_commits):
+    # GAP-55. Break: the incremental upsert tags only changed files with the new commit (ingest.py:551-555), so /ask's
+    # commit filter (retriever.py:97-106) never finds the unchanged app.py; or the filter is dropped instead.
+    from core.retrieval.retriever import retrieve_chunks
+    run_new, name, new = two_commits
+    assert run_new().status_code == 200
+    found = retrieve_chunks(query="alpha beta", repo_name=name, top_k=5, commit_hash=new)
+    stale = retrieve_chunks(query="alpha beta", repo_name=name, top_k=5, commit_hash="c" * 40)
+    assert (sorted(c["file_path"] for c in found), stale) == (["app.py", "util.py"], [])
+
+
 def harness_attr(name):
     from tests.conftest import QDRANT_ATTRS
     return QDRANT_ATTRS[name]
