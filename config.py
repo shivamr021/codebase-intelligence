@@ -109,6 +109,9 @@ GROQ_MODEL: str = _str_env("GROQ_MODEL", "openai/gpt-oss-120b")
 
 # gpt-oss-120b is a reasoning model: 2048 tokens left architecture replies empty.
 GROQ_MAX_TOKENS: int = _int_env("GROQ_MAX_TOKENS", 8192)
+# GAP-77: bound each Groq call; the SDK defaults are 600 s and 2 retries.
+GROQ_TIMEOUT: int = _int_env("GROQ_TIMEOUT", 60)          # seconds per request
+GROQ_MAX_RETRIES: int = _int_env("GROQ_MAX_RETRIES", 1)   # SDK retries on timeout/5xx/429
 
 # FastEmbed model shared by the embedder and the retriever.
 EMBEDDING_MODEL: str = _str_env("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5")

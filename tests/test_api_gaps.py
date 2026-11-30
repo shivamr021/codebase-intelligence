@@ -83,3 +83,26 @@ def test_21_graphs_drop_the_least_recently_used_and_both_graph_and_ingest_still_
     fast = ingest(FakeGitHub(OLD)).json()
     again = c.get("/api/v1/graph", params={"repo_name": NAME})
     assert (cached, fast["graph_ready"], again.status_code, again.json()["stats"]) == ((20, False, True), True, 200, {"nodes": 2})
+
+
+def test_groq_timeout_is_bounded_by_config_and_gives_llm_error_502(harness, monkeypatch):
+    # GAP-77 bad, new. Breaks: OpenAI(...) built without timeout/max_retries (SDK defaults 600 s and 2 retries,
+    # so a stuck Groq freezes /ask for minutes); or a timeout escapes as a 500 / a 200 answer instead of [LLM Error] 502.
+    import importlib, time  # noqa: E401
+    import httpx
+    from openai import APITimeoutError
+    harness.reload(env={"GROQ_TIMEOUT": "7", "GROQ_MAX_RETRIES": "1"})  # config only
+    llm = importlib.reload(importlib.import_module("core.llm.client"))
+    built = (llm._client.timeout, llm._client.max_retries)  # the real SDK client the module built
+    harness.reload("core.llm.client")  # from here the Groq server is the harness fake; teardown reloads it
+
+    def timed_out(**kwargs):
+        harness.groq.requests.append(kwargs)
+        raise APITimeoutError(request=httpx.Request("POST", "https://api.groq.com/openai/v1/chat/completions"))
+
+    monkeypatch.setattr(harness.groq.chat.completions, "create", timed_out)
+    monkeypatch.setattr(time, "sleep", lambda s: None)  # client.py's 429 wait must never stall the test
+    from core.embeddings.embedder import embed_and_store
+    embed_and_store(FOUR, "demo")
+    r = ask({})
+    assert (built, r.status_code, r.json()["detail"][:11], len(harness.groq.requests)) == ((7.0, 1), 502, "[LLM Error]", 1)
