@@ -19,7 +19,7 @@ Why not hardcode the API key here?
 import time
 from openai import OpenAI, RateLimitError, APIError
 
-from config import GROQ_API_KEY, GROQ_MAX_TOKENS, GROQ_MODEL
+from config import GROQ_API_KEY, GROQ_MAX_RETRIES, GROQ_MAX_TOKENS, GROQ_MODEL, GROQ_TIMEOUT
 
 # -----------------------------------------------------------------------
 # OpenAI client pointed at Groq's endpoint.
@@ -35,6 +35,8 @@ from config import GROQ_API_KEY, GROQ_MAX_TOKENS, GROQ_MODEL
 _client = OpenAI(
     api_key=GROQ_API_KEY,
     base_url="https://api.groq.com/openai/v1",
+    timeout=GROQ_TIMEOUT,          # GAP-77: a stuck Groq call fails in bounded time
+    max_retries=GROQ_MAX_RETRIES,
 )
 
 # Model and token limit come from config.py (env GROQ_MODEL, GROQ_MAX_TOKENS).

@@ -1,3 +1,4 @@
+import re
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 
@@ -26,7 +27,6 @@ def score_file(path: str) -> int:
     score = 0
 
     file_name = Path(path).name.lower()
-    path_lower = path.lower()
 
     if file_name in HIGH_PRIORITY_FILES:
         score += 100
@@ -49,8 +49,11 @@ def score_file(path: str) -> int:
         "backend",
     ]
 
+    # GAP-87: match whole path words (a plural "s" allowed), never substrings,
+    # so "db" scores for app/db/models.py but not for ui/feedback.py.
+    words = set(re.findall(r"[a-z0-9]+", re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", path).lower()))
     for keyword in ARCH_KEYWORDS:
-        if keyword in path_lower:
+        if keyword in words or keyword + "s" in words:
             score += 20
 
     if "config" in file_name:

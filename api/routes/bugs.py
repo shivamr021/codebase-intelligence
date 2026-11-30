@@ -5,7 +5,8 @@ Retrieves a broad sample of code chunks and asks Groq to find bugs,
 code smells, and issues. Returns structured JSON list.
 
 Flow:
-  1. Scroll top-30 chunks from Qdrant (broad coverage, not query-specific)
+  1. Scroll the first page of 15 chunks from Qdrant, in storage order, not
+     ranked or sorted (broad coverage, not query-specific)
   2. Run FIND_BUGS prompt — asks for JSON array output
   3. Parse the JSON from the LLM response
   4. Return typed BugItem list
@@ -60,7 +61,7 @@ def _parse_bug_json(llm_response: str) -> list[dict]:
         bugs = json.loads(json_str)
     except json.JSONDecodeError as e:
         print(f"[bugs.py] JSON parse error: {e}")
-        print(f"[bugs.py] Raw response: {llm_response[:500]}")
+        print(f"[bugs.py] Raw response: {llm_response}")  # GAP-88: whole, the cause is often at the end
         raise ValueError(f"Bug scan failed: the model's JSON array could not be parsed ({e}).") from e
 
     # Validate it's actually a list
@@ -78,11 +79,11 @@ def _parse_bug_json(llm_response: str) -> list[dict]:
 )
 def detect_bugs(repo_name: str):
     """
-    Broad-coverage bug detection across the indexed codebase.
-    Returns up to 10 issues sorted by severity.
+    Bug detection over a sample of the indexed codebase.
+    Returns the issues the model lists, in the model's order (not sorted).
     """
 
-    # Retrieve broad sample — 30 chunks from across the codebase
+    # Sample: the first scroll page of 15 chunks (storage order, not ranked)
     chunks = retrieve_all_chunks(repo_name, limit=15)
 
     if not chunks:

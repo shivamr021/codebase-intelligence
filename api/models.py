@@ -89,8 +89,9 @@ class AskRequest(BaseModel):
     )
     question: str = Field(
         ...,
-        description="Natural language question about the codebase.",
+        description="Natural language question about the codebase (at most 2000 characters).",
         example="Where is the authentication logic handled?",
+        max_length=2000,
     )
     commit_hash: Optional[str] = Field(
         None,
