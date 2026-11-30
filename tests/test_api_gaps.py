@@ -1,0 +1,32 @@
+"""tests/test_api_gaps.py — voyage-api lane: GAP-51/54/56/66/77/85/87/88 through the public routes.
+Fakes only at the outside: Groq via harness.groq (FakeGroq), Qdrant via harness.store (:memory:)."""
+from fastapi.testclient import TestClient
+
+SHA = "abcdef0123456789abcdef0123456789abcdef01"  # 40 hex; its sha8 is "abcdef01"
+
+
+def chunk(n, i):  # one stored chunk; file a{i}.py, lines i..i
+    return {"file_path": f"a{i}.py", "name": n, "text": f"def {n}(): return {i}", "chunk_type": "function",
+            "start_line": i, "end_line": i, "language": "python"}
+
+
+FOUR = [chunk(n, i) for i, n in enumerate(["alpha", "beta", "gamma", "delta"], start=1)]
+
+
+def client():
+    from main import app
+    return TestClient(app)
+
+
+def ask(json):
+    return client().post("/api/v1/ask", json={"repo_name": "demo", "question": "Where is alpha?", **json})
+
+
+def test_ask_requests_default_top_k_chunks(harness, monkeypatch):
+    # GAP-51 middle, new. Break: query.py passes a literal top_k=5, so patching DEFAULT_TOP_K to 3 still yields 4 chunks.
+    from core.embeddings.embedder import embed_and_store
+    import api.routes.query as query
+    embed_and_store(FOUR, "demo")
+    monkeypatch.setattr(query, "DEFAULT_TOP_K", 3, raising=False)
+    r = ask({})
+    assert (r.status_code, r.json().get("chunks_used")) == (200, 3)
