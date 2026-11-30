@@ -3,8 +3,8 @@ core/embeddings/embedder.py — Embeds code chunks and stores them in Qdrant.
 
 Supports two indexing modes:
   1. Full index  — first-time ingestion. Deletes stale collection, creates fresh.
-  2. Incremental — re-ingestion after a commit. Upserts changed chunks, deletes
-                   stale ones by file_path filter.
+  2. Incremental — re-ingestion after a commit. Upserts changed chunks, then
+                   deletes the old points not written again, by id (GAP-60).
 
 Key design decision: deterministic point IDs.
   Old approach: sequential ints (0, 1, 2, ...) — different on every run.
@@ -18,6 +18,7 @@ the vector name and the thread count. This file only stores them with upsert().
 """
 
 import hashlib
+import uuid
 from collections.abc import Iterable
 from itertools import chain, islice
 
@@ -45,21 +46,22 @@ UPLOAD_GROUP = 100  # points per Qdrant upsert request; sets network chunking on
 EMBED_BATCH = 1
 
 
-def _upload(coll: str, chunks: Iterable[dict], repo_name: str, commit_hash: str | None) -> int:
+def _upload(coll: str, chunks: Iterable[dict], repo_name: str, commit_hash: str | None) -> list[str]:
     """Stream chunks: embed EMBED_BATCH texts per model call, upsert UPLOAD_GROUP points per
-    request, create the collection on the first group. Returns the number of points stored."""
-    name, stored, stream = vectors.dense_name(), 0, iter(chunks)
+    request, create the collection on the first group. Returns the point ids written, in
+    Qdrant's own form (a UUID string), one per chunk."""
+    name, written, stream = vectors.dense_name(), [], iter(chunks)
     while group := list(islice(stream, UPLOAD_GROUP)):
         ids, texts, payloads = _build_ids_and_payloads(group, repo_name, commit_hash)
         vecs = [v for s in range(0, len(texts), EMBED_BATCH)
                 for v in vectors.passage_vectors(texts[s:s + EMBED_BATCH])]
-        if stored == 0 and not get_client().collection_exists(coll):
+        if not written and not get_client().collection_exists(coll):
             get_client().create_collection(coll, vectors_config={
                 name: VectorParams(size=len(vecs[0]), distance=Distance.COSINE)})
         get_client().upsert(coll, points=[PointStruct(id=i, vector={name: v}, payload=p)
                                      for i, v, p in zip(ids, vecs, payloads)])
-        stored += len(group)
-    return stored
+        written += [str(uuid.UUID(i)) for i in ids]
+    return written
 
 
 def count_points(coll: str) -> int:
@@ -213,7 +215,7 @@ def embed_and_store(
     try:
         print(f"[embedder.py] Embedding chunks into '{coll}'...")
 
-        stored = _upload(coll, chain([first], stream), repo_name, commit_hash)
+        stored = len(_upload(coll, chain([first], stream), repo_name, commit_hash))
 
         # Create payload indexes for efficient filtering and deletes
         _ensure_payload_index(coll)
@@ -244,24 +246,29 @@ def upsert_chunks(
     repo_name: str,
     commit_hash: str | None = None,
     collection_name: str | None = None,
+    *,
+    written: list[str] | None = None,
 ) -> dict:
     """
     Incremental path — embed and upsert only the given chunks.
 
     Used when re-indexing a repo that has changed. Only the added/modified
     files are chunked and passed here. Qdrant treats matching IDs as
-    overwrites (upserts).
+    overwrites (upserts). When `written` is given, every point id written
+    is appended to it (GAP-60: the caller deletes only old ids not in it).
     """
     coll = collection_name or repo_name
 
     try:
-        stored = _upload(coll, chunks, repo_name, commit_hash)
+        ids = _upload(coll, chunks, repo_name, commit_hash)
+        if written is not None:
+            written += ids
 
-        print(f"[embedder.py] Upserted {stored} chunks in '{coll}'")
+        print(f"[embedder.py] Upserted {len(ids)} chunks in '{coll}'")
         return {
             "status":        "success",
             "repo_name":     repo_name,
-            "chunks_stored": stored,
+            "chunks_stored": len(ids),
         }
 
     except UnexpectedResponse as e:
@@ -278,49 +285,42 @@ def upsert_chunks(
         }
 
 
-def delete_file_chunks(repo_name: str, file_paths: list[str]) -> int:
+SCROLL_PAGE = 1000  # points per scroll page when listing ids
+
+
+def point_ids_for_files(collection_name: str, file_paths: list[str]) -> set[str]:
     """
-    Delete all Qdrant points belonging to the given file paths.
+    Ids of every point whose file_path is one of file_paths, over all scroll pages.
 
-    Used during incremental indexing to remove chunks from:
-      - Deleted files (file no longer exists in the repo)
-      - Modified files (old chunks removed before upserting new ones,
-        since a modified file may produce different chunks)
+    The incremental path lists these before it upserts (GAP-60), so it can later
+    delete exactly the old points that were not written again. Raises on failure.
+    """
+    if not file_paths:
+        return set()
+    from qdrant_client.models import FieldCondition, Filter, MatchAny
 
-    Uses a payload filter on file_path, which is indexed as a keyword
-    for fast lookups (see _ensure_payload_index).
+    flt = Filter(must=[FieldCondition(key="file_path", match=MatchAny(any=file_paths))])
+    ids, offset = set(), None
+    while True:
+        points, offset = get_client().scroll(collection_name, scroll_filter=flt, limit=SCROLL_PAGE, offset=offset,
+                                             with_payload=False, with_vectors=False)
+        ids |= {str(p.id) for p in points}
+        if offset is None:
+            return ids
+
+
+def delete_points(collection_name: str, ids: set[str]) -> int:
+    """
+    Delete points by id, never by a file_path filter: after an upsert a filter
+    would also hit the new points (GAP-60).
 
     A failed delete raises (AD7): stale chunks left behind would be
     answered as current code, so the caller must stop the run.
     """
-    if not file_paths:
+    if not ids:
         return 0
+    from qdrant_client.models import PointIdsList
 
-    try:
-        from qdrant_client.models import (
-            Filter,
-            FieldCondition,
-            MatchAny,
-        )
-
-        get_client().delete(
-            collection_name=repo_name,
-            points_selector=Filter(
-                must=[
-                    FieldCondition(
-                        key="file_path",
-                        match=MatchAny(any=file_paths),
-                    )
-                ]
-            ),
-        )
-
-        print(
-            f"[embedder.py] Deleted chunks for {len(file_paths)} files "
-            f"from '{repo_name}'"
-        )
-        return len(file_paths)
-
-    except Exception as e:
-        print(f"[embedder.py] Failed to delete file chunks: {e}")
-        raise
+    get_client().delete(collection_name=collection_name, points_selector=PointIdsList(points=sorted(ids)))
+    print(f"[embedder.py] Deleted {len(ids)} stale points from '{collection_name}'")
+    return len(ids)

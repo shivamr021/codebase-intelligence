@@ -62,7 +62,8 @@ from core.embeddings.embedder import (
     count_points,
     embed_and_store,
     upsert_chunks,
-    delete_file_chunks,
+    point_ids_for_files,
+    delete_points,
 )
 from core.graph.builder import (
     build_dependency_graph,
@@ -528,30 +529,29 @@ def _ingest_collection(request, repo_name, commit_sha, owner, repo, collection_n
                     commit_sha=commit_sha,
                 )
 
-            # ── Delete stale chunks ────────────────────────────────────
-            # For modified files: delete old chunks first, then upsert new ones.
-            # This is necessary because a modified file might produce different
-            # chunks (function renamed, split, etc.)
-            # A failed delete stops the run before any metadata is saved (AD7).
+            # ── Upsert first, then delete stale points by id (GAP-60) ──
+            # (a) list the old point ids of deleted and modified files;
+            # (b) upsert the new chunks — an error stops the run and deletes nothing;
+            # (c) delete only the old ids not written again, by id (ids hash the commit).
+            # A failed lookup or delete stops the run before any metadata is saved (AD7).
             files_to_delete = diff["deleted"] + [f["rel_path"] for f in diff["modified"]]
-            if files_to_delete:
-                try:
-                    delete_file_chunks(collection_name, files_to_delete)
-                except Exception as e:
-                    raise HTTPException(status_code=500, detail=f"Stale-chunk delete failed: {e}")
-                print(f"[ingest] Deleted stale chunks for {len(files_to_delete)} files")
+            try:
+                old_ids = point_ids_for_files(collection_name, files_to_delete)
+            except Exception as e:
+                raise HTTPException(status_code=500, detail=f"Stale-chunk lookup failed: {e}")
 
             # ── Chunk and upsert ONLY changed files, streamed ──────────
             files_to_chunk = diff["added"] + diff["modified"]
             largest = {}  # each changed file's largest chunk, for the architecture
             new_chunks = track_largest(chunk_files(files_to_chunk), largest)
 
-            chunks_stored = 0
+            chunks_stored, new_ids = 0, []
             if files_to_chunk:
                 upsert_result = upsert_chunks(
                     new_chunks, collection_name,
                     commit_hash=commit_sha,
                     collection_name=collection_name,
+                    written=new_ids,
                 )
                 if upsert_result["status"] == "error":
                     raise HTTPException(
@@ -559,6 +559,12 @@ def _ingest_collection(request, repo_name, commit_sha, owner, repo, collection_n
                         detail=f"Upsert failed: {upsert_result['message']}",
                     )
                 chunks_stored = upsert_result["chunks_stored"]
+
+            try:
+                deleted = delete_points(collection_name, old_ids - set(new_ids))
+            except Exception as e:
+                raise HTTPException(status_code=500, detail=f"Stale-chunk delete failed: {e}")
+            print(f"[ingest] Deleted {deleted} stale points of {len(files_to_delete)} files")
 
             print(f"[ingest] Incremental update: {chunks_stored} chunks upserted")
             _log_ingest_stats(collection_name, len(file_list), chunks_stored, started)
