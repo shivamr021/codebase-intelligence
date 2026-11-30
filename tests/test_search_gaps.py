@@ -50,6 +50,20 @@ def test_importing_search_modules_builds_no_qdrant_client(harness, monkeypatch):
     assert (at_import, len(built)) == (0, 3)
 
 
+def test_every_qdrant_client_is_built_with_the_configured_timeout(harness, monkeypatch):
+    # GAP-68. Break: repo_metadata.py and check.py set no timeout and embedder/retriever hard-code 60, so a slow
+    # Qdrant Cloud hangs /check, /diagram and ingest metadata calls. 7 is not any default, so a literal fails.
+    import importlib
+    built = recording_qdrant(monkeypatch)
+    names = (*LAZY, "api.routes.check")
+    harness.reload(*names, env={"QDRANT_TIMEOUT": "7"})
+    for name in names:
+        module = importlib.import_module(name)
+        monkeypatch.setattr(module, harness_attr(name), None)
+        module.get_client()
+    assert [kwargs.get("timeout") for kwargs in built] == [7, 7, 7, 7]
+
+
 def harness_attr(name):
     from tests.conftest import QDRANT_ATTRS
     return QDRANT_ATTRS[name]

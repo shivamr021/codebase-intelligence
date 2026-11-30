@@ -30,7 +30,7 @@ from fastapi import HTTPException
 from qdrant_client import QdrantClient
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 
-from config import QDRANT_URL, QDRANT_API_KEY
+from config import QDRANT_URL, QDRANT_API_KEY, QDRANT_TIMEOUT
 # Same model and vector name as embedder.py — see module docstring above
 from core.embeddings import vectors
 
@@ -41,7 +41,7 @@ def get_client() -> QdrantClient:
     """The Qdrant client, built on first use, never at import (GAP-38; the check.py pattern)."""
     global _qdrant
     if _qdrant is None:
-        _qdrant = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY, timeout=60)
+        _qdrant = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY, timeout=QDRANT_TIMEOUT)
     return _qdrant
 
 

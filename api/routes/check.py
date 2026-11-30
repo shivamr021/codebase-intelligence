@@ -22,7 +22,7 @@ Enhanced for incremental indexing:
 from fastapi import APIRouter, HTTPException
 from qdrant_client import QdrantClient
 from qdrant_client.http.exceptions import UnexpectedResponse
-from config import QDRANT_URL, QDRANT_API_KEY
+from config import QDRANT_URL, QDRANT_API_KEY, QDRANT_TIMEOUT
 
 from core.ingestion.cloner import extract_owner_repo, fetch_head_commit, repo_identity
 from core.storage.repo_metadata import get_repo_metadata, is_index_compatible
@@ -48,7 +48,7 @@ _qdrant: QdrantClient | None = None
 def get_client() -> QdrantClient:
     global _qdrant
     if _qdrant is None:
-        _qdrant = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
+        _qdrant = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY, timeout=QDRANT_TIMEOUT)
     return _qdrant
 
 

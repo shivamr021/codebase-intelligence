@@ -25,7 +25,7 @@ from qdrant_client import QdrantClient
 from qdrant_client.http.exceptions import UnexpectedResponse
 from qdrant_client.http.models import Distance, PayloadSchemaType, PointStruct, VectorParams
 
-from config import QDRANT_URL, QDRANT_API_KEY
+from config import QDRANT_URL, QDRANT_API_KEY, QDRANT_TIMEOUT
 from core.embeddings import vectors
 
 _qdrant: QdrantClient | None = None
@@ -35,7 +35,7 @@ def get_client() -> QdrantClient:
     """The Qdrant client, built on first use, never at import (GAP-38; the check.py pattern)."""
     global _qdrant
     if _qdrant is None:
-        _qdrant = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY, timeout=60)
+        _qdrant = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY, timeout=QDRANT_TIMEOUT)
     return _qdrant
 
 

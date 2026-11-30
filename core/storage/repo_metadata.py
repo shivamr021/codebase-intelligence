@@ -8,6 +8,7 @@ from config import (
     QDRANT_URL,
     QDRANT_API_KEY,
     QDRANT_METADATA_COLLECTION,
+    QDRANT_TIMEOUT,
 )
 from core.ingestion.chunker import INDEX_VERSION, read_index_version
 
@@ -19,7 +20,7 @@ def get_client() -> QdrantClient:
     """The Qdrant client, built on first use, never at import (GAP-38; the check.py pattern)."""
     global _client
     if _client is None:
-        _client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
+        _client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY, timeout=QDRANT_TIMEOUT)
     return _client
 
 

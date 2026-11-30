@@ -119,6 +119,10 @@ EMBED_CACHE_DIR: str = _str_env("EMBED_CACHE_DIR", os.path.join(os.path.dirname(
 # ONNX threads for the embedding model; 2 fits the 2-vCPU Space (AD7).
 EMBED_THREADS: int = _int_env("EMBED_THREADS", 2)
 
+# --- Voyage search (lane voyage-search) ---
+# Seconds each Qdrant request may take, for all 4 clients (GAP-68); 60 was the hard-coded value.
+QDRANT_TIMEOUT: int = _int_env("QDRANT_TIMEOUT", 60)
+
 
 # -----------------------------------------------------------------------
 # STARTUP VALIDATION
