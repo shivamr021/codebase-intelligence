@@ -22,7 +22,7 @@ def seed(h, vector=None, meta=True, hashes=TWO, **extra):
         ensure_metadata_collection()
         payload = {"repo_name": meta if isinstance(meta, str) else "demo", "summary": "s", "mermaid": "flowchart TD\nA-->B",
                    "graph_stats": {"nodes": 2}, "graph_data": {"nodes": ["app.py", "util.py"], "edges": []},
-                   "architecture_context": None, "commit_sha": SHA, "file_hashes": hashes, "index_version": 2, **extra}
+                   "architecture_context": None, "commit_sha": SHA, "file_hashes": hashes, "index_version": 3, **extra}
         payload = {k: v for k, v in payload.items() if v is not DROP}
         h.store.upsert("repo_metadata", [qm.PointStruct(id=hashlib.md5(payload["repo_name"].encode()).hexdigest(),
                                                         vector=[0.0], payload=payload)])

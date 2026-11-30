@@ -1,10 +1,9 @@
 """tests/test_temp_folder.py — B6a own temp folder per ingest (seam A): ingest_repo from threads, held or failed at embed."""
-import asyncio, hashlib, inspect, io, os, threading, zipfile  # noqa: E401
+import asyncio, hashlib, inspect, io, json, os, threading, urllib.error, zipfile  # noqa: E401
 from types import SimpleNamespace
 import pytest
 import requests
 from fastapi import HTTPException
-import fastembed  # the harness binds the fake model here for both qdrant-client 1.9.1 and 1.20.0
 from test_download_stream import Streamed  # archive answers in the stream=True form (P9)
 
 # Run A ships FILES_A, run B FILES_B: one function per file (no top-level code), one import the graph build reads from disk.
@@ -42,19 +41,19 @@ def bg(fn, *args, **kwargs):  # run fn on its own started thread; the box gets i
     box, t = [], threading.Thread(target=lambda: box.append(fn(*args, **kwargs)))
     return t.start() or t, box
 
-class Boundary:  # wraps FakeTextEmbedding.embed and .passage_embed; tells runs apart by chunk text; records each run's top folder
-    def __init__(self, monkeypatch, tmp, plan):  # plan: run -> "pass" | "hold" (wait for go) | "raise" (model crashes)
+class Boundary:  # wraps the harness Voyage fake at voyage._urlopen; tells runs apart by document text; records each run's top folder
+    def __init__(self, harness, monkeypatch, tmp, plan):  # plan: run -> "pass" | "hold" (wait for go) | "raise" (HTTP 400)
         self.top, self.at, self.go = {}, {r: threading.Event() for r in plan}, {r: threading.Event() for r in plan}
-        cls, orig = fastembed.TextEmbedding, fastembed.TextEmbedding.passage_embed
-        def embed(model, documents, **kwargs):
-            docs = list(documents)
+        def urlopen(request, timeout=None):
+            body = json.loads(request.data)
+            docs = body["input"] if request.full_url.endswith("/embeddings") and body["input_type"] == "document" else []
             for run in [r for r in plan if any(MARK[r] in d for d in docs)]:
                 self.top[run], _ = top_with(tmp, FILE[run]), self.at[run].set()
                 if plan[run] == "raise":
-                    raise RuntimeError("embedding model crashed")
+                    raise urllib.error.HTTPError(request.full_url, 400, "fake", {}, io.BytesIO(b'{"detail": "bad request"}'))
                 self.go[run].wait(10 if plan[run] == "hold" else 0)
-            return orig(model, docs, **kwargs)
-        [monkeypatch.setattr(cls, name, embed) for name in ("embed", "passage_embed")]
+            return harness.voyage(request, timeout)
+        monkeypatch.setattr("core.embeddings.voyage._urlopen", urlopen)
 
 def call_ingest(repo="fastapi", ref=None):  # one ingest through the route function, async today, plain def after B6b
     from api.routes.ingest import IngestRequest, ingest_repo
@@ -71,7 +70,7 @@ def world(harness, monkeypatch, tmp_path):
     monkeypatch.setattr("core.ingestion.cloner.TMP_DIR", str(tmp_path))
     def make(refs, plan):  # refs: (ref of run A, ref of run B)
         monkeypatch.setattr(requests, "get", FakeGitHub(dict(zip(refs, (zip_of("x-a", FILES_A), zip_of("x-b", FILES_B))))).get)
-        return Boundary(monkeypatch, str(tmp_path), plan)
+        return Boundary(harness, monkeypatch, str(tmp_path), plan)
     return make
 
 @pytest.mark.parametrize("repo, ref", [("fastapi", "master"), ("flask", "develop")])

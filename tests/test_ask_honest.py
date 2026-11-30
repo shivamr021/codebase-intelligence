@@ -28,11 +28,13 @@ def ask(harness, store=True):
     return TestClient(app).post("/api/v1/ask", json={"repo_name": "demo", "question": "Where is alpha defined?"})
 
 def test_ask_lists_each_retrieved_chunk_as_a_source(harness):
-    # P3-M3 middle, new. Break: `sources` left empty, or lines parsed from the header text instead of start/end_line.
+    # P3-M3 middle, new. Break: `sources` left empty, lines parsed from the header text instead of start/end_line,
+    # or the score is not the piece's own rerank-3 score (retriever.py:173).
     reply_with(harness, "alpha is in a.py:2")
+    harness.voyage.scores.update({CHUNKS[0]["text"]: 0.9, CHUNKS[1]["text"]: 0.4})  # rerank-3 score per piece text
     sources = ask(harness).json().get("sources") or []
-    got = {(s.get("file"), s.get("name"), s.get("lines"), s.get("score")) for s in sources}  # score 1.0 [measured]
-    assert (len(sources), got) == (2, {("a.py", "alpha", "1-3", 1.0), ("b.py", "beta", "4-9", 1.0)})
+    got = {(s.get("file"), s.get("name"), s.get("lines"), s.get("score")) for s in sources}
+    assert (len(sources), got) == (2, {("a.py", "alpha", "1-3", 0.9), ("b.py", "beta", "4-9", 0.4)})
 
 def test_normal_reply_is_a_plain_success(harness):
     # P3-M4 middle, new. Break: `refused` or the cut-off flag default to true, or are missing (None) on a normal reply.

@@ -9,10 +9,13 @@ def test_app_starts_with_dummy_env(harness):
         assert client.get("/").json()["status"] == "running"
 
 def test_model_loader_is_faked_so_embedding_needs_no_download(harness):
-    # Break: harness leaves fastembed's real TextEmbedding -> download over a blocked network, 0 chunks stored.
+    # Break: harness leaves Voyage's real urlopen -> a paid call over a blocked network, 0 chunks stored; or the
+    # chunks are embedded one request each, or as queries, instead of one document request.
     from core.embeddings.embedder import embed_and_store
     stored = embed_and_store(harness.chunks, "demo")["chunks_stored"]
-    assert (stored, harness.store.count("demo").count, len(harness.loads)) == (2, 2, 1)
+    sent = [(path, body["input_type"], body["input"]) for path, body in harness.voyage.requests]
+    assert (stored, harness.store.count("demo").count, sent) == (
+        2, 2, [("embeddings", "document", ["def alpha(): return 0", "def beta(): return 1"])])
 
 @pytest.mark.parametrize("shell_env", [{"GROQ_API_KEY": "gsk_real_looking_key", "QDRANT_URL": "https://real.qdrant.io"}])
 def test_real_shell_keys_are_overridden_and_never_reach_groq(harness):

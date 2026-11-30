@@ -1,16 +1,15 @@
 """tests/test_architecture_ok.py — B3b (AD13), seam C: ingest twice on the one harness store; fakes from test_llm_failures."""
+import json
 from fastapi.testclient import TestClient
-import fastembed
 from test_llm_failures import FILES, GOOD_ARCH, NOT_FOUND, SHA1, SHA2, api, github, groq, ingest, stored  # noqa: F401
 
-def embeds(monkeypatch):  # wraps the TB1 fake model's embed (also bound as passage_embed, which add() calls); logs each call
-    fake, calls = fastembed.TextEmbedding, []  # the harness binds the fake here for both qdrant-client 1.9.1 and 1.20.0
-    inner = fake.embed
-    def counted(self, documents, **kwargs):
-        calls.append(1)
-        return inner(self, documents, **kwargs)
-    for attr in ("embed", "passage_embed"):
-        monkeypatch.setattr(fake, attr, counted)
+def embeds(harness, monkeypatch):  # wraps the harness Voyage fake; logs each document embed request (stored pieces)
+    calls, inner = [], harness.voyage
+    def counted(request, timeout=None):
+        if request.full_url.endswith("/embeddings") and json.loads(request.data)["input_type"] == "document":
+            calls.append(1)
+        return inner(request, timeout)
+    monkeypatch.setattr("core.embeddings.voyage._urlopen", counted)
     return calls
 
 def test_failed_architecture_still_saves_the_graph_and_survives_a_restart(api, harness, monkeypatch):
@@ -29,7 +28,7 @@ def test_failed_architecture_still_saves_the_graph_and_survives_a_restart(api, h
 
 def test_next_ingest_at_same_sha_reruns_only_the_architecture(api, harness, monkeypatch):
     # middle, new. Break: retry takes the full path (re-embeds) or the fast path (no Groq call, flag stays false).
-    server, calls = groq(monkeypatch, NOT_FOUND, GOOD_ARCH), embeds(monkeypatch)
+    server, calls = groq(monkeypatch, NOT_FOUND, GOOD_ARCH), embeds(harness, monkeypatch)
     github(monkeypatch, SHA1)
     name = ingest(api).json()["repo_name"]
     first = len(calls)  # guard: the counter sees the first ingest's embedding, so a 0 below is real
@@ -42,11 +41,11 @@ def test_old_metadata_without_the_flag_counts_as_ok_and_keeps_the_fast_path(api,
     # edge, existing. Break: ingest.py:257 condition `False`, or a missing flag read as false -> re-download.
     from qdrant_client.models import Distance, PointStruct, VectorParams
     # the stored "o--demo" index (AD8 name for o/demo) under the current model's vector name (config.py:114), so the compatibility check passes
-    harness.store.create_collection("o--demo", vectors_config={"fast-bge-small-en-v1.5": VectorParams(size=384, distance=Distance.COSINE)})
+    harness.store.create_collection("o--demo", vectors_config={"voyage-code-4": VectorParams(size=1024, distance=Distance.COSINE)})
     harness.store.upsert("repo_metadata", [PointStruct(id=1, vector=[0.0], payload={  # a record saved before B3b
         "repo_name": "o--demo", "summary": "Old summary.", "mermaid": "flowchart TD\nX-->Y", "graph_stats": {},
         "graph_data": {}, "architecture_context": None, "commit_sha": SHA1, "file_hashes": {"app.py": "h1"},
-        "index_version": 2})])
+        "index_version": 3})])
     server, urls = groq(monkeypatch), github(monkeypatch, SHA1)
     body = ingest(api).json()
     assert (sum("/archive/" in u for u in urls), len(server.requests), "already up to date" in body["message"]) == (0, 0, True)

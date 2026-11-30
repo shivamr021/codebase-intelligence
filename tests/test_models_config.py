@@ -23,27 +23,28 @@ def test_non_numeric_token_limit_fails_startup_naming_the_variable(harness, valu
         with TestClient(__import__("main").app):
             pass
 
-@pytest.mark.parametrize("env, model, vector, size", [
-    pytest.param({}, "BAAI/bge-small-en-v1.5", "fast-bge-small-en-v1.5", 384, id="middle-default-model"),
-    pytest.param({"EMBEDDING_MODEL": "BAAI/bge-base-en-v1.5"}, "BAAI/bge-base-en-v1.5", "fast-bge-base-en-v1.5", 768,
-                 id="edge-model-env"),
+@pytest.mark.parametrize("env, model", [
+    pytest.param({}, "voyage-code-4", id="middle-default-model"),
+    pytest.param({"VOYAGE_EMBED_MODEL": "voyage-code-3"}, "voyage-code-3", id="edge-model-env"),
 ])
-def test_import_loads_no_model_then_both_clients_use_the_configured_one(harness, env, model, vector, size):
-    # Break: model loaded at import (130 MB download per run), or a client ignores the configured model -> another
-    # vector name or size is stored, or the query asks a vector the collection lacks and finds nothing.
-    harness.reload("core.embeddings.embedder", "core.retrieval.retriever", env=env)
-    assert harness.loads == []
+def test_import_loads_no_model_then_both_clients_use_the_configured_one(harness, env, model):
+    # Break: Voyage called at import, or a client ignores the configured model -> another vector name is stored,
+    # another model is asked for the document or query vectors, or the query asks a vector the collection lacks.
+    harness.reload("core.embeddings.embedder", "core.retrieval.retriever", "core.embeddings.voyage", env=env)
+    assert harness.voyage.requests == []
     from core.embeddings.embedder import embed_and_store
     from core.retrieval.retriever import retrieve_chunks
     embed_and_store(harness.chunks, "demo")
     vectors = harness.store.get_collection("demo").config.params.vectors
-    assert ({k: v.size for k, v in vectors.items()}, len(retrieve_chunks("alpha", "demo")), harness.loads) == (
-        {vector: size}, 2, [model])
+    found = retrieve_chunks("alpha", "demo")
+    sent = {(b["input_type"], b["model"]) for p, b in harness.voyage.requests if p == "embeddings"}
+    assert ({k: v.size for k, v in vectors.items()}, len(found), sent) == (
+        {model: 1024}, 2, {("document", model), ("query", model)})
 
 def test_first_upsert_into_existing_v15_collection_uses_its_vector_name(harness):
-    # Break: vector name taken before the configured model is used -> "fast-bge-small-en" rejected by the collection.
+    # Break: vector name not taken from the configured Voyage model -> the upsert is rejected by the collection.
     harness.store.create_collection("demo", vectors_config={
-        "fast-bge-small-en-v1.5": qm.VectorParams(size=384, distance=qm.Distance.COSINE)})
+        "voyage-code-4": qm.VectorParams(size=1024, distance=qm.Distance.COSINE)})
     from core.embeddings.embedder import upsert_chunks
     assert upsert_chunks(harness.chunks, "demo") == {"status": "success", "repo_name": "demo", "chunks_stored": 2}
     assert harness.store.count("demo").count == 2

@@ -1,6 +1,6 @@
 """tests/test_safe_rebuild.py — P10 safe rebuild (seam A): /ingest, /ask, /check through the test client; fake model
 raising on a chosen text, Qdrant wrapper raising on a chosen call, ingest held at a fake download."""
-import fastembed
+import io
 import pytest
 import requests
 from fastapi.testclient import TestClient
@@ -31,22 +31,24 @@ def points(harness):  # (file_path, name) of every stored point of demo
     found, _ = harness.store.scroll(NAME, limit=500)
     return sorted((p.payload["file_path"], p.payload["name"]) for p in found)
 
-def model_raises_at(monkeypatch, nth):  # the model crashes on the nth text it receives; returns the disarm switch
-    seen, cls = [], fastembed.TextEmbedding
-    orig = cls.passage_embed
-    def embed(model, documents, **kwargs):
-        docs = list(documents)
-        if len(seen) < nth <= len(seen) + len(docs):
-            raise RuntimeError("embedding model crashed")
-        seen.extend(docs)
-        return orig(model, docs, **kwargs)
-    [monkeypatch.setattr(cls, n, embed) for n in ("embed", "passage_embed")]
+def model_raises_at(harness, monkeypatch, nth):  # Voyage answers HTTP 400 to the document request holding the nth text
+    import json, urllib.error  # noqa: E401
+    seen = []
+    def urlopen(request, timeout=None):
+        body = json.loads(request.data)
+        if request.full_url.endswith("/embeddings") and body["input_type"] == "document":
+            texts = body["input"]
+            if len(seen) < nth <= len(seen) + len(texts):
+                raise urllib.error.HTTPError(request.full_url, 400, "fake", {}, io.BytesIO(b'{"detail": "bad request"}'))
+            seen.extend(texts)
+        return harness.voyage(request, timeout)
+    monkeypatch.setattr("core.embeddings.voyage._urlopen", urlopen)
     return lambda: seen.extend([""] * nth)  # past nth: never raises again
 
 def failed_forced_rebuild(world, harness, monkeypatch):  # B1/B2 setup: 105 indexed, forced rebuild dies at text 103 of 105
     client, gh = world(MANY)
     assert (ingest(client).status_code, len(points(harness))) == (200, 105)
-    disarm = model_raises_at(monkeypatch, 103)
+    disarm = model_raises_at(harness, monkeypatch, 103)
     ingest(client, force=True)
     return client, gh, disarm
 
@@ -92,11 +94,11 @@ def test_failed_collection_delete_stops_the_rebuild_and_keeps_the_old_points(wor
     assert (status, points(harness), stored_version(harness)) == (500, OLD_FIVE, 0)
 
 # P10-M1, P10-B4: brief puts them in tests/test_index_version.py (sealed by qf-p9-test); P6/P11 lanes update `2` here.
-def test_forced_rebuild_that_succeeds_stores_index_version_2(world, harness):
+def test_forced_rebuild_that_succeeds_stores_index_version_3(world, harness):
     # Break (P10-M1): the full path passes 0, not INDEX_VERSION (ingest.py:597), so the marker is never replaced.
     client, gh = world(FILES_A)
     codes = (ingest(client).status_code, ingest(client, force=True).status_code)
-    assert (codes, len(gh.archives), stored_version(harness)) == ((200, 200), 2, 2)
+    assert (codes, len(gh.archives), stored_version(harness)) == ((200, 200), 2, 3)
 
 def test_failed_marker_write_stops_the_rebuild_before_the_delete(world, harness, monkeypatch):
     # Break (P10-B4): the delete runs before the version-0 marker, so a refused marker write leaves no old points.
@@ -105,7 +107,7 @@ def test_failed_marker_write_stops_the_rebuild_before_the_delete(world, harness,
     marker = lambda *a, **k: any((p.payload or {}).get("index_version") == 0 for p in k.get("points") or [])  # noqa: E731
     qdrant_raises(harness, monkeypatch, "upsert", marker)
     status = ingest(client, force=True).status_code
-    assert (status, points(harness), stored_version(harness)) == (500, OLD_FIVE, 2)
+    assert (status, points(harness), stored_version(harness)) == (500, OLD_FIVE, 3)
 
 def test_stored_points_keep_the_old_readers_shape(harness):
     # Break (P10-E2): a payload key or the dense vector name the 5e48365 reader uses is renamed or dropped.
@@ -114,8 +116,8 @@ def test_stored_points_keep_the_old_readers_shape(harness):
     found, _ = harness.store.scroll("shape", limit=10, with_vectors=True)
     keys = ("text", "file_path", "chunk_type", "name", "start_line", "end_line", "language", "repo_name")
     assert sorted((list(p.vector), tuple(p.payload.get(k, "MISSING") for k in keys)) for p in found) == [
-        (["fast-bge-small-en-v1.5"], ("def alpha(): return 0", "src/alpha.py", "function", "alpha", 1, 1, "python", "shape")),
-        (["fast-bge-small-en-v1.5"], ("def beta(): return 1", "src/beta.py", "function", "beta", 1, 1, "python", "shape"))]
+        (["voyage-code-4"], ("def alpha(): return 0", "src/alpha.py", "function", "alpha", 1, 1, "python", "shape")),
+        (["voyage-code-4"], ("def beta(): return 1", "src/beta.py", "function", "beta", 1, 1, "python", "shape"))]
 
 def test_ask_on_a_repo_during_its_incremental_update_answers_from_the_old_index(world):
     # Break (ruling 1): 503 for every busy ingest (_busy_collections holds every kind, ingest.py:330-341), not only a full re-index.

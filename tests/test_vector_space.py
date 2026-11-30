@@ -1,17 +1,6 @@
 """tests/test_vector_space.py — P7: qdrant-client 1.20.0 + vector_space, dense only (seams A, B); one store, fake model."""
 import pytest
 
-@pytest.mark.parametrize("env, threads", [
-    pytest.param({}, 2, id="edge-threads-default"),
-    pytest.param({"EMBED_THREADS": "1"}, 1, id="edge-threads-env"),
-])
-def test_model_is_built_with_the_thread_count_from_env(harness, env, threads):
-    # P7-E3 new. Break: EMBED_THREADS never read, or never passed to the model -> fastembed picks its own thread count.
-    harness.reload("core.embeddings.embedder", env=env)
-    from core.embeddings.embedder import embed_and_store
-    embed_and_store(harness.chunks, "demo")
-    assert harness.inits == [("BAAI/bge-small-en-v1.5", threads)]
-
 def test_unreachable_qdrant_raises_and_ask_answers_503_not_404(harness):
     # P7-B2 new. Break: retriever.py:95-97,143-145 turn a refused connection into [] -> /ask 404 "not indexed".
     from fastapi.testclient import TestClient
@@ -47,7 +36,7 @@ def test_index_built_today_counts_as_compatible_in_check(harness):
     from core.storage.repo_metadata import get_repo_metadata, is_index_compatible, save_repo_metadata
     from main import app
     embed_and_store(harness.chunks, "demo")
-    save_repo_metadata("demo", "summary", "graph TD", {}, {}, commit_sha="abc123", extra={"index_version": 2})
+    save_repo_metadata("demo", "summary", "graph TD", {}, {}, commit_sha="abc123", extra={"index_version": 3})
     with TestClient(app) as client:
         body = client.get("/api/v1/check", params={"repo_name": "demo"}).json()
     assert (is_index_compatible("demo", get_repo_metadata("demo")), body["compatible"], body["chunks"]) == (True, True, 2)
@@ -57,12 +46,12 @@ def test_collection_written_by_qdrant_client_1_9_1_is_read_by_the_new_query(harn
     from qdrant_client import models as qm
     from core.retrieval.retriever import retrieve_chunks
     harness.store.create_collection("demo", vectors_config={
-        "fast-bge-small-en-v1.5": qm.VectorParams(size=384, distance=qm.Distance.COSINE)})
+        "voyage-code-4": qm.VectorParams(size=1024, distance=qm.Distance.COSINE)})
     metas = [{"text": "def alpha(): return 0", "file_path": "src/alpha.py", "chunk_type": "function", "name": "alpha",
               "start_line": 3, "end_line": 4, "language": "python", "repo_name": "demo", "commit_hash": "a" * 40},
              {"text": "def beta(): return 1", "file_path": "src/beta.py", "chunk_type": "function", "name": "beta",
               "start_line": 7, "end_line": 9, "language": "python", "repo_name": "demo"}]
-    harness.store.upsert("demo", [qm.PointStruct(id=i, vector={"fast-bge-small-en-v1.5": [0.1] * 384},
+    harness.store.upsert("demo", [qm.PointStruct(id=i, vector={"voyage-code-4": [0.1] * 1024},
                                                  payload={"document": m["text"], **m}) for i, m in enumerate(metas)])
     got = sorted((c["name"], c["text"], c["file_path"], c["start_line"], c["end_line"]) for c in retrieve_chunks("x", "demo"))
     assert got == [("alpha", "def alpha(): return 0", "src/alpha.py", 3, 4), ("beta", "def beta(): return 1", "src/beta.py", 7, 9)]

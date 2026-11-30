@@ -1,11 +1,9 @@
-"""tests/test_stream_ingest.py — P8 streamed ingest (seam A: POST /api/v1/ingest; fake GitHub zip, fake model, fake Groq, Qdrant :memory:)."""
+"""tests/test_stream_ingest.py — P8 streamed ingest (seam A: POST /api/v1/ingest; fake GitHub zip, fake Voyage, fake Groq, Qdrant :memory:)."""
 import io, zipfile  # noqa: E401
 from types import SimpleNamespace
-import numpy as np
 import pytest
 import requests
 from fastapi.testclient import TestClient
-from conftest import FakeTextEmbedding
 
 SHA1, SHA2 = "1" * 40, "2" * 40
 NAME = "o--demo"  # AD8 collection name for https://github.com/o/demo
@@ -35,14 +33,6 @@ class Streamed:  # requests.Response as stream=True returns it (copied from test
     def __exit__(self, *exc):
         pass
 
-class Recording(FakeTextEmbedding):  # fake model: records each list of documents it is asked to embed
-    batches: list = []
-    def passage_embed(self, documents, **kwargs):
-        docs = list(documents)
-        Recording.batches.append(docs)
-        return (np.full(self.dim, 0.1) for _ in docs)
-    embed = passage_embed
-
 @pytest.fixture
 def api(harness, monkeypatch, tmp_path):  # one app on the harness store; api.push(sha, files) sets what GitHub serves
     state = SimpleNamespace(sha=SHA1, zip=b"", replies=[])
@@ -63,8 +53,6 @@ def api(harness, monkeypatch, tmp_path):  # one app on the harness store; api.pu
         return reply
     monkeypatch.setattr(harness.groq.chat.completions, "create", create)
     monkeypatch.setattr(requests, "get", get)
-    monkeypatch.setattr(Recording, "batches", [])
-    harness.model = Recording
     harness.reload(env={"TMP_DIR": str(tmp_path)})
     monkeypatch.setattr("core.ingestion.cloner.TMP_DIR", str(tmp_path), raising=False)
     from main import app
@@ -101,12 +89,17 @@ def incremental(api, harness):  # 3 files x 2 functions indexed at SHA1; then b.
 B_NEW = ["def bnew_0():\n    # a function long enough to pass MIN_CHUNK_CHARS\n    return 0",
          "def bnew_1():\n    # a function long enough to pass MIN_CHUNK_CHARS\n    return 1"]  # chunk text = source minus last newline [measured]
 
+def documents_sent(harness):  # the texts of each document embed request at the Voyage fake, in order
+    return [body["input"] for path, body in harness.voyage.requests if path == "embeddings" and body["input_type"] == "document"]
+
 def test_incremental_ingest_embeds_only_the_changed_file(api, harness):
-    # P8-M2. Break: unchanged a.py and c.py are embedded again (ingest.py:485 -> chunk_files(file_list)).
+    # P8-M2. Break: unchanged a.py and c.py are embedded again (ingest.py:485 -> chunk_files(file_list)), or the
+    # pieces are sent without their `file :: name` header (windows.py:70).
     incremental(api, harness)
-    Recording.batches.clear()
+    harness.voyage.requests.clear()
     response = api.post()
-    assert (response.status_code, sorted(d for b in Recording.batches for d in b)) == (200, B_NEW)
+    assert (response.status_code, sorted(d for b in documents_sent(harness) for d in b)) == (
+        200, ["b.py :: bnew_0\n" + B_NEW[0], "b.py :: bnew_1\n" + B_NEW[1]])
 
 FIFTEEN = [f"m{i:02}" for i in range(1, 16)]  # m01.py .. m15.py; no name is a substring of another
 
@@ -163,12 +156,12 @@ def test_failed_stale_delete_stops_the_incremental_run(api, harness, monkeypatch
     after = stored(harness)
     assert (response.status_code, after.get("commit_sha"), after.get("file_hashes") == before) == (500, SHA1, True)
 
-def test_embedding_never_takes_more_than_one_text_at_a_time(api, harness):
-    # P8-B2. Break: a whole upload group (100) or file list sent to the model at once (3.3 GB at batch 100 [measured, AD7]).
+def test_embedding_streams_one_upload_group_per_voyage_request(api, harness):
+    # P8-B2. Break: the whole chunk list is gathered before embedding (embedder.py:52, AD7 streaming lost) -> Voyage's
+    # own 128-text batches [128, 122] instead of one request per upload group of 100.
     api.push(SHA1, repo("abcde", 50))  # 250 chunks, default settings
     response = api.post()
-    sizes = [len(b) for b in Recording.batches]
-    assert (response.status_code, max(sizes, default=0), sum(sizes)) == (200, 1, 250)
+    assert (response.status_code, [len(b) for b in documents_sent(harness)]) == (200, [100, 100, 50])
 
 def test_qdrant_refusing_a_later_upload_group_fails_the_first_ingest(api, harness, monkeypatch):
     # P8-B3. Break: the upload error is swallowed (ingest.py:562 -> if False) and metadata saved as if complete.

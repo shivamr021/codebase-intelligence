@@ -16,7 +16,7 @@ HASHES = {p: hashlib.sha256(t.encode()).hexdigest() for p, t in FILES.items()}  
 FRESH = {("app.py", OLD), ("util.py", OLD)}  # (file_path, commit_hash) of every point after a full index at OLD
 CHANGED = {**FILES, "util.py": BODY.format("beta", 3)}  # NEW commit: util.py modified, app.py same
 AT_NEW = {("app.py", NEW), ("util.py", NEW)}
-CUR_VEC = {"fast-bge-small-en-v1.5"}  # vector name once B1b sets the model (PROOF-blueprint.md:63)
+CUR_VEC = {"voyage-code-4"}  # vector name of the default Voyage embed model (ADR 0001)
 NAME = "o--demo"  # AD8 collection and metadata name for https://github.com/o/demo (owner--repo)
 
 class FakeGitHub:  # api.github.com + github.com archives behind requests.get: records every URL
@@ -39,7 +39,7 @@ def arch_reply(**kwargs):  # a valid architecture answer, so the metadata save n
     return ChatCompletion(id="c1", object="chat.completion", created=0, model=kwargs["model"],
                           choices=[Choice(index=0, finish_reason="stop", message=msg)])
 
-def seed(h, sha=OLD, vector=None, version=2, hashes=HASHES):
+def seed(h, sha=OLD, vector=None, version=3, hashes=HASHES):
     # Stored index for "o--demo": vector=None -> the app's own embed_and_store (current name); else a raw old collection.
     if vector:
         h.store.create_collection(NAME, vectors_config={vector: qm.VectorParams(size=384, distance=qm.Distance.COSINE)})
