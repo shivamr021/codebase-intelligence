@@ -1,0 +1,24 @@
+Using CPython 3.11.17
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 51 packages in 743ms
+Downloading scipy (33.7MiB)
+Downloading nvidia-cufft-cu12 (184.2MiB)
+Downloading nvidia-curand-cu12 (60.7MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (84.0MiB)
+Downloading triton (162.5MiB)
+Downloading nvidia-cufile-cu12 (1.1MiB)
+Downloading nvidia-nccl-cu12 (307.4MiB)
+Downloading nvidia-cudnn-cu12 (674.0MiB)
+Downloading nvidia-nvjitlink-cu12 (37.4MiB)
+Downloading nvidia-cusolver-cu12 (255.1MiB)
+Downloading nvidia-cuda-cupti-cu12 (9.8MiB)
+Downloading nvidia-cusparselt-cu12 (273.9MiB)
+Downloading torch (858.1MiB)
+Downloading nvidia-nvshmem-cu12 (118.9MiB)
+Downloading nvidia-cusparse-cu12 (274.9MiB)
+Downloading scikit-learn (8.9MiB)
+Downloading nvidia-cublas-cu12 (566.8MiB)
+ Downloaded nvidia-cufile-cu12
+ Downloaded scikit-learn
+ Downloaded nvidia-cuda-cupti-cu12

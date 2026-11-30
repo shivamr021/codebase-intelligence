@@ -1,0 +1,231 @@
+{
+ "repo": "requests",
+ "totals": {
+  "dev": [
+   12,
+   12
+  ],
+  "heldout": [
+   4,
+   4
+  ],
+  "github": [
+   5,
+   5
+  ],
+  "r10": [
+   7,
+   8
+  ],
+  "unseen": [
+   16,
+   17
+  ]
+ },
+ "rule": "score_r10.score_row: collapse_top K=5 + strict span_hit",
+ "questions": {
+  "R4-python-02": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-04": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-06": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-08": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-10": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-12": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-14": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-16": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R4-python-18": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-20": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-04": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-06": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-python-04": {
+   "set": "heldout",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-python-06": {
+   "set": "heldout",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-python-08": {
+   "set": "heldout",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-python-10": {
+   "set": "heldout",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-python-01": {
+   "set": "github",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-python-02": {
+   "set": "github",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-python-03": {
+   "set": "github",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-python-04": {
+   "set": "github",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 4,
+   "depth": 5
+  },
+  "R7-python-05": {
+   "set": "github",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-09": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-10": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R10-python-11": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R10-python-12": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-13": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-14": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R10-python-15": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-python-16": {
+   "set": "r10",
+   "repo": "requests",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  }
+ }
+}

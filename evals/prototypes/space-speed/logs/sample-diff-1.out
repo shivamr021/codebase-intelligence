@@ -1,0 +1,3 @@
+../shared/data/runs/20261121-163449-p4-lab2-speed-jina-V1/scores-run1-dev500.jsonl: 500 pairs max_abs_diff vs V0 0
+../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V1/scores-run1-dev500.jsonl: 500 pairs max_abs_diff vs V0 3.84e-06
+../shared/data/runs/20261121-163449-p4-lab2-speed-gte-X-fp32onnx/scores-run1-gate50.jsonl: 50 pairs max_abs_diff vs V0 3.64e-06

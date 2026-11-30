@@ -1,0 +1,42 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_middle_lock_device_comes_from_the_mount[/home/anshu0312/personal/ai-feature-lab/p4-chunking/.lab-timing.lock-want0] _
+
+path = '/home/anshu0312/personal/ai-feature-lab/p4-chunking/.lab-timing.lock'
+want = (0, 40)
+
+    @pytest.mark.parametrize("path, want", [("/home/anshu0312/personal/ai-feature-lab/p4-chunking/.lab-timing.lock", (0, 40)),
+                                            ("/home/anshu0312/other/.lock", (0, 36)), ("/sysfoo/x", (0, 36))])
+    def test_middle_lock_device_comes_from_the_mount(path, want):
+>       from marks import mount_dev
+E       ImportError: cannot import name 'mount_dev' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:302: ImportError
+_ test_middle_lock_device_comes_from_the_mount[/home/anshu0312/other/.lock-want1] _
+
+path = '/home/anshu0312/other/.lock', want = (0, 36)
+
+    @pytest.mark.parametrize("path, want", [("/home/anshu0312/personal/ai-feature-lab/p4-chunking/.lab-timing.lock", (0, 40)),
+                                            ("/home/anshu0312/other/.lock", (0, 36)), ("/sysfoo/x", (0, 36))])
+    def test_middle_lock_device_comes_from_the_mount(path, want):
+>       from marks import mount_dev
+E       ImportError: cannot import name 'mount_dev' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:302: ImportError
+________ test_middle_lock_device_comes_from_the_mount[/sysfoo/x-want2] _________
+
+path = '/sysfoo/x', want = (0, 36)
+
+    @pytest.mark.parametrize("path, want", [("/home/anshu0312/personal/ai-feature-lab/p4-chunking/.lab-timing.lock", (0, 40)),
+                                            ("/home/anshu0312/other/.lock", (0, 36)), ("/sysfoo/x", (0, 36))])
+    def test_middle_lock_device_comes_from_the_mount(path, want):
+>       from marks import mount_dev
+E       ImportError: cannot import name 'mount_dev' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:302: ImportError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_middle_lock_device_comes_from_the_mount[/home/anshu0312/personal/ai-feature-lab/p4-chunking/.lab-timing.lock-want0]
+FAILED test_speed.py::test_middle_lock_device_comes_from_the_mount[/home/anshu0312/other/.lock-want1]
+FAILED test_speed.py::test_middle_lock_device_comes_from_the_mount[/sysfoo/x-want2]
+3 failed, 29 deselected in 0.03s
+exit 1

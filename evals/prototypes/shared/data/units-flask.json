@@ -1,0 +1,4152 @@
+{
+ "repo": "flask",
+ "repo_dir": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/flask",
+ "repo_commit": "49943b5a9441",
+ "app_root": "/home/anshu0312/worktrees/codebase-intelligence",
+ "app_commit": "5667733587d5",
+ "max_files": 5000,
+ "tokenizer": {
+  "repo": "Qdrant/bge-small-en-v1.5-onnx-Q",
+  "revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+  "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+ },
+ "files": 49,
+ "tsx_error_files": {
+  "tsx_files": 0,
+  "typescript": 0,
+  "tsx": 0
+ },
+ "units": [
+  {
+   "file": "docs/conf.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "github_link",
+   "start_line": 72,
+   "end_line": 97,
+   "tokens": 249
+  },
+  {
+   "file": "docs/conf.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "setup",
+   "start_line": 100,
+   "end_line": 101,
+   "tokens": 25
+  },
+  {
+   "file": "examples/celery/src/task_app/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "create_app",
+   "start_line": 7,
+   "end_line": 26,
+   "tokens": 160
+  },
+  {
+   "file": "examples/celery/src/task_app/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "index",
+   "start_line": 20,
+   "end_line": 21,
+   "tokens": 22
+  },
+  {
+   "file": "examples/celery/src/task_app/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "celery_init_app",
+   "start_line": 29,
+   "end_line": 39,
+   "tokens": 167
+  },
+  {
+   "file": "examples/celery/src/task_app/__init__.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "FlaskTask",
+   "start_line": 30,
+   "end_line": 33,
+   "tokens": 62
+  },
+  {
+   "file": "examples/celery/src/task_app/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__call__",
+   "start_line": 31,
+   "end_line": 33,
+   "tokens": 53
+  },
+  {
+   "file": "examples/celery/src/task_app/tasks.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "process",
+   "start_line": 18,
+   "end_line": 23,
+   "tokens": 75
+  },
+  {
+   "file": "examples/celery/src/task_app/views.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "result",
+   "start_line": 11,
+   "end_line": 18,
+   "tokens": 77
+  },
+  {
+   "file": "examples/celery/src/task_app/views.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add",
+   "start_line": 22,
+   "end_line": 26,
+   "tokens": 73
+  },
+  {
+   "file": "examples/celery/src/task_app/views.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "block",
+   "start_line": 30,
+   "end_line": 32,
+   "tokens": 38
+  },
+  {
+   "file": "examples/celery/src/task_app/views.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "process",
+   "start_line": 36,
+   "end_line": 38,
+   "tokens": 54
+  },
+  {
+   "file": "examples/javascript/js_example/views.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "index",
+   "start_line": 10,
+   "end_line": 11,
+   "tokens": 30
+  },
+  {
+   "file": "examples/javascript/js_example/views.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add",
+   "start_line": 15,
+   "end_line": 18,
+   "tokens": 54
+  },
+  {
+   "file": "examples/tutorial/flaskr/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "create_app",
+   "start_line": 6,
+   "end_line": 48,
+   "tokens": 394
+  },
+  {
+   "file": "examples/tutorial/flaskr/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "login_required",
+   "start_line": 19,
+   "end_line": 29,
+   "tokens": 93
+  },
+  {
+   "file": "examples/tutorial/flaskr/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "wrapped_view",
+   "start_line": 23,
+   "end_line": 27,
+   "tokens": 49
+  },
+  {
+   "file": "examples/tutorial/flaskr/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "load_logged_in_user",
+   "start_line": 33,
+   "end_line": 43,
+   "tokens": 110
+  },
+  {
+   "file": "examples/tutorial/flaskr/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "register",
+   "start_line": 47,
+   "end_line": 81,
+   "tokens": 245
+  },
+  {
+   "file": "examples/tutorial/flaskr/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "login",
+   "start_line": 85,
+   "end_line": 109,
+   "tokens": 211
+  },
+  {
+   "file": "examples/tutorial/flaskr/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "logout",
+   "start_line": 113,
+   "end_line": 116,
+   "tokens": 45
+  },
+  {
+   "file": "examples/tutorial/flaskr/blog.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "index",
+   "start_line": 17,
+   "end_line": 25,
+   "tokens": 102
+  },
+  {
+   "file": "examples/tutorial/flaskr/blog.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_post",
+   "start_line": 28,
+   "end_line": 57,
+   "tokens": 232
+  },
+  {
+   "file": "examples/tutorial/flaskr/blog.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "create",
+   "start_line": 62,
+   "end_line": 83,
+   "tokens": 164
+  },
+  {
+   "file": "examples/tutorial/flaskr/blog.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "update",
+   "start_line": 88,
+   "end_line": 110,
+   "tokens": 165
+  },
+  {
+   "file": "examples/tutorial/flaskr/blog.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "delete",
+   "start_line": 115,
+   "end_line": 125,
+   "tokens": 93
+  },
+  {
+   "file": "examples/tutorial/flaskr/db.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_db",
+   "start_line": 9,
+   "end_line": 20,
+   "tokens": 104
+  },
+  {
+   "file": "examples/tutorial/flaskr/db.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "close_db",
+   "start_line": 23,
+   "end_line": 30,
+   "tokens": 53
+  },
+  {
+   "file": "examples/tutorial/flaskr/db.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "init_db",
+   "start_line": 33,
+   "end_line": 38,
+   "tokens": 71
+  },
+  {
+   "file": "examples/tutorial/flaskr/db.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "init_db_command",
+   "start_line": 42,
+   "end_line": 45,
+   "tokens": 44
+  },
+  {
+   "file": "examples/tutorial/flaskr/db.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "init_app",
+   "start_line": 51,
+   "end_line": 56,
+   "tokens": 63
+  },
+  {
+   "file": "src/flask/blueprints.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "Blueprint",
+   "start_line": 18,
+   "end_line": 128,
+   "tokens": 1077
+  },
+  {
+   "file": "src/flask/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 19,
+   "end_line": 53,
+   "tokens": 305
+  },
+  {
+   "file": "src/flask/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_send_file_max_age",
+   "start_line": 55,
+   "end_line": 80,
+   "tokens": 250
+  },
+  {
+   "file": "src/flask/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "send_static_file",
+   "start_line": 82,
+   "end_line": 102,
+   "tokens": 222
+  },
+  {
+   "file": "src/flask/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "open_resource",
+   "start_line": 104,
+   "end_line": 128,
+   "tokens": 295
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "NoAppException",
+   "start_line": 37,
+   "end_line": 38,
+   "tokens": 31
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "find_best_app",
+   "start_line": 41,
+   "end_line": 91,
+   "tokens": 457
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_called_with_wrong_args",
+   "start_line": 94,
+   "end_line": 117,
+   "tokens": 203
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "find_app_by_string",
+   "start_line": 120,
+   "end_line": 197,
+   "tokens": 669
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "prepare_import",
+   "start_line": 200,
+   "end_line": 226,
+   "tokens": 246
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "locate_app",
+   "start_line": 230,
+   "end_line": 232,
+   "tokens": 48
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "locate_app",
+   "start_line": 236,
+   "end_line": 238,
+   "tokens": 52
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "locate_app",
+   "start_line": 241,
+   "end_line": 264,
+   "tokens": 247
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_version",
+   "start_line": 267,
+   "end_line": 280,
+   "tokens": 146
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "ScriptInfo",
+   "start_line": 293,
+   "end_line": 372,
+   "tokens": 779
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 305,
+   "end_line": 331,
+   "tokens": 294
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "load_app",
+   "start_line": 333,
+   "end_line": 372,
+   "tokens": 370
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "with_appcontext",
+   "start_line": 380,
+   "end_line": 402,
+   "tokens": 261
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "decorator",
+   "start_line": 395,
+   "end_line": 400,
+   "tokens": 99
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "AppGroup",
+   "start_line": 405,
+   "end_line": 437,
+   "tokens": 457
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "command",
+   "start_line": 413,
+   "end_line": 427,
+   "tokens": 229
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "decorator",
+   "start_line": 422,
+   "end_line": 425,
+   "tokens": 81
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "group",
+   "start_line": 429,
+   "end_line": 437,
+   "tokens": 149
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_set_app",
+   "start_line": 440,
+   "end_line": 446,
+   "tokens": 67
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_set_debug",
+   "start_line": 468,
+   "end_line": 482,
+   "tokens": 167
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_env_file_callback",
+   "start_line": 493,
+   "end_line": 512,
+   "tokens": 204
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "FlaskGroup",
+   "start_line": 531,
+   "end_line": 688,
+   "tokens": 1791
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 563,
+   "end_line": 598,
+   "tokens": 374
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_load_plugin_commands",
+   "start_line": 600,
+   "end_line": 607,
+   "tokens": 78
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_command",
+   "start_line": 609,
+   "end_line": 634,
+   "tokens": 269
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "list_commands",
+   "start_line": 636,
+   "end_line": 655,
+   "tokens": 244
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "make_context",
+   "start_line": 657,
+   "end_line": 676,
+   "tokens": 233
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "parse_args",
+   "start_line": 678,
+   "end_line": 688,
+   "tokens": 193
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_path_is_ancestor",
+   "start_line": 691,
+   "end_line": 695,
+   "tokens": 112
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "load_dotenv",
+   "start_line": 698,
+   "end_line": 763,
+   "tokens": 648
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "show_server_banner",
+   "start_line": 766,
+   "end_line": 777,
+   "tokens": 136
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "CertParamType",
+   "start_line": 780,
+   "end_line": 825,
+   "tokens": 356
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 788,
+   "end_line": 789,
+   "tokens": 42
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "convert",
+   "start_line": 791,
+   "end_line": 825,
+   "tokens": 228
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_validate_key",
+   "start_line": 828,
+   "end_line": 864,
+   "tokens": 354
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "SeparatedPathType",
+   "start_line": 867,
+   "end_line": 878,
+   "tokens": 147
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "convert",
+   "start_line": 873,
+   "end_line": 878,
+   "tokens": 79
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "run_command",
+   "start_line": 934,
+   "end_line": 992,
+   "tokens": 429
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app",
+   "start_line": 962,
+   "end_line": 965,
+   "tokens": 42
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "shell_command",
+   "start_line": 1000,
+   "end_line": 1044,
+   "tokens": 400
+  },
+  {
+   "file": "src/flask/cli.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "routes_command",
+   "start_line": 1060,
+   "end_line": 1106,
+   "tokens": 438
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "ConfigAttribute",
+   "start_line": 20,
+   "end_line": 47,
+   "tokens": 296
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 23,
+   "end_line": 27,
+   "tokens": 64
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__get__",
+   "start_line": 30,
+   "end_line": 30,
+   "tokens": 29
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__get__",
+   "start_line": 33,
+   "end_line": 33,
+   "tokens": 30
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__get__",
+   "start_line": 35,
+   "end_line": 44,
+   "tokens": 97
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__set__",
+   "start_line": 46,
+   "end_line": 47,
+   "tokens": 43
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "Config",
+   "start_line": 50,
+   "end_line": 367,
+   "tokens": 2973
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 94,
+   "end_line": 100,
+   "tokens": 77
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "from_envvar",
+   "start_line": 102,
+   "end_line": 124,
+   "tokens": 233
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "from_prefixed_env",
+   "start_line": 126,
+   "end_line": 185,
+   "tokens": 464
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "from_pyfile",
+   "start_line": 187,
+   "end_line": 216,
+   "tokens": 339
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "from_object",
+   "start_line": 218,
+   "end_line": 254,
+   "tokens": 397
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "from_file",
+   "start_line": 256,
+   "end_line": 302,
+   "tokens": 467
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "from_mapping",
+   "start_line": 304,
+   "end_line": 321,
+   "tokens": 157
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_namespace",
+   "start_line": 323,
+   "end_line": 364,
+   "tokens": 385
+  },
+  {
+   "file": "src/flask/config.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__repr__",
+   "start_line": 366,
+   "end_line": 367,
+   "tokens": 49
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "_AppCtxGlobals",
+   "start_line": 30,
+   "end_line": 115,
+   "tokens": 774
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__getattr__",
+   "start_line": 53,
+   "end_line": 57,
+   "tokens": 52
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__setattr__",
+   "start_line": 59,
+   "end_line": 60,
+   "tokens": 41
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__delattr__",
+   "start_line": 62,
+   "end_line": 66,
+   "tokens": 50
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get",
+   "start_line": 68,
+   "end_line": 77,
+   "tokens": 109
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "pop",
+   "start_line": 79,
+   "end_line": 91,
+   "tokens": 139
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "setdefault",
+   "start_line": 93,
+   "end_line": 103,
+   "tokens": 126
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__contains__",
+   "start_line": 105,
+   "end_line": 106,
+   "tokens": 32
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__iter__",
+   "start_line": 108,
+   "end_line": 109,
+   "tokens": 37
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__repr__",
+   "start_line": 111,
+   "end_line": 115,
+   "tokens": 69
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "after_this_request",
+   "start_line": 118,
+   "end_line": 148,
+   "tokens": 257
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "copy_current_request_context",
+   "start_line": 154,
+   "end_line": 206,
+   "tokens": 517
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "wrapper",
+   "start_line": 201,
+   "end_line": 204,
+   "tokens": 76
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "has_request_context",
+   "start_line": 209,
+   "end_line": 232,
+   "tokens": 197
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "has_app_context",
+   "start_line": 235,
+   "end_line": 257,
+   "tokens": 198
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "AppContext",
+   "start_line": 260,
+   "end_line": 525,
+   "tokens": 2411
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 300,
+   "end_line": 337,
+   "tokens": 365
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "from_environ",
+   "start_line": 340,
+   "end_line": 348,
+   "tokens": 117
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "has_request",
+   "start_line": 351,
+   "end_line": 353,
+   "tokens": 38
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "copy",
+   "start_line": 355,
+   "end_line": 368,
+   "tokens": 110
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "request",
+   "start_line": 371,
+   "end_line": 379,
+   "tokens": 84
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_get_session",
+   "start_line": 381,
+   "end_line": 393,
+   "tokens": 127
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "session",
+   "start_line": 396,
+   "end_line": 403,
+   "tokens": 90
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "match_request",
+   "start_line": 405,
+   "end_line": 414,
+   "tokens": 131
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "push",
+   "start_line": 416,
+   "end_line": 444,
+   "tokens": 263
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "pop",
+   "start_line": 446,
+   "end_line": 504,
+   "tokens": 496
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__enter__",
+   "start_line": 506,
+   "end_line": 508,
+   "tokens": 24
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__exit__",
+   "start_line": 510,
+   "end_line": 516,
+   "tokens": 58
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__repr__",
+   "start_line": 518,
+   "end_line": 525,
+   "tokens": 113
+  },
+  {
+   "file": "src/flask/ctx.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__getattr__",
+   "start_line": 528,
+   "end_line": 540,
+   "tokens": 100
+  },
+  {
+   "file": "src/flask/debughelpers.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "UnexpectedUnicodeError",
+   "start_line": 17,
+   "end_line": 20,
+   "tokens": 41
+  },
+  {
+   "file": "src/flask/debughelpers.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "DebugFilesKeyError",
+   "start_line": 23,
+   "end_line": 47,
+   "tokens": 287
+  },
+  {
+   "file": "src/flask/debughelpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 28,
+   "end_line": 44,
+   "tokens": 210
+  },
+  {
+   "file": "src/flask/debughelpers.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "FormDataRoutingRedirect",
+   "start_line": 50,
+   "end_line": 78,
+   "tokens": 312
+  },
+  {
+   "file": "src/flask/debughelpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 57,
+   "end_line": 78,
+   "tokens": 245
+  },
+  {
+   "file": "src/flask/debughelpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "attach_enctype_error_multidict",
+   "start_line": 81,
+   "end_line": 104,
+   "tokens": 251
+  },
+  {
+   "file": "src/flask/debughelpers.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "newcls",
+   "start_line": 90,
+   "end_line": 100,
+   "tokens": 109
+  },
+  {
+   "file": "src/flask/debughelpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__getitem__",
+   "start_line": 91,
+   "end_line": 100,
+   "tokens": 87
+  },
+  {
+   "file": "src/flask/debughelpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_dump_loader_info",
+   "start_line": 107,
+   "end_line": 121,
+   "tokens": 190
+  },
+  {
+   "file": "src/flask/debughelpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "explain_template_loading_attempts",
+   "start_line": 124,
+   "end_line": 179,
+   "tokens": 558
+  },
+  {
+   "file": "src/flask/globals.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "ProxyMixin",
+   "start_line": 17,
+   "end_line": 18,
+   "tokens": 32
+  },
+  {
+   "file": "src/flask/globals.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "AppContextProxy",
+   "start_line": 24,
+   "end_line": 24,
+   "tokens": 26
+  },
+  {
+   "file": "src/flask/globals.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "_AppCtxGlobalsProxy",
+   "start_line": 26,
+   "end_line": 26,
+   "tokens": 38
+  },
+  {
+   "file": "src/flask/globals.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "RequestProxy",
+   "start_line": 28,
+   "end_line": 28,
+   "tokens": 20
+  },
+  {
+   "file": "src/flask/globals.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "SessionMixinProxy",
+   "start_line": 30,
+   "end_line": 30,
+   "tokens": 26
+  },
+  {
+   "file": "src/flask/globals.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__getattr__",
+   "start_line": 65,
+   "end_line": 77,
+   "tokens": 105
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_debug_flag",
+   "start_line": 28,
+   "end_line": 33,
+   "tokens": 110
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_load_dotenv",
+   "start_line": 36,
+   "end_line": 48,
+   "tokens": 137
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "stream_with_context",
+   "start_line": 52,
+   "end_line": 54,
+   "tokens": 47
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "stream_with_context",
+   "start_line": 58,
+   "end_line": 60,
+   "tokens": 78
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "stream_with_context",
+   "start_line": 63,
+   "end_line": 148,
+   "tokens": 769
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "decorator",
+   "start_line": 120,
+   "end_line": 122,
+   "tokens": 64
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "generator",
+   "start_line": 126,
+   "end_line": 141,
+   "tokens": 130
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "make_response",
+   "start_line": 151,
+   "end_line": 197,
+   "tokens": 438
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "url_for",
+   "start_line": 200,
+   "end_line": 251,
+   "tokens": 493
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "redirect",
+   "start_line": 254,
+   "end_line": 278,
+   "tokens": 306
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "abort",
+   "start_line": 281,
+   "end_line": 301,
+   "tokens": 282
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_template_attribute",
+   "start_line": 304,
+   "end_line": 323,
+   "tokens": 217
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "flash",
+   "start_line": 326,
+   "end_line": 357,
+   "tokens": 324
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_flashed_messages",
+   "start_line": 360,
+   "end_line": 399,
+   "tokens": 418
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_prepare_send_file_kwargs",
+   "start_line": 402,
+   "end_line": 414,
+   "tokens": 173
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "send_file",
+   "start_line": 417,
+   "end_line": 540,
+   "tokens": 1375
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "send_from_directory",
+   "start_line": 543,
+   "end_line": 584,
+   "tokens": 439
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_root_path",
+   "start_line": 587,
+   "end_line": 641,
+   "tokens": 540
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_split_blueprint_path",
+   "start_line": 645,
+   "end_line": 651,
+   "tokens": 72
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "_CollectErrors",
+   "start_line": 654,
+   "end_line": 679,
+   "tokens": 204
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 659,
+   "end_line": 660,
+   "tokens": 29
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__exit__",
+   "start_line": 665,
+   "end_line": 674,
+   "tokens": 76
+  },
+  {
+   "file": "src/flask/helpers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "raise_any",
+   "start_line": 676,
+   "end_line": 679,
+   "tokens": 48
+  },
+  {
+   "file": "src/flask/json/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "dumps",
+   "start_line": 13,
+   "end_line": 44,
+   "tokens": 339
+  },
+  {
+   "file": "src/flask/json/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "dump",
+   "start_line": 47,
+   "end_line": 74,
+   "tokens": 330
+  },
+  {
+   "file": "src/flask/json/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "loads",
+   "start_line": 77,
+   "end_line": 105,
+   "tokens": 302
+  },
+  {
+   "file": "src/flask/json/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "load",
+   "start_line": 108,
+   "end_line": 135,
+   "tokens": 321
+  },
+  {
+   "file": "src/flask/json/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "jsonify",
+   "start_line": 138,
+   "end_line": 170,
+   "tokens": 377
+  },
+  {
+   "file": "src/flask/json/provider.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "JSONProvider",
+   "start_line": 19,
+   "end_line": 105,
+   "tokens": 969
+  },
+  {
+   "file": "src/flask/json/provider.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 38,
+   "end_line": 39,
+   "tokens": 35
+  },
+  {
+   "file": "src/flask/json/provider.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "dumps",
+   "start_line": 41,
+   "end_line": 47,
+   "tokens": 80
+  },
+  {
+   "file": "src/flask/json/provider.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "dump",
+   "start_line": 49,
+   "end_line": 57,
+   "tokens": 133
+  },
+  {
+   "file": "src/flask/json/provider.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "loads",
+   "start_line": 59,
+   "end_line": 65,
+   "tokens": 83
+  },
+  {
+   "file": "src/flask/json/provider.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "load",
+   "start_line": 67,
+   "end_line": 73,
+   "tokens": 110
+  },
+  {
+   "file": "src/flask/json/provider.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_prepare_response_obj",
+   "start_line": 75,
+   "end_line": 87,
+   "tokens": 119
+  },
+  {
+   "file": "src/flask/json/provider.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "response",
+   "start_line": 89,
+   "end_line": 105,
+   "tokens": 217
+  },
+  {
+   "file": "src/flask/json/provider.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_default",
+   "start_line": 108,
+   "end_line": 121,
+   "tokens": 159
+  },
+  {
+   "file": "src/flask/json/provider.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "DefaultJSONProvider",
+   "start_line": 124,
+   "end_line": 215,
+   "tokens": 1123
+  },
+  {
+   "file": "src/flask/json/provider.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "dumps",
+   "start_line": 166,
+   "end_line": 179,
+   "tokens": 215
+  },
+  {
+   "file": "src/flask/json/provider.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "loads",
+   "start_line": 181,
+   "end_line": 187,
+   "tokens": 97
+  },
+  {
+   "file": "src/flask/json/provider.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "response",
+   "start_line": 189,
+   "end_line": 215,
+   "tokens": 342
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "JSONTag",
+   "start_line": 60,
+   "end_line": 90,
+   "tokens": 338
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 69,
+   "end_line": 71,
+   "tokens": 48
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "check",
+   "start_line": 73,
+   "end_line": 75,
+   "tokens": 44
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_json",
+   "start_line": 77,
+   "end_line": 80,
+   "tokens": 58
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_python",
+   "start_line": 82,
+   "end_line": 85,
+   "tokens": 53
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "tag",
+   "start_line": 87,
+   "end_line": 90,
+   "tokens": 65
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "TagDict",
+   "start_line": 93,
+   "end_line": 116,
+   "tokens": 220
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "check",
+   "start_line": 103,
+   "end_line": 108,
+   "tokens": 54
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_json",
+   "start_line": 110,
+   "end_line": 112,
+   "tokens": 56
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_python",
+   "start_line": 114,
+   "end_line": 116,
+   "tokens": 45
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "PassDict",
+   "start_line": 119,
+   "end_line": 130,
+   "tokens": 117
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "check",
+   "start_line": 122,
+   "end_line": 123,
+   "tokens": 28
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_json",
+   "start_line": 125,
+   "end_line": 128,
+   "tokens": 68
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "TagTuple",
+   "start_line": 133,
+   "end_line": 144,
+   "tokens": 112
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "check",
+   "start_line": 137,
+   "end_line": 138,
+   "tokens": 28
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_json",
+   "start_line": 140,
+   "end_line": 141,
+   "tokens": 38
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_python",
+   "start_line": 143,
+   "end_line": 144,
+   "tokens": 27
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "PassList",
+   "start_line": 147,
+   "end_line": 156,
+   "tokens": 86
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "check",
+   "start_line": 150,
+   "end_line": 151,
+   "tokens": 27
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_json",
+   "start_line": 153,
+   "end_line": 154,
+   "tokens": 38
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "TagBytes",
+   "start_line": 159,
+   "end_line": 170,
+   "tokens": 115
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "check",
+   "start_line": 163,
+   "end_line": 164,
+   "tokens": 27
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_json",
+   "start_line": 166,
+   "end_line": 167,
+   "tokens": 40
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_python",
+   "start_line": 169,
+   "end_line": 170,
+   "tokens": 29
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "TagMarkup",
+   "start_line": 173,
+   "end_line": 188,
+   "tokens": 189
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "check",
+   "start_line": 181,
+   "end_line": 182,
+   "tokens": 39
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_json",
+   "start_line": 184,
+   "end_line": 185,
+   "tokens": 36
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_python",
+   "start_line": 187,
+   "end_line": 188,
+   "tokens": 27
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "TagUUID",
+   "start_line": 191,
+   "end_line": 202,
+   "tokens": 101
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "check",
+   "start_line": 195,
+   "end_line": 196,
+   "tokens": 28
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_json",
+   "start_line": 198,
+   "end_line": 199,
+   "tokens": 27
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_python",
+   "start_line": 201,
+   "end_line": 202,
+   "tokens": 27
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "TagDateTime",
+   "start_line": 205,
+   "end_line": 216,
+   "tokens": 105
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "check",
+   "start_line": 209,
+   "end_line": 210,
+   "tokens": 28
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_json",
+   "start_line": 212,
+   "end_line": 213,
+   "tokens": 29
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_python",
+   "start_line": 215,
+   "end_line": 216,
+   "tokens": 29
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "TaggedJSONSerializer",
+   "start_line": 219,
+   "end_line": 327,
+   "tokens": 899
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 249,
+   "end_line": 254,
+   "tokens": 63
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "register",
+   "start_line": 256,
+   "end_line": 287,
+   "tokens": 259
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "tag",
+   "start_line": 289,
+   "end_line": 295,
+   "tokens": 59
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "untag",
+   "start_line": 297,
+   "end_line": 307,
+   "tokens": 91
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_untag_scan",
+   "start_line": 309,
+   "end_line": 319,
+   "tokens": 123
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "dumps",
+   "start_line": 321,
+   "end_line": 323,
+   "tokens": 63
+  },
+  {
+   "file": "src/flask/json/tag.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "loads",
+   "start_line": 325,
+   "end_line": 327,
+   "tokens": 53
+  },
+  {
+   "file": "src/flask/logging.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "wsgi_errors_stream",
+   "start_line": 16,
+   "end_line": 28,
+   "tokens": 176
+  },
+  {
+   "file": "src/flask/logging.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "has_level_handler",
+   "start_line": 31,
+   "end_line": 47,
+   "tokens": 130
+  },
+  {
+   "file": "src/flask/logging.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "create_logger",
+   "start_line": 58,
+   "end_line": 79,
+   "tokens": 232
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_make_timedelta",
+   "start_line": 53,
+   "end_line": 57,
+   "tokens": 55
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "App",
+   "start_line": 60,
+   "end_line": 1014,
+   "tokens": 9543
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 280,
+   "end_line": 409,
+   "tokens": 1425
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_check_setup_finished",
+   "start_line": 411,
+   "end_line": 421,
+   "tokens": 115
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "name",
+   "start_line": 424,
+   "end_line": 438,
+   "tokens": 185
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "logger",
+   "start_line": 441,
+   "end_line": 465,
+   "tokens": 278
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "jinja_env",
+   "start_line": 468,
+   "end_line": 475,
+   "tokens": 72
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "create_jinja_environment",
+   "start_line": 477,
+   "end_line": 478,
+   "tokens": 26
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "make_config",
+   "start_line": 480,
+   "end_line": 494,
+   "tokens": 181
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "make_aborter",
+   "start_line": 496,
+   "end_line": 506,
+   "tokens": 128
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "auto_find_instance_path",
+   "start_line": 508,
+   "end_line": 519,
+   "tokens": 138
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "create_global_jinja_loader",
+   "start_line": 521,
+   "end_line": 532,
+   "tokens": 126
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "select_jinja_autoescape",
+   "start_line": 534,
+   "end_line": 548,
+   "tokens": 177
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "debug",
+   "start_line": 551,
+   "end_line": 561,
+   "tokens": 143
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "debug",
+   "start_line": 564,
+   "end_line": 568,
+   "tokens": 66
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "register_blueprint",
+   "start_line": 571,
+   "end_line": 596,
+   "tokens": 314
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "iter_blueprints",
+   "start_line": 598,
+   "end_line": 603,
+   "tokens": 64
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_url_rule",
+   "start_line": 606,
+   "end_line": 662,
+   "tokens": 547
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "template_filter",
+   "start_line": 665,
+   "end_line": 665,
+   "tokens": 28
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "template_filter",
+   "start_line": 667,
+   "end_line": 669,
+   "tokens": 43
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "template_filter",
+   "start_line": 671,
+   "end_line": 697,
+   "tokens": 225
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "decorator",
+   "start_line": 693,
+   "end_line": 695,
+   "tokens": 38
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_template_filter",
+   "start_line": 700,
+   "end_line": 712,
+   "tokens": 133
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "template_test",
+   "start_line": 715,
+   "end_line": 715,
+   "tokens": 28
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "template_test",
+   "start_line": 717,
+   "end_line": 719,
+   "tokens": 43
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "template_test",
+   "start_line": 721,
+   "end_line": 754,
+   "tokens": 279
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "decorator",
+   "start_line": 750,
+   "end_line": 752,
+   "tokens": 38
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_template_test",
+   "start_line": 757,
+   "end_line": 771,
+   "tokens": 142
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "template_global",
+   "start_line": 774,
+   "end_line": 774,
+   "tokens": 28
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "template_global",
+   "start_line": 776,
+   "end_line": 778,
+   "tokens": 43
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "template_global",
+   "start_line": 780,
+   "end_line": 808,
+   "tokens": 227
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "decorator",
+   "start_line": 804,
+   "end_line": 806,
+   "tokens": 38
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_template_global",
+   "start_line": 811,
+   "end_line": 825,
+   "tokens": 145
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "teardown_appcontext",
+   "start_line": 828,
+   "end_line": 856,
+   "tokens": 257
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "shell_context_processor",
+   "start_line": 859,
+   "end_line": 867,
+   "tokens": 69
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_find_error_handler",
+   "start_line": 869,
+   "end_line": 892,
+   "tokens": 222
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "trap_http_exception",
+   "start_line": 894,
+   "end_line": 927,
+   "tokens": 303
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "redirect",
+   "start_line": 940,
+   "end_line": 959,
+   "tokens": 187
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "inject_url_defaults",
+   "start_line": 961,
+   "end_line": 980,
+   "tokens": 215
+  },
+  {
+   "file": "src/flask/sansio/app.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "handle_url_build_error",
+   "start_line": 982,
+   "end_line": 1014,
+   "tokens": 332
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "BlueprintSetupState",
+   "start_line": 34,
+   "end_line": 116,
+   "tokens": 796
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 41,
+   "end_line": 85,
+   "tokens": 431
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_url_rule",
+   "start_line": 87,
+   "end_line": 116,
+   "tokens": 304
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "Blueprint",
+   "start_line": 119,
+   "end_line": 692,
+   "tokens": 5932
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 174,
+   "end_line": 211,
+   "tokens": 380
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_check_setup_finished",
+   "start_line": 213,
+   "end_line": 221,
+   "tokens": 122
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "record",
+   "start_line": 224,
+   "end_line": 230,
+   "tokens": 84
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "record_once",
+   "start_line": 233,
+   "end_line": 244,
+   "tokens": 120
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "wrapper",
+   "start_line": 240,
+   "end_line": 242,
+   "tokens": 30
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "make_setup_state",
+   "start_line": 246,
+   "end_line": 253,
+   "tokens": 120
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "register_blueprint",
+   "start_line": 256,
+   "end_line": 271,
+   "tokens": 181
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "register",
+   "start_line": 273,
+   "end_line": 377,
+   "tokens": 1137
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_merge_blueprint_funcs",
+   "start_line": 379,
+   "end_line": 410,
+   "tokens": 385
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "extend",
+   "start_line": 380,
+   "end_line": 386,
+   "tokens": 104
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_url_rule",
+   "start_line": 413,
+   "end_line": 441,
+   "tokens": 293
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app_template_filter",
+   "start_line": 444,
+   "end_line": 444,
+   "tokens": 30
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app_template_filter",
+   "start_line": 446,
+   "end_line": 448,
+   "tokens": 45
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app_template_filter",
+   "start_line": 450,
+   "end_line": 473,
+   "tokens": 234
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "decorator",
+   "start_line": 469,
+   "end_line": 471,
+   "tokens": 40
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_app_template_filter",
+   "start_line": 476,
+   "end_line": 495,
+   "tokens": 197
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "register_template_filter",
+   "start_line": 492,
+   "end_line": 493,
+   "tokens": 37
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app_template_test",
+   "start_line": 498,
+   "end_line": 498,
+   "tokens": 30
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app_template_test",
+   "start_line": 500,
+   "end_line": 502,
+   "tokens": 45
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app_template_test",
+   "start_line": 504,
+   "end_line": 529,
+   "tokens": 244
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "decorator",
+   "start_line": 525,
+   "end_line": 527,
+   "tokens": 40
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_app_template_test",
+   "start_line": 532,
+   "end_line": 553,
+   "tokens": 206
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "register_template_test",
+   "start_line": 550,
+   "end_line": 551,
+   "tokens": 37
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app_template_global",
+   "start_line": 556,
+   "end_line": 556,
+   "tokens": 30
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app_template_global",
+   "start_line": 558,
+   "end_line": 560,
+   "tokens": 45
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app_template_global",
+   "start_line": 562,
+   "end_line": 587,
+   "tokens": 244
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "decorator",
+   "start_line": 583,
+   "end_line": 585,
+   "tokens": 40
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_app_template_global",
+   "start_line": 590,
+   "end_line": 611,
+   "tokens": 208
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "register_template_global",
+   "start_line": 608,
+   "end_line": 609,
+   "tokens": 37
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "before_app_request",
+   "start_line": 614,
+   "end_line": 621,
+   "tokens": 113
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "after_app_request",
+   "start_line": 624,
+   "end_line": 631,
+   "tokens": 113
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "teardown_app_request",
+   "start_line": 634,
+   "end_line": 641,
+   "tokens": 115
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app_context_processor",
+   "start_line": 644,
+   "end_line": 653,
+   "tokens": 118
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app_errorhandler",
+   "start_line": 656,
+   "end_line": 670,
+   "tokens": 156
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "decorator",
+   "start_line": 663,
+   "end_line": 668,
+   "tokens": 66
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "from_blueprint",
+   "start_line": 664,
+   "end_line": 665,
+   "tokens": 33
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app_url_value_preprocessor",
+   "start_line": 673,
+   "end_line": 682,
+   "tokens": 147
+  },
+  {
+   "file": "src/flask/sansio/blueprints.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "app_url_defaults",
+   "start_line": 685,
+   "end_line": 692,
+   "tokens": 123
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "setupmethod",
+   "start_line": 42,
+   "end_line": 49,
+   "tokens": 113
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "wrapper_func",
+   "start_line": 45,
+   "end_line": 47,
+   "tokens": 67
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "Scaffold",
+   "start_line": 52,
+   "end_line": 706,
+   "tokens": 6438
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 75,
+   "end_line": 215,
+   "tokens": 1592
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__repr__",
+   "start_line": 217,
+   "end_line": 218,
+   "tokens": 42
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_check_setup_finished",
+   "start_line": 220,
+   "end_line": 221,
+   "tokens": 31
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "static_folder",
+   "start_line": 224,
+   "end_line": 231,
+   "tokens": 78
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "static_folder",
+   "start_line": 234,
+   "end_line": 238,
+   "tokens": 63
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "has_static_folder",
+   "start_line": 241,
+   "end_line": 246,
+   "tokens": 59
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "static_url_path",
+   "start_line": 249,
+   "end_line": 262,
+   "tokens": 130
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "static_url_path",
+   "start_line": 265,
+   "end_line": 269,
+   "tokens": 51
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "jinja_loader",
+   "start_line": 272,
+   "end_line": 282,
+   "tokens": 126
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_method_route",
+   "start_line": 284,
+   "end_line": 293,
+   "tokens": 99
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get",
+   "start_line": 296,
+   "end_line": 301,
+   "tokens": 93
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "query",
+   "start_line": 304,
+   "end_line": 309,
+   "tokens": 93
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "post",
+   "start_line": 312,
+   "end_line": 317,
+   "tokens": 93
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "put",
+   "start_line": 320,
+   "end_line": 325,
+   "tokens": 93
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "delete",
+   "start_line": 328,
+   "end_line": 333,
+   "tokens": 96
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "patch",
+   "start_line": 336,
+   "end_line": 341,
+   "tokens": 93
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "route",
+   "start_line": 344,
+   "end_line": 373,
+   "tokens": 282
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "decorator",
+   "start_line": 368,
+   "end_line": 371,
+   "tokens": 54
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_url_rule",
+   "start_line": 376,
+   "end_line": 441,
+   "tokens": 577
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "endpoint",
+   "start_line": 444,
+   "end_line": 465,
+   "tokens": 169
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "decorator",
+   "start_line": 461,
+   "end_line": 463,
+   "tokens": 27
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "before_request",
+   "start_line": 468,
+   "end_line": 492,
+   "tokens": 256
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "after_request",
+   "start_line": 495,
+   "end_line": 513,
+   "tokens": 228
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "teardown_request",
+   "start_line": 516,
+   "end_line": 547,
+   "tokens": 325
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "context_processor",
+   "start_line": 550,
+   "end_line": 564,
+   "tokens": 160
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "url_value_preprocessor",
+   "start_line": 567,
+   "end_line": 589,
+   "tokens": 255
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "url_defaults",
+   "start_line": 592,
+   "end_line": 603,
+   "tokens": 163
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "errorhandler",
+   "start_line": 606,
+   "end_line": 647,
+   "tokens": 377
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "decorator",
+   "start_line": 643,
+   "end_line": 645,
+   "tokens": 40
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "register_error_handler",
+   "start_line": 650,
+   "end_line": 662,
+   "tokens": 133
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_get_exc_class_and_code",
+   "start_line": 665,
+   "end_line": 706,
+   "tokens": 378
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_endpoint_from_view_func",
+   "start_line": 709,
+   "end_line": 714,
+   "tokens": 91
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_find_package_path",
+   "start_line": 717,
+   "end_line": 759,
+   "tokens": 438
+  },
+  {
+   "file": "src/flask/sansio/scaffold.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "find_package",
+   "start_line": 762,
+   "end_line": 800,
+   "tokens": 398
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "SessionMixin",
+   "start_line": 24,
+   "end_line": 54,
+   "tokens": 296
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "permanent",
+   "start_line": 28,
+   "end_line": 30,
+   "tokens": 58
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "permanent",
+   "start_line": 33,
+   "end_line": 34,
+   "tokens": 29
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "SecureCookieSession",
+   "start_line": 57,
+   "end_line": 80,
+   "tokens": 258
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 73,
+   "end_line": 80,
+   "tokens": 72
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "on_update",
+   "start_line": 77,
+   "end_line": 78,
+   "tokens": 22
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "NullSession",
+   "start_line": 83,
+   "end_line": 97,
+   "tokens": 156
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_fail",
+   "start_line": 89,
+   "end_line": 94,
+   "tokens": 72
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "SessionInterface",
+   "start_line": 100,
+   "end_line": 270,
+   "tokens": 1893
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "make_null_session",
+   "start_line": 150,
+   "end_line": 160,
+   "tokens": 116
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "is_null_session",
+   "start_line": 162,
+   "end_line": 169,
+   "tokens": 85
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_cookie_name",
+   "start_line": 171,
+   "end_line": 173,
+   "tokens": 80
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_cookie_domain",
+   "start_line": 175,
+   "end_line": 185,
+   "tokens": 152
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_cookie_path",
+   "start_line": 187,
+   "end_line": 193,
+   "tokens": 132
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_cookie_httponly",
+   "start_line": 195,
+   "end_line": 200,
+   "tokens": 93
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_cookie_secure",
+   "start_line": 202,
+   "end_line": 206,
+   "tokens": 81
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_cookie_samesite",
+   "start_line": 208,
+   "end_line": 213,
+   "tokens": 112
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_cookie_partitioned",
+   "start_line": 215,
+   "end_line": 221,
+   "tokens": 94
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_expiration_time",
+   "start_line": 223,
+   "end_line": 231,
+   "tokens": 103
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "should_set_cookie",
+   "start_line": 233,
+   "end_line": 247,
+   "tokens": 154
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "open_session",
+   "start_line": 249,
+   "end_line": 261,
+   "tokens": 136
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "save_session",
+   "start_line": 263,
+   "end_line": 270,
+   "tokens": 87
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_lazy_sha1",
+   "start_line": 276,
+   "end_line": 281,
+   "tokens": 88
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "SecureCookieSessionInterface",
+   "start_line": 284,
+   "end_line": 385,
+   "tokens": 878
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_signing_serializer",
+   "start_line": 303,
+   "end_line": 321,
+   "tokens": 172
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "open_session",
+   "start_line": 323,
+   "end_line": 335,
+   "tokens": 140
+  },
+  {
+   "file": "src/flask/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "save_session",
+   "start_line": 337,
+   "end_line": 385,
+   "tokens": 374
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_default_template_ctx_processor",
+   "start_line": 21,
+   "end_line": 33,
+   "tokens": 147
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "Environment",
+   "start_line": 36,
+   "end_line": 46,
+   "tokens": 138
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 42,
+   "end_line": 46,
+   "tokens": 82
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "DispatchingJinjaLoader",
+   "start_line": 49,
+   "end_line": 120,
+   "tokens": 714
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 54,
+   "end_line": 55,
+   "tokens": 25
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_source",
+   "start_line": 57,
+   "end_line": 62,
+   "tokens": 96
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_get_source_explained",
+   "start_line": 64,
+   "end_line": 86,
+   "tokens": 241
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_get_source_fast",
+   "start_line": 88,
+   "end_line": 96,
+   "tokens": 104
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_iter_loaders",
+   "start_line": 98,
+   "end_line": 106,
+   "tokens": 105
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "list_templates",
+   "start_line": 108,
+   "end_line": 120,
+   "tokens": 115
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_render",
+   "start_line": 123,
+   "end_line": 133,
+   "tokens": 126
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "render_template",
+   "start_line": 136,
+   "end_line": 148,
+   "tokens": 162
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "render_template_string",
+   "start_line": 151,
+   "end_line": 160,
+   "tokens": 120
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_stream",
+   "start_line": 163,
+   "end_line": 178,
+   "tokens": 158
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "generate",
+   "start_line": 172,
+   "end_line": 176,
+   "tokens": 56
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "stream_template",
+   "start_line": 181,
+   "end_line": 197,
+   "tokens": 203
+  },
+  {
+   "file": "src/flask/templating.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "stream_template_string",
+   "start_line": 200,
+   "end_line": 212,
+   "tokens": 161
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "EnvironBuilder",
+   "start_line": 27,
+   "end_line": 94,
+   "tokens": 796
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 49,
+   "end_line": 86,
+   "tokens": 375
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "json_dumps",
+   "start_line": 88,
+   "end_line": 94,
+   "tokens": 105
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_get_werkzeug_version",
+   "start_line": 100,
+   "end_line": 106,
+   "tokens": 67
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "FlaskClient",
+   "start_line": 109,
+   "end_line": 262,
+   "tokens": 1480
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 125,
+   "end_line": 133,
+   "tokens": 154
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "session_transaction",
+   "start_line": 136,
+   "end_line": 183,
+   "tokens": 408
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_copy_environ",
+   "start_line": 185,
+   "end_line": 191,
+   "tokens": 83
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_request_from_builder_args",
+   "start_line": 193,
+   "end_line": 202,
+   "tokens": 131
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "open",
+   "start_line": 204,
+   "end_line": 247,
+   "tokens": 449
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__enter__",
+   "start_line": 249,
+   "end_line": 253,
+   "tokens": 49
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__exit__",
+   "start_line": 255,
+   "end_line": 262,
+   "tokens": 61
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "FlaskCliRunner",
+   "start_line": 265,
+   "end_line": 298,
+   "tokens": 429
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 271,
+   "end_line": 273,
+   "tokens": 53
+  },
+  {
+   "file": "src/flask/testing.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "invoke",
+   "start_line": 275,
+   "end_line": 298,
+   "tokens": 297
+  },
+  {
+   "file": "src/flask/views.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "View",
+   "start_line": 16,
+   "end_line": 135,
+   "tokens": 1288
+  },
+  {
+   "file": "src/flask/views.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "dispatch_request",
+   "start_line": 78,
+   "end_line": 83,
+   "tokens": 68
+  },
+  {
+   "file": "src/flask/views.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "as_view",
+   "start_line": 86,
+   "end_line": 135,
+   "tokens": 577
+  },
+  {
+   "file": "src/flask/views.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "view",
+   "start_line": 106,
+   "end_line": 110,
+   "tokens": 90
+  },
+  {
+   "file": "src/flask/views.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "view",
+   "start_line": 115,
+   "end_line": 116,
+   "tokens": 58
+  },
+  {
+   "file": "src/flask/views.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "MethodView",
+   "start_line": 138,
+   "end_line": 191,
+   "tokens": 508
+  },
+  {
+   "file": "src/flask/views.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init_subclass__",
+   "start_line": 165,
+   "end_line": 180,
+   "tokens": 155
+  },
+  {
+   "file": "src/flask/views.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "dispatch_request",
+   "start_line": 182,
+   "end_line": 191,
+   "tokens": 154
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "Request",
+   "start_line": 18,
+   "end_line": 219,
+   "tokens": 1978
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "max_content_length",
+   "start_line": 60,
+   "end_line": 86,
+   "tokens": 316
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "max_content_length",
+   "start_line": 89,
+   "end_line": 90,
+   "tokens": 31
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "max_form_memory_size",
+   "start_line": 93,
+   "end_line": 113,
+   "tokens": 278
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "max_form_memory_size",
+   "start_line": 116,
+   "end_line": 117,
+   "tokens": 35
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "max_form_parts",
+   "start_line": 120,
+   "end_line": 140,
+   "tokens": 262
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "max_form_parts",
+   "start_line": 143,
+   "end_line": 144,
+   "tokens": 31
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "endpoint",
+   "start_line": 147,
+   "end_line": 159,
+   "tokens": 114
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "blueprint",
+   "start_line": 162,
+   "end_line": 178,
+   "tokens": 130
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "blueprints",
+   "start_line": 181,
+   "end_line": 195,
+   "tokens": 96
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_load_form_data",
+   "start_line": 197,
+   "end_line": 210,
+   "tokens": 127
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "on_json_loading_failed",
+   "start_line": 212,
+   "end_line": 219,
+   "tokens": 77
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "Response",
+   "start_line": 222,
+   "end_line": 255,
+   "tokens": 346
+  },
+  {
+   "file": "src/flask/wrappers.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "max_cookie_size",
+   "start_line": 245,
+   "end_line": 255,
+   "tokens": 137
+  },
+  {
+   "file": "tests/test_apps/blueprintapp/apps/admin/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "index",
+   "start_line": 14,
+   "end_line": 15,
+   "tokens": 21
+  },
+  {
+   "file": "tests/test_apps/blueprintapp/apps/admin/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "index2",
+   "start_line": 19,
+   "end_line": 20,
+   "tokens": 24
+  },
+  {
+   "file": "tests/test_apps/blueprintapp/apps/frontend/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "index",
+   "start_line": 8,
+   "end_line": 9,
+   "tokens": 21
+  },
+  {
+   "file": "tests/test_apps/blueprintapp/apps/frontend/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "missing_template",
+   "start_line": 13,
+   "end_line": 14,
+   "tokens": 22
+  },
+  {
+   "file": "tests/test_apps/cliapp/factory.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "create_app2",
+   "start_line": 8,
+   "end_line": 9,
+   "tokens": 35
+  },
+  {
+   "file": "tests/type_check/typing_app_decorators.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "after_sync",
+   "start_line": 10,
+   "end_line": 11,
+   "tokens": 19
+  },
+  {
+   "file": "tests/type_check/typing_app_decorators.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "after_async",
+   "start_line": 15,
+   "end_line": 16,
+   "tokens": 24
+  },
+  {
+   "file": "tests/type_check/typing_app_decorators.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "teardown_sync",
+   "start_line": 28,
+   "end_line": 28,
+   "tokens": 24
+  },
+  {
+   "file": "tests/type_check/typing_app_decorators.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "teardown_async",
+   "start_line": 32,
+   "end_line": 32,
+   "tokens": 29
+  },
+  {
+   "file": "tests/type_check/typing_error_handler.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "handle_400",
+   "start_line": 16,
+   "end_line": 17,
+   "tokens": 21
+  },
+  {
+   "file": "tests/type_check/typing_error_handler.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "handle_custom",
+   "start_line": 21,
+   "end_line": 22,
+   "tokens": 21
+  },
+  {
+   "file": "tests/type_check/typing_error_handler.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "handle_accept_base",
+   "start_line": 26,
+   "end_line": 27,
+   "tokens": 21
+  },
+  {
+   "file": "tests/type_check/typing_error_handler.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "handle_multiple",
+   "start_line": 32,
+   "end_line": 33,
+   "tokens": 25
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "hello_str",
+   "start_line": 17,
+   "end_line": 18,
+   "tokens": 28
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "hello_bytes",
+   "start_line": 22,
+   "end_line": 23,
+   "tokens": 27
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "hello_json",
+   "start_line": 27,
+   "end_line": 28,
+   "tokens": 25
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "hello_json_dict",
+   "start_line": 32,
+   "end_line": 33,
+   "tokens": 38
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "hello_json_list",
+   "start_line": 37,
+   "end_line": 38,
+   "tokens": 42
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "typed_dict",
+   "start_line": 46,
+   "end_line": 47,
+   "tokens": 25
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "hello_generator",
+   "start_line": 51,
+   "end_line": 56,
+   "tokens": 65
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "show",
+   "start_line": 52,
+   "end_line": 54,
+   "tokens": 41
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "hello_generator_expression",
+   "start_line": 60,
+   "end_line": 61,
+   "tokens": 48
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "hello_iterator",
+   "start_line": 65,
+   "end_line": 66,
+   "tokens": 48
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "tuple_status",
+   "start_line": 71,
+   "end_line": 72,
+   "tokens": 31
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "tuple_status_enum",
+   "start_line": 76,
+   "end_line": 77,
+   "tokens": 33
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "tuple_headers",
+   "start_line": 81,
+   "end_line": 82,
+   "tokens": 50
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "return_template",
+   "start_line": 87,
+   "end_line": 88,
+   "tokens": 36
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "return_template_stream",
+   "start_line": 92,
+   "end_line": 93,
+   "tokens": 39
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "async_route",
+   "start_line": 97,
+   "end_line": 98,
+   "tokens": 22
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "RenderTemplateView",
+   "start_line": 101,
+   "end_line": 106,
+   "tokens": 74
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 102,
+   "end_line": 103,
+   "tokens": 37
+  },
+  {
+   "file": "tests/type_check/typing_route.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "dispatch_request",
+   "start_line": 105,
+   "end_line": 106,
+   "tokens": 30
+  }
+ ]
+}

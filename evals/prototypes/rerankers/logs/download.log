@@ -1,0 +1,5 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:05,  1.14it/s]Fetching 7 files:  86%|████████▌ | 6/7 [00:01<00:00,  5.25it/s]Fetching 7 files:  86%|████████▌ | 6/7 [00:20<00:03,  3.33s/it]Fetching 7 files: 100%|██████████| 7/7 [00:39<00:00,  5.70s/it]Fetching 7 files: 100%|██████████| 7/7 [00:39<00:00,  5.70s/it]
+Alibaba-NLP/gte-reranker-modernbert-base f7481e6055501a30fb19d090657df9ec1f79ab2c {'model.safetensors': '13c533d902d6a48fa97375c6856c3e60854f9228ea760e3fc18ebde057e0cf31'}
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Fetching 14 files:  57%|█████▋    | 8/14 [00:01<00:00,  6.27it/s]Fetching 14 files:  86%|████████▌ | 12/14 [00:19<00:03,  1.60s/it]Fetching 14 files:  93%|█████████▎| 13/14 [00:20<00:01,  1.57s/it]Fetching 14 files: 100%|██████████| 14/14 [01:29<00:00,  6.42s/it]Fetching 14 files: 100%|██████████| 14/14 [01:29<00:00,  6.42s/it]
+Qwen/Qwen3-Reranker-0.6B e61197ed45024b0ed8a2d74b80b4d909f1255473 {'model.safetensors': '27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b'}
+rc=0

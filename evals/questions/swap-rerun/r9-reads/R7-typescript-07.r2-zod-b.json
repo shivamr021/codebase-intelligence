@@ -1,0 +1,24 @@
+{
+ "id": "R7-typescript-07",
+ "reader": "r2-zod-b",
+ "packet": {
+  "stem": "z.string().length(4).parse(\"abc\") gives an error message with range wording (>=4) instead of exactly 4. Where is the .length() error message text decided?",
+  "repo": "zod",
+  "pin": "e32e08836e451e26f53f5ff6efe4fb92b07a47ad",
+  "candidates": [
+   "packages/zod/src/v4/locales/en.ts:83-88",
+   "packages/zod/src/v4/locales/en.ts:90-95"
+  ]
+ },
+ "answers": {
+  "packages/zod/src/v4/locales/en.ts:83-88": false,
+  "packages/zod/src/v4/locales/en.ts:90-95": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/zod/src/v4/locales/en.ts",
+  "packages/zod/src/v4/core/checks.ts",
+  "packages/zod/src/v3/locales/en.ts"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "R4-python-01",
+ "reader": "r2-flask-a",
+ "packet": {
+  "stem": "In a class-based view, which setting avoids building a new view object on every request, and when should it stay on?",
+  "repo": "flask",
+  "pin": "49943b5a9441",
+  "candidates": [
+   "src/flask/views.py:44-45",
+   "src/flask/views.py:66-76"
+  ]
+ },
+ "answers": {
+  "src/flask/views.py:44-45": true,
+  "src/flask/views.py:66-76": true
+ },
+ "extra": [
+  "src/flask/views.py:92-96"
+ ],
+ "category": "several",
+ "opened": [
+  "src/flask/views.py"
+ ]
+}

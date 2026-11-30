@@ -1,0 +1,23 @@
+{
+ "id": "R4-typescript-19",
+ "reader": "r2-chartjs-a",
+ "packet": {
+  "stem": "How is the count of visible points limited so it never runs past the dataset's last point?",
+  "repo": "chartjs",
+  "pin": "56682e54a082bc7a83d4e3c04f779ef0e0021a4f",
+  "candidates": [
+   "src/helpers/helpers.extras.ts:129-131",
+   "src/plugins/plugin.decimation.js:187-191"
+  ]
+ },
+ "answers": {
+  "src/helpers/helpers.extras.ts:129-131": true,
+  "src/plugins/plugin.decimation.js:187-191": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "src/helpers/helpers.extras.ts",
+  "src/plugins/plugin.decimation.js"
+ ]
+}

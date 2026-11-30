@@ -1,0 +1,15 @@
+jina V1 ../.venv-app/bin/python dev500 scores-run1-dev500
+gte V1 ../rerankers/.venv/bin/python dev500 scores-run1-dev500
+gte X-fp32onnx .venv/bin/python gate50 scores-run1-gate50
+jina V4-512 ../.venv-app/bin/python over512-jina scores-run1-over512
+gte V4-512 ../rerankers/.venv/bin/python over512-gte scores-run1-over512
+gte V4-1024 ../rerankers/.venv/bin/python over1024-gte scores-run1-over1024
+jina V2 ../.venv-app/bin/python dev scores-run1-dev
+gte V2 .venv/bin/python dev scores-run1-dev
+gte V3 ../rerankers/.venv/bin/python dev scores-run1-dev
+jina V4-512 ../.venv-app/bin/python over512-jina scores-run2-over512
+gte V4-512 ../rerankers/.venv/bin/python over512-gte scores-run2-over512
+gte V4-1024 ../rerankers/.venv/bin/python over1024-gte scores-run2-over1024
+jina V2 ../.venv-app/bin/python dev500 scores-run2-dev500
+gte V2 .venv/bin/python dev500 scores-run2-dev500
+gte V3 ../rerankers/.venv/bin/python dev500 scores-run2-dev500

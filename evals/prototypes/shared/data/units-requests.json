@@ -1,0 +1,3027 @@
+{
+ "repo": "requests",
+ "repo_dir": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/requests",
+ "repo_commit": "3c7baaa05ab4",
+ "app_root": "/home/anshu0312/worktrees/codebase-intelligence",
+ "app_commit": "5667733587d5",
+ "max_files": 5000,
+ "tokenizer": {
+  "repo": "Qdrant/bge-small-en-v1.5-onnx-Q",
+  "revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+  "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+ },
+ "files": 25,
+ "tsx_error_files": {
+  "tsx_files": 0,
+  "typescript": 0,
+  "tsx": 0
+ },
+ "units": [
+  {
+   "file": "docs/_themes/flask_theme_support.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "FlaskyStyle",
+   "start_line": 7,
+   "end_line": 86,
+   "tokens": 1273
+  },
+  {
+   "file": "src/requests/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "check_compatibility",
+   "start_line": 60,
+   "end_line": 96,
+   "tokens": 469
+  },
+  {
+   "file": "src/requests/__init__.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_check_cryptography",
+   "start_line": 99,
+   "end_line": 108,
+   "tokens": 119
+  },
+  {
+   "file": "src/requests/_internal_utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_native_string",
+   "start_line": 26,
+   "end_line": 36,
+   "tokens": 105
+  },
+  {
+   "file": "src/requests/_internal_utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "unicode_is_ascii",
+   "start_line": 39,
+   "end_line": 51,
+   "tokens": 110
+  },
+  {
+   "file": "src/requests/_types.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "SupportsRead",
+   "start_line": 28,
+   "end_line": 29,
+   "tokens": 41
+  },
+  {
+   "file": "src/requests/_types.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "read",
+   "start_line": 29,
+   "end_line": 29,
+   "tokens": 27
+  },
+  {
+   "file": "src/requests/_types.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "has_read",
+   "start_line": 32,
+   "end_line": 34,
+   "tokens": 78
+  },
+  {
+   "file": "src/requests/_types.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "SupportsItems",
+   "start_line": 38,
+   "end_line": 39,
+   "tokens": 52
+  },
+  {
+   "file": "src/requests/_types.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "items",
+   "start_line": 39,
+   "end_line": 39,
+   "tokens": 32
+  },
+  {
+   "file": "src/requests/_types.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "is_prepared",
+   "start_line": 47,
+   "end_line": 52,
+   "tokens": 74
+  },
+  {
+   "file": "src/requests/_types.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "_ValidatedRequest",
+   "start_line": 69,
+   "end_line": 79,
+   "tokens": 125
+  },
+  {
+   "file": "src/requests/_types.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "BaseRequestKwargs",
+   "start_line": 157,
+   "end_line": 168,
+   "tokens": 111
+  },
+  {
+   "file": "src/requests/_types.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "RequestKwargs",
+   "start_line": 170,
+   "end_line": 175,
+   "tokens": 63
+  },
+  {
+   "file": "src/requests/_types.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "GetKwargs",
+   "start_line": 177,
+   "end_line": 179,
+   "tokens": 30
+  },
+  {
+   "file": "src/requests/_types.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "PostKwargs",
+   "start_line": 181,
+   "end_line": 182,
+   "tokens": 26
+  },
+  {
+   "file": "src/requests/_types.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "DataKwargs",
+   "start_line": 184,
+   "end_line": 188,
+   "tokens": 50
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "SOCKSProxyManager",
+   "start_line": 66,
+   "end_line": 67,
+   "tokens": 42
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_urllib3_request_context",
+   "start_line": 85,
+   "end_line": 119,
+   "tokens": 430
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "BaseAdapter",
+   "start_line": 122,
+   "end_line": 155,
+   "tokens": 359
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 125,
+   "end_line": 126,
+   "tokens": 28
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "send",
+   "start_line": 128,
+   "end_line": 151,
+   "tokens": 285
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "close",
+   "start_line": 153,
+   "end_line": 155,
+   "tokens": 33
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "HTTPAdapter",
+   "start_line": 158,
+   "end_line": 748,
+   "tokens": 5838
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 201,
+   "end_line": 221,
+   "tokens": 204
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__getstate__",
+   "start_line": 223,
+   "end_line": 224,
+   "tokens": 53
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__setstate__",
+   "start_line": 226,
+   "end_line": 237,
+   "tokens": 142
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "init_poolmanager",
+   "start_line": 239,
+   "end_line": 267,
+   "tokens": 248
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "proxy_manager_for",
+   "start_line": 269,
+   "end_line": 305,
+   "tokens": 366
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "cert_verify",
+   "start_line": 307,
+   "end_line": 363,
+   "tokens": 581
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "build_response",
+   "start_line": 365,
+   "end_line": 401,
+   "tokens": 365
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "build_connection_pool_key_attributes",
+   "start_line": 403,
+   "end_line": 453,
+   "tokens": 687
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_connection_with_tls_context",
+   "start_line": 455,
+   "end_line": 510,
+   "tokens": 510
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_connection",
+   "start_line": 512,
+   "end_line": 553,
+   "tokens": 455
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "close",
+   "start_line": 555,
+   "end_line": 563,
+   "tokens": 73
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "request_url",
+   "start_line": 565,
+   "end_line": 597,
+   "tokens": 321
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_headers",
+   "start_line": 599,
+   "end_line": 611,
+   "tokens": 174
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "proxy_headers",
+   "start_line": 613,
+   "end_line": 632,
+   "tokens": 209
+  },
+  {
+   "file": "src/requests/adapters.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "send",
+   "start_line": 634,
+   "end_line": 748,
+   "tokens": 1081
+  },
+  {
+   "file": "src/requests/api.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "request",
+   "start_line": 24,
+   "end_line": 71,
+   "tokens": 895
+  },
+  {
+   "file": "src/requests/api.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get",
+   "start_line": 74,
+   "end_line": 87,
+   "tokens": 175
+  },
+  {
+   "file": "src/requests/api.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "options",
+   "start_line": 90,
+   "end_line": 99,
+   "tokens": 125
+  },
+  {
+   "file": "src/requests/api.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "head",
+   "start_line": 102,
+   "end_line": 114,
+   "tokens": 180
+  },
+  {
+   "file": "src/requests/api.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "post",
+   "start_line": 117,
+   "end_line": 134,
+   "tokens": 225
+  },
+  {
+   "file": "src/requests/api.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "put",
+   "start_line": 137,
+   "end_line": 151,
+   "tokens": 206
+  },
+  {
+   "file": "src/requests/api.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "patch",
+   "start_line": 154,
+   "end_line": 168,
+   "tokens": 206
+  },
+  {
+   "file": "src/requests/api.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "delete",
+   "start_line": 171,
+   "end_line": 180,
+   "tokens": 128
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_basic_auth_str",
+   "start_line": 34,
+   "end_line": 75,
+   "tokens": 428
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "AuthBase",
+   "start_line": 78,
+   "end_line": 82,
+   "tokens": 63
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__call__",
+   "start_line": 81,
+   "end_line": 82,
+   "tokens": 43
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "HTTPBasicAuth",
+   "start_line": 85,
+   "end_line": 113,
+   "tokens": 282
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 92,
+   "end_line": 92,
+   "tokens": 30
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 94,
+   "end_line": 94,
+   "tokens": 28
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 96,
+   "end_line": 98,
+   "tokens": 43
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__eq__",
+   "start_line": 100,
+   "end_line": 106,
+   "tokens": 65
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__ne__",
+   "start_line": 108,
+   "end_line": 109,
+   "tokens": 26
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__call__",
+   "start_line": 111,
+   "end_line": 113,
+   "tokens": 53
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "HTTPProxyAuth",
+   "start_line": 116,
+   "end_line": 121,
+   "tokens": 85
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__call__",
+   "start_line": 119,
+   "end_line": 121,
+   "tokens": 55
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "HTTPDigestAuth",
+   "start_line": 124,
+   "end_line": 354,
+   "tokens": 2544
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 137,
+   "end_line": 137,
+   "tokens": 30
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 139,
+   "end_line": 139,
+   "tokens": 28
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 141,
+   "end_line": 145,
+   "tokens": 65
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "init_per_thread_state",
+   "start_line": 147,
+   "end_line": 155,
+   "tokens": 124
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "build_digest_header",
+   "start_line": 157,
+   "end_line": 266,
+   "tokens": 1275
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "md5_utf8",
+   "start_line": 176,
+   "end_line": 179,
+   "tokens": 72
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "sha_utf8",
+   "start_line": 184,
+   "end_line": 187,
+   "tokens": 71
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "sha256_utf8",
+   "start_line": 192,
+   "end_line": 195,
+   "tokens": 74
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "sha512_utf8",
+   "start_line": 200,
+   "end_line": 203,
+   "tokens": 74
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "KD",
+   "start_line": 210,
+   "end_line": 211,
+   "tokens": 39
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "handle_redirect",
+   "start_line": 268,
+   "end_line": 271,
+   "tokens": 70
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "handle_401",
+   "start_line": 273,
+   "end_line": 319,
+   "tokens": 505
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__call__",
+   "start_line": 321,
+   "end_line": 343,
+   "tokens": 276
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__eq__",
+   "start_line": 345,
+   "end_line": 351,
+   "tokens": 65
+  },
+  {
+   "file": "src/requests/auth.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__ne__",
+   "start_line": 353,
+   "end_line": 354,
+   "tokens": 26
+  },
+  {
+   "file": "src/requests/compat.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_resolve_char_detection",
+   "start_line": 36,
+   "end_line": 45,
+   "tokens": 88
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "MockRequest",
+   "start_line": 31,
+   "end_line": 111,
+   "tokens": 784
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 45,
+   "end_line": 49,
+   "tokens": 75
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_type",
+   "start_line": 51,
+   "end_line": 52,
+   "tokens": 18
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_host",
+   "start_line": 54,
+   "end_line": 55,
+   "tokens": 32
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_origin_req_host",
+   "start_line": 57,
+   "end_line": 58,
+   "tokens": 27
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_full_url",
+   "start_line": 60,
+   "end_line": 78,
+   "tokens": 172
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "is_unverifiable",
+   "start_line": 80,
+   "end_line": 81,
+   "tokens": 19
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "has_header",
+   "start_line": 83,
+   "end_line": 84,
+   "tokens": 39
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_header",
+   "start_line": 86,
+   "end_line": 87,
+   "tokens": 67
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_header",
+   "start_line": 89,
+   "end_line": 93,
+   "tokens": 76
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_unredirected_header",
+   "start_line": 95,
+   "end_line": 96,
+   "tokens": 40
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_new_headers",
+   "start_line": 98,
+   "end_line": 99,
+   "tokens": 32
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "unverifiable",
+   "start_line": 102,
+   "end_line": 103,
+   "tokens": 26
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "origin_req_host",
+   "start_line": 106,
+   "end_line": 107,
+   "tokens": 30
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "host",
+   "start_line": 110,
+   "end_line": 111,
+   "tokens": 20
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "MockResponse",
+   "start_line": 114,
+   "end_line": 132,
+   "tokens": 181
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 121,
+   "end_line": 126,
+   "tokens": 69
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "info",
+   "start_line": 128,
+   "end_line": 129,
+   "tokens": 17
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "getheaders",
+   "start_line": 131,
+   "end_line": 132,
+   "tokens": 30
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "extract_cookies_to_jar",
+   "start_line": 135,
+   "end_line": 150,
+   "tokens": 206
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_cookie_header",
+   "start_line": 153,
+   "end_line": 161,
+   "tokens": 102
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "remove_cookie_by_name",
+   "start_line": 164,
+   "end_line": 182,
+   "tokens": 188
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "CookieConflictError",
+   "start_line": 185,
+   "end_line": 188,
+   "tokens": 55
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "RequestsCookieJar",
+   "start_line": 191,
+   "end_line": 476,
+   "tokens": 2826
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get",
+   "start_line": 211,
+   "end_line": 227,
+   "tokens": 136
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "set",
+   "start_line": 229,
+   "end_line": 248,
+   "tokens": 194
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "iterkeys",
+   "start_line": 250,
+   "end_line": 257,
+   "tokens": 84
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "keys",
+   "start_line": 259,
+   "end_line": 265,
+   "tokens": 75
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "itervalues",
+   "start_line": 267,
+   "end_line": 274,
+   "tokens": 86
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "values",
+   "start_line": 276,
+   "end_line": 282,
+   "tokens": 77
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "iteritems",
+   "start_line": 284,
+   "end_line": 291,
+   "tokens": 99
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "items",
+   "start_line": 293,
+   "end_line": 300,
+   "tokens": 117
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "list_domains",
+   "start_line": 302,
+   "end_line": 308,
+   "tokens": 72
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "list_paths",
+   "start_line": 310,
+   "end_line": 316,
+   "tokens": 72
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "multiple_domains",
+   "start_line": 318,
+   "end_line": 329,
+   "tokens": 113
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_dict",
+   "start_line": 331,
+   "end_line": 346,
+   "tokens": 147
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__iter__",
+   "start_line": 348,
+   "end_line": 350,
+   "tokens": 71
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__contains__",
+   "start_line": 352,
+   "end_line": 356,
+   "tokens": 44
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__getitem__",
+   "start_line": 358,
+   "end_line": 365,
+   "tokens": 107
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__setitem__",
+   "start_line": 367,
+   "end_line": 374,
+   "tokens": 103
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__delitem__",
+   "start_line": 376,
+   "end_line": 380,
+   "tokens": 77
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "set_cookie",
+   "start_line": 382,
+   "end_line": 389,
+   "tokens": 104
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "update",
+   "start_line": 391,
+   "end_line": 399,
+   "tokens": 100
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_find",
+   "start_line": 401,
+   "end_line": 421,
+   "tokens": 209
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_find_no_duplicates",
+   "start_line": 423,
+   "end_line": 452,
+   "tokens": 300
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__getstate__",
+   "start_line": 454,
+   "end_line": 459,
+   "tokens": 79
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__setstate__",
+   "start_line": 461,
+   "end_line": 465,
+   "tokens": 91
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "copy",
+   "start_line": 467,
+   "end_line": 472,
+   "tokens": 75
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_policy",
+   "start_line": 474,
+   "end_line": 476,
+   "tokens": 36
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_copy_cookie_jar",
+   "start_line": 479,
+   "end_line": 491,
+   "tokens": 143
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "create_cookie",
+   "start_line": 494,
+   "end_line": 528,
+   "tokens": 344
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "morsel_to_cookie",
+   "start_line": 531,
+   "end_line": 557,
+   "tokens": 330
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "cookiejar_from_dict",
+   "start_line": 564,
+   "end_line": 568,
+   "tokens": 55
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "cookiejar_from_dict",
+   "start_line": 572,
+   "end_line": 576,
+   "tokens": 55
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "cookiejar_from_dict",
+   "start_line": 579,
+   "end_line": 601,
+   "tokens": 226
+  },
+  {
+   "file": "src/requests/cookies.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "merge_cookies",
+   "start_line": 604,
+   "end_line": 625,
+   "tokens": 226
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "RequestException",
+   "start_line": 20,
+   "end_line": 35,
+   "tokens": 182
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 28,
+   "end_line": 35,
+   "tokens": 140
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "InvalidJSONError",
+   "start_line": 38,
+   "end_line": 39,
+   "tokens": 26
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "JSONDecodeError",
+   "start_line": 42,
+   "end_line": 63,
+   "tokens": 317
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 45,
+   "end_line": 53,
+   "tokens": 147
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__reduce__",
+   "start_line": 55,
+   "end_line": 63,
+   "tokens": 131
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "HTTPError",
+   "start_line": 66,
+   "end_line": 67,
+   "tokens": 23
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "ConnectionError",
+   "start_line": 70,
+   "end_line": 71,
+   "tokens": 23
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "ProxyError",
+   "start_line": 74,
+   "end_line": 75,
+   "tokens": 23
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "SSLError",
+   "start_line": 78,
+   "end_line": 79,
+   "tokens": 24
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "Timeout",
+   "start_line": 82,
+   "end_line": 88,
+   "tokens": 59
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "ConnectTimeout",
+   "start_line": 91,
+   "end_line": 95,
+   "tokens": 45
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "ReadTimeout",
+   "start_line": 98,
+   "end_line": 99,
+   "tokens": 31
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "URLRequired",
+   "start_line": 102,
+   "end_line": 103,
+   "tokens": 31
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "TooManyRedirects",
+   "start_line": 106,
+   "end_line": 107,
+   "tokens": 27
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "MissingSchema",
+   "start_line": 110,
+   "end_line": 111,
+   "tokens": 38
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "InvalidSchema",
+   "start_line": 114,
+   "end_line": 115,
+   "tokens": 36
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "InvalidURL",
+   "start_line": 118,
+   "end_line": 119,
+   "tokens": 30
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "InvalidHeader",
+   "start_line": 122,
+   "end_line": 123,
+   "tokens": 30
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "InvalidProxyURL",
+   "start_line": 126,
+   "end_line": 127,
+   "tokens": 28
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "ChunkedEncodingError",
+   "start_line": 130,
+   "end_line": 131,
+   "tokens": 33
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "ContentDecodingError",
+   "start_line": 134,
+   "end_line": 135,
+   "tokens": 34
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "StreamConsumedError",
+   "start_line": 138,
+   "end_line": 139,
+   "tokens": 33
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "RetryError",
+   "start_line": 142,
+   "end_line": 143,
+   "tokens": 24
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "UnrewindableBodyError",
+   "start_line": 146,
+   "end_line": 147,
+   "tokens": 34
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "RequestsWarning",
+   "start_line": 153,
+   "end_line": 154,
+   "tokens": 21
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "FileModeWarning",
+   "start_line": 157,
+   "end_line": 158,
+   "tokens": 41
+  },
+  {
+   "file": "src/requests/exceptions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "RequestsDependencyWarning",
+   "start_line": 161,
+   "end_line": 162,
+   "tokens": 34
+  },
+  {
+   "file": "src/requests/help.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_implementation",
+   "start_line": 35,
+   "end_line": 64,
+   "tokens": 385
+  },
+  {
+   "file": "src/requests/help.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "info",
+   "start_line": 67,
+   "end_line": 123,
+   "tokens": 591
+  },
+  {
+   "file": "src/requests/help.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "main",
+   "start_line": 126,
+   "end_line": 128,
+   "tokens": 47
+  },
+  {
+   "file": "src/requests/hooks.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "default_hooks",
+   "start_line": 25,
+   "end_line": 26,
+   "tokens": 37
+  },
+  {
+   "file": "src/requests/hooks.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "dispatch_hook",
+   "start_line": 32,
+   "end_line": 48,
+   "tokens": 174
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "RequestEncodingMixin",
+   "start_line": 108,
+   "end_line": 251,
+   "tokens": 1253
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "path_url",
+   "start_line": 112,
+   "end_line": 130,
+   "tokens": 115
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_encode_params",
+   "start_line": 142,
+   "end_line": 144,
+   "tokens": 44
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_encode_params",
+   "start_line": 148,
+   "end_line": 148,
+   "tokens": 28
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_encode_params",
+   "start_line": 151,
+   "end_line": 180,
+   "tokens": 322
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_encode_files",
+   "start_line": 183,
+   "end_line": 251,
+   "tokens": 653
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "RequestHooksMixin",
+   "start_line": 254,
+   "end_line": 281,
+   "tokens": 250
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "register_hook",
+   "start_line": 257,
+   "end_line": 270,
+   "tokens": 151
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "deregister_hook",
+   "start_line": 272,
+   "end_line": 281,
+   "tokens": 76
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "Request",
+   "start_line": 284,
+   "end_line": 375,
+   "tokens": 898
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 323,
+   "end_line": 355,
+   "tokens": 306
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__repr__",
+   "start_line": 357,
+   "end_line": 358,
+   "tokens": 31
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "prepare",
+   "start_line": 360,
+   "end_line": 375,
+   "tokens": 125
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "PreparedRequest",
+   "start_line": 378,
+   "end_line": 729,
+   "tokens": 3367
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 407,
+   "end_line": 422,
+   "tokens": 158
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "prepare",
+   "start_line": 424,
+   "end_line": 451,
+   "tokens": 297
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__repr__",
+   "start_line": 453,
+   "end_line": 454,
+   "tokens": 33
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "copy",
+   "start_line": 456,
+   "end_line": 465,
+   "tokens": 112
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "prepare_method",
+   "start_line": 467,
+   "end_line": 471,
+   "tokens": 63
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_get_idna_encoded_host",
+   "start_line": 474,
+   "end_line": 481,
+   "tokens": 70
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "prepare_url",
+   "start_line": 483,
+   "end_line": 563,
+   "tokens": 742
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "prepare_headers",
+   "start_line": 565,
+   "end_line": 574,
+   "tokens": 106
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "prepare_body",
+   "start_line": 576,
+   "end_line": 652,
+   "tokens": 722
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "prepare_content_length",
+   "start_line": 654,
+   "end_line": 668,
+   "tokens": 181
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "prepare_auth",
+   "start_line": 670,
+   "end_line": 697,
+   "tokens": 323
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "prepare_cookies",
+   "start_line": 699,
+   "end_line": 720,
+   "tokens": 234
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "prepare_hooks",
+   "start_line": 722,
+   "end_line": 729,
+   "tokens": 97
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "Response",
+   "start_line": 732,
+   "end_line": 1184,
+   "tokens": 4035
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 765,
+   "end_line": 810,
+   "tokens": 480
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__exit__",
+   "start_line": 815,
+   "end_line": 816,
+   "tokens": 26
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__getstate__",
+   "start_line": 818,
+   "end_line": 824,
+   "tokens": 84
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__setstate__",
+   "start_line": 826,
+   "end_line": 832,
+   "tokens": 84
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__repr__",
+   "start_line": 834,
+   "end_line": 835,
+   "tokens": 33
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__bool__",
+   "start_line": 837,
+   "end_line": 845,
+   "tokens": 111
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__nonzero__",
+   "start_line": 847,
+   "end_line": 855,
+   "tokens": 112
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__iter__",
+   "start_line": 857,
+   "end_line": 859,
+   "tokens": 49
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "ok",
+   "start_line": 862,
+   "end_line": 874,
+   "tokens": 125
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "is_redirect",
+   "start_line": 877,
+   "end_line": 881,
+   "tokens": 80
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "is_permanent_redirect",
+   "start_line": 884,
+   "end_line": 889,
+   "tokens": 70
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "next",
+   "start_line": 892,
+   "end_line": 894,
+   "tokens": 47
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "apparent_encoding",
+   "start_line": 897,
+   "end_line": 904,
+   "tokens": 99
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "iter_content",
+   "start_line": 907,
+   "end_line": 909,
+   "tokens": 44
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "iter_content",
+   "start_line": 911,
+   "end_line": 913,
+   "tokens": 47
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "iter_content",
+   "start_line": 914,
+   "end_line": 977,
+   "tokens": 536
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "generate",
+   "start_line": 935,
+   "end_line": 956,
+   "tokens": 165
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "iter_lines",
+   "start_line": 980,
+   "end_line": 985,
+   "tokens": 58
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "iter_lines",
+   "start_line": 987,
+   "end_line": 993,
+   "tokens": 64
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "iter_lines",
+   "start_line": 994,
+   "end_line": 1032,
+   "tokens": 300
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "content",
+   "start_line": 1035,
+   "end_line": 1051,
+   "tokens": 165
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "text",
+   "start_line": 1054,
+   "end_line": 1089,
+   "tokens": 273
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "json",
+   "start_line": 1091,
+   "end_line": 1124,
+   "tokens": 428
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "links",
+   "start_line": 1127,
+   "end_line": 1142,
+   "tokens": 139
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "raise_for_status",
+   "start_line": 1144,
+   "end_line": 1171,
+   "tokens": 284
+  },
+  {
+   "file": "src/requests/models.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "close",
+   "start_line": 1173,
+   "end_line": 1184,
+   "tokens": 111
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "merge_setting",
+   "start_line": 76,
+   "end_line": 105,
+   "tokens": 284
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "merge_hooks",
+   "start_line": 108,
+   "end_line": 124,
+   "tokens": 157
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "SessionRedirectMixin",
+   "start_line": 127,
+   "end_line": 392,
+   "tokens": 2637
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "send",
+   "start_line": 132,
+   "end_line": 132,
+   "tokens": 28
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_redirect_target",
+   "start_line": 134,
+   "end_line": 152,
+   "tokens": 266
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "should_strip_auth",
+   "start_line": 154,
+   "end_line": 184,
+   "tokens": 328
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "resolve_redirects",
+   "start_line": 186,
+   "end_line": 307,
+   "tokens": 1197
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "rebuild_auth",
+   "start_line": 309,
+   "end_line": 332,
+   "tokens": 246
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "rebuild_proxies",
+   "start_line": 334,
+   "end_line": 368,
+   "tokens": 335
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "rebuild_method",
+   "start_line": 370,
+   "end_line": 392,
+   "tokens": 220
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "Session",
+   "start_line": 395,
+   "end_line": 905,
+   "tokens": 5050
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 442,
+   "end_line": 503,
+   "tokens": 679
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__exit__",
+   "start_line": 508,
+   "end_line": 509,
+   "tokens": 26
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "prepare_request",
+   "start_line": 511,
+   "end_line": 555,
+   "tokens": 399
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "request",
+   "start_line": 557,
+   "end_line": 653,
+   "tokens": 1040
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get",
+   "start_line": 655,
+   "end_line": 671,
+   "tokens": 195
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "options",
+   "start_line": 673,
+   "end_line": 682,
+   "tokens": 144
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "head",
+   "start_line": 684,
+   "end_line": 693,
+   "tokens": 144
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "post",
+   "start_line": 695,
+   "end_line": 712,
+   "tokens": 219
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "put",
+   "start_line": 714,
+   "end_line": 726,
+   "tokens": 175
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "patch",
+   "start_line": 728,
+   "end_line": 740,
+   "tokens": 175
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "delete",
+   "start_line": 742,
+   "end_line": 750,
+   "tokens": 128
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "send",
+   "start_line": 752,
+   "end_line": 829,
+   "tokens": 677
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "merge_environment_settings",
+   "start_line": 831,
+   "end_line": 868,
+   "tokens": 367
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_adapter",
+   "start_line": 870,
+   "end_line": 881,
+   "tokens": 118
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "close",
+   "start_line": 883,
+   "end_line": 886,
+   "tokens": 43
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "mount",
+   "start_line": 888,
+   "end_line": 897,
+   "tokens": 112
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__getstate__",
+   "start_line": 899,
+   "end_line": 901,
+   "tokens": 56
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__setstate__",
+   "start_line": 903,
+   "end_line": 905,
+   "tokens": 50
+  },
+  {
+   "file": "src/requests/sessions.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "session",
+   "start_line": 908,
+   "end_line": 920,
+   "tokens": 101
+  },
+  {
+   "file": "src/requests/status_codes.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_init",
+   "start_line": 109,
+   "end_line": 125,
+   "tokens": 179
+  },
+  {
+   "file": "src/requests/status_codes.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "doc",
+   "start_line": 116,
+   "end_line": 118,
+   "tokens": 56
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "CaseInsensitiveDict",
+   "start_line": 20,
+   "end_line": 93,
+   "tokens": 853
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 49,
+   "end_line": 57,
+   "tokens": 86
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__setitem__",
+   "start_line": 59,
+   "end_line": 62,
+   "tokens": 64
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__getitem__",
+   "start_line": 64,
+   "end_line": 65,
+   "tokens": 38
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__delitem__",
+   "start_line": 67,
+   "end_line": 68,
+   "tokens": 34
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__iter__",
+   "start_line": 70,
+   "end_line": 71,
+   "tokens": 43
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__len__",
+   "start_line": 73,
+   "end_line": 74,
+   "tokens": 23
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "lower_items",
+   "start_line": 76,
+   "end_line": 78,
+   "tokens": 77
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__eq__",
+   "start_line": 80,
+   "end_line": 86,
+   "tokens": 108
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "copy",
+   "start_line": 89,
+   "end_line": 90,
+   "tokens": 35
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__repr__",
+   "start_line": 92,
+   "end_line": 93,
+   "tokens": 31
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "LookupDict",
+   "start_line": 96,
+   "end_line": 130,
+   "tokens": 369
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 101,
+   "end_line": 103,
+   "tokens": 39
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__repr__",
+   "start_line": 105,
+   "end_line": 106,
+   "tokens": 32
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__getattr__",
+   "start_line": 108,
+   "end_line": 116,
+   "tokens": 106
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__getitem__",
+   "start_line": 118,
+   "end_line": 121,
+   "tokens": 62
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get",
+   "start_line": 124,
+   "end_line": 124,
+   "tokens": 28
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get",
+   "start_line": 127,
+   "end_line": 127,
+   "tokens": 31
+  },
+  {
+   "file": "src/requests/structures.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get",
+   "start_line": 129,
+   "end_line": 130,
+   "tokens": 47
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "proxy_bypass_registry",
+   "start_line": 99,
+   "end_line": 135,
+   "tokens": 376
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "proxy_bypass",
+   "start_line": 137,
+   "end_line": 146,
+   "tokens": 81
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "dict_to_sequence",
+   "start_line": 149,
+   "end_line": 157,
+   "tokens": 87
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "super_len",
+   "start_line": 160,
+   "end_line": 228,
+   "tokens": 607
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_netrc_auth",
+   "start_line": 231,
+   "end_line": 280,
+   "tokens": 409
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "guess_filename",
+   "start_line": 283,
+   "end_line": 287,
+   "tokens": 121
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "extract_zipped_paths",
+   "start_line": 290,
+   "end_line": 325,
+   "tokens": 366
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "atomic_open",
+   "start_line": 329,
+   "end_line": 338,
+   "tokens": 134
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "from_key_val_list",
+   "start_line": 341,
+   "end_line": 367,
+   "tokens": 265
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_key_val_list",
+   "start_line": 373,
+   "end_line": 375,
+   "tokens": 64
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "to_key_val_list",
+   "start_line": 376,
+   "end_line": 404,
+   "tokens": 292
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "parse_list_header",
+   "start_line": 408,
+   "end_line": 436,
+   "tokens": 288
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "parse_dict_header",
+   "start_line": 440,
+   "end_line": 471,
+   "tokens": 344
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "unquote_header_value",
+   "start_line": 475,
+   "end_line": 497,
+   "tokens": 317
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "dict_from_cookiejar",
+   "start_line": 500,
+   "end_line": 508,
+   "tokens": 92
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "add_dict_to_cookiejar",
+   "start_line": 511,
+   "end_line": 519,
+   "tokens": 112
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_encodings_from_content",
+   "start_line": 522,
+   "end_line": 544,
+   "tokens": 284
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_parse_content_type_header",
+   "start_line": 547,
+   "end_line": 566,
+   "tokens": 235
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_encoding_from_headers",
+   "start_line": 569,
+   "end_line": 591,
+   "tokens": 212
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "stream_decode_response_unicode",
+   "start_line": 594,
+   "end_line": 610,
+   "tokens": 136
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "iter_slices",
+   "start_line": 614,
+   "end_line": 616,
+   "tokens": 34
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "iter_slices",
+   "start_line": 618,
+   "end_line": 620,
+   "tokens": 36
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "iter_slices",
+   "start_line": 621,
+   "end_line": 630,
+   "tokens": 106
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_unicode_from_response",
+   "start_line": 633,
+   "end_line": 671,
+   "tokens": 265
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "unquote_unreserved",
+   "start_line": 680,
+   "end_line": 701,
+   "tokens": 225
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "requote_uri",
+   "start_line": 704,
+   "end_line": 723,
+   "tokens": 254
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "address_in_network",
+   "start_line": 726,
+   "end_line": 738,
+   "tokens": 236
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "dotted_netmask",
+   "start_line": 741,
+   "end_line": 749,
+   "tokens": 105
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "is_ipv4_address",
+   "start_line": 752,
+   "end_line": 760,
+   "tokens": 58
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "is_valid_cidr",
+   "start_line": 763,
+   "end_line": 784,
+   "tokens": 138
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "set_environ",
+   "start_line": 788,
+   "end_line": 807,
+   "tokens": 187
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "should_bypass_proxies",
+   "start_line": 810,
+   "end_line": 870,
+   "tokens": 560
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_proxy",
+   "start_line": 819,
+   "end_line": 820,
+   "tokens": 45
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_environ_proxies",
+   "start_line": 873,
+   "end_line": 882,
+   "tokens": 97
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "select_proxy",
+   "start_line": 885,
+   "end_line": 908,
+   "tokens": 224
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "resolve_proxies",
+   "start_line": 911,
+   "end_line": 939,
+   "tokens": 330
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "default_user_agent",
+   "start_line": 942,
+   "end_line": 948,
+   "tokens": 61
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "default_headers",
+   "start_line": 951,
+   "end_line": 962,
+   "tokens": 96
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "parse_header_links",
+   "start_line": 965,
+   "end_line": 999,
+   "tokens": 307
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "guess_json_utf",
+   "start_line": 1008,
+   "end_line": 1037,
+   "tokens": 381
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "prepend_scheme_if_needed",
+   "start_line": 1040,
+   "end_line": 1067,
+   "tokens": 306
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "get_auth_from_url",
+   "start_line": 1070,
+   "end_line": 1084,
+   "tokens": 152
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "check_header_validity",
+   "start_line": 1087,
+   "end_line": 1095,
+   "tokens": 105
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_validate_header_part",
+   "start_line": 1098,
+   "end_line": 1119,
+   "tokens": 259
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "urldefragauth",
+   "start_line": 1122,
+   "end_line": 1136,
+   "tokens": 146
+  },
+  {
+   "file": "src/requests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "rewind_body",
+   "start_line": 1139,
+   "end_line": 1155,
+   "tokens": 164
+  },
+  {
+   "file": "tests/compat.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "u",
+   "start_line": 14,
+   "end_line": 23,
+   "tokens": 61
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "consume_socket_content",
+   "start_line": 7,
+   "end_line": 22,
+   "tokens": 93
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "Server",
+   "start_line": 25,
+   "end_line": 135,
+   "tokens": 883
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 30,
+   "end_line": 49,
+   "tokens": 143
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "text_response_server",
+   "start_line": 52,
+   "end_line": 59,
+   "tokens": 96
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "text_response_handler",
+   "start_line": 53,
+   "end_line": 57,
+   "tokens": 53
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "basic_response_server",
+   "start_line": 62,
+   "end_line": 65,
+   "tokens": 65
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "run",
+   "start_line": 67,
+   "end_line": 80,
+   "tokens": 143
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_create_socket_and_bind",
+   "start_line": 82,
+   "end_line": 86,
+   "tokens": 43
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_close_server_sock_ignore_errors",
+   "start_line": 88,
+   "end_line": 92,
+   "tokens": 34
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_handle_requests",
+   "start_line": 94,
+   "end_line": 103,
+   "tokens": 68
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_accept_connection",
+   "start_line": 105,
+   "end_line": 115,
+   "tokens": 72
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__enter__",
+   "start_line": 117,
+   "end_line": 121,
+   "tokens": 63
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__exit__",
+   "start_line": 123,
+   "end_line": 135,
+   "tokens": 135
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "class_definition",
+   "name": "TLSServer",
+   "start_line": 138,
+   "end_line": 176,
+   "tokens": 364
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "__init__",
+   "start_line": 139,
+   "end_line": 169,
+   "tokens": 293
+  },
+  {
+   "file": "tests/testserver/server.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "_create_socket_and_bind",
+   "start_line": 171,
+   "end_line": 176,
+   "tokens": 64
+  },
+  {
+   "file": "tests/utils.py",
+   "language": "python",
+   "node_type": "function_definition",
+   "name": "override_environ",
+   "start_line": 6,
+   "end_line": 17,
+   "tokens": 97
+  }
+ ]
+}

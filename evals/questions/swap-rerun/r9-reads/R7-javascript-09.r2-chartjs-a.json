@@ -1,0 +1,28 @@
+{
+ "id": "R7-javascript-09",
+ "reader": "r2-chartjs-a",
+ "packet": {
+  "stem": "Why are the scale ids _index_ and _value_ instead of x and y in the default scale options for bar and line charts?",
+  "repo": "chartjs",
+  "pin": "56682e54a082bc7a83d4e3c04f779ef0e0021a4f",
+  "candidates": [
+   "src/controllers/controller.bar.js:286-286",
+   "src/core/core.config.js:21-23",
+   "src/core/core.config.js:11-19"
+  ]
+ },
+ "answers": {
+  "src/controllers/controller.bar.js:286-286": false,
+  "src/core/core.config.js:21-23": true,
+  "src/core/core.config.js:11-19": true
+ },
+ "extra": [
+  "src/core/core.config.js:93-103"
+ ],
+ "category": "one",
+ "opened": [
+  "src/core/core.config.js",
+  "src/controllers/controller.bar.js",
+  "src/controllers/controller.line.js"
+ ]
+}

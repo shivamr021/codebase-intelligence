@@ -1,0 +1,16 @@
+Resolved 51 packages in 677ms
+Downloading transformers (11.4MiB)
+Downloading tokenizers (3.1MiB)
+ Downloaded tokenizers
+ Downloaded transformers
+Prepared 4 packages in 1.50s
+Uninstalled 4 packages in 60ms
+Installed 4 packages in 96ms
+ - huggingface-hub==1.33.0
+ + huggingface-hub==0.36.2
+ - sentence-transformers==6.3.0
+ + sentence-transformers==5.7.0
+ - tokenizers==0.23.3
+ + tokenizers==0.22.2
+ - transformers==5.23.0
+ + transformers==4.57.6

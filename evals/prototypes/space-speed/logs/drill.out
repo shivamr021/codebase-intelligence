@@ -1,0 +1,6 @@
+./run_step.sh: line 33: 3660510 Killed                     "${scope[@]}" -p AllowedCPUs=8-15,24-31 taskset -c 8-15,24-31 "$@" >> "$log" 2>&1
+killed 3660510 after: PROGRESS done=5 total=50 ts=1795259211
+A 50 B 50 same keys True max abs diff 0.0
+DRILL PASS
+3:cache: skipped torn last line 7 of ../shared/data/runs/20261121-163637-p4-lab-trial-lab2-speed-drill/B.jsonl
+4:cache ../shared/data/runs/20261121-163637-p4-lab-trial-lab2-speed-drill/B.jsonl: 5 cached, 45 to score of 50

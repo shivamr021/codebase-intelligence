@@ -1,0 +1,6 @@
+# 2026-11-21T16:34:06+05:30 evidence: systemd-run --user AllowedCPUs is not applied (no cpuset controller in the user manager)
+user@1000.service cgroup.controllers: cpu memory pids
+user@1000.service cgroup.subtree_control: cpu memory pids
+systemd-run --user --scope -p AllowedCPUs=0,16 -> Cpus_allowed_list:	0-31
+same + taskset -c 0,16 -> Cpus_allowed_list:	0,16
+smoke manifest cpus_allowed (AllowedCPUs=0-7 asked): 0-31

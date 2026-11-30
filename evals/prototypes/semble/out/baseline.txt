@@ -1,0 +1,5 @@
+github   6d strict span-hit@5 28/40 (saved 28) OK | 6d shared-line hit@5 28/40 | 6-base shared-line hit@5 24/40
+heldout  6d strict span-hit@5 23/40 (saved 23) OK | 6d shared-line hit@5 23/40 | 6-base shared-line hit@5 19/40
+dev      6d strict span-hit@5 99/120 (saved 99) OK | 6d shared-line hit@5 99/120 | 6-base shared-line hit@5 88/120
+BASELINE OK
+exit=0

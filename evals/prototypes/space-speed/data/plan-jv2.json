@@ -1,0 +1,1 @@
+[{"model": "jina", "variant": "V0", "kind": "v0"}, {"model": "jina", "variant": "V2", "kind": "full", "run1": "../shared/data/runs/20261121-163449-p4-lab2-speed-jina-V2/scores-run1-dev.jsonl", "run2": "../shared/data/runs/20261121-163449-p4-lab2-speed-jina-V2/scores-run2-dev500.jsonl"}]

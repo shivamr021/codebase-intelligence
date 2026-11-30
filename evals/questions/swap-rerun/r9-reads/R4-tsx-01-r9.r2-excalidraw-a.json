@@ -1,0 +1,22 @@
+{
+ "id": "R4-tsx-01-r9",
+ "reader": "r2-excalidraw-a",
+ "packet": {
+  "stem": "What image export scale does a new editor pick by default, and how does the screen's pixel ratio affect it?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/appState.ts:24-28"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/appState.ts:24-28": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/excalidraw/appState.ts",
+  "packages/excalidraw/actions/actionExport.tsx",
+  "packages/excalidraw/components/ImageExportDialog.tsx"
+ ]
+}

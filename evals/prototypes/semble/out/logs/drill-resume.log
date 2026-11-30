@@ -1,0 +1,25 @@
+START mode=trial fp12=bcdb253d9b33 out=/home/anshu0312/personal/ai-feature-lab/p4-chunking/semble/out/drill-copy.jsonl
+TORN-LAST-LINE dropped line 3 (15 bytes)
+RESUME already=1
+PROGRESS phase=load ts=1795419726
+PROGRESS done=1 total=20 ts=1795419727
+PROGRESS done=2 total=20 ts=1795419727
+PROGRESS done=3 total=20 ts=1795419727
+PROGRESS done=4 total=20 ts=1795419727
+PROGRESS done=5 total=20 ts=1795419727
+PROGRESS done=6 total=20 ts=1795419727
+PROGRESS done=7 total=20 ts=1795419727
+PROGRESS done=8 total=20 ts=1795419727
+PROGRESS done=9 total=20 ts=1795419727
+PROGRESS done=10 total=20 ts=1795419727
+PROGRESS done=11 total=20 ts=1795419727
+PROGRESS done=12 total=20 ts=1795419727
+PROGRESS done=13 total=20 ts=1795419727
+PROGRESS done=14 total=20 ts=1795419727
+PROGRESS done=15 total=20 ts=1795419727
+PROGRESS done=16 total=20 ts=1795419727
+PROGRESS done=17 total=20 ts=1795419727
+PROGRESS done=18 total=20 ts=1795419727
+PROGRESS done=19 total=20 ts=1795419727
+PROGRESS done=20 total=20 ts=1795419727
+END peak_rss_mb=169.3 network_calls=0 []

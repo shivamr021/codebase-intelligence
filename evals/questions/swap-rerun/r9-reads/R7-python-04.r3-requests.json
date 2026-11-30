@@ -1,0 +1,25 @@
+{
+ "id": "R7-python-04",
+ "reader": "r3-requests",
+ "packet": {
+  "stem": "I don't want my applications to read `.netrc` files. Where does requests decide to read .netrc, and is the undocumented `trust_env=False` the only thing that turns it off?",
+  "repo": "requests",
+  "pin": "3c7baaa05ab4",
+  "candidates": [
+   "src/requests/sessions.py:535-538",
+   "src/requests/sessions.py:330-330"
+  ]
+ },
+ "answers": {
+  "src/requests/sessions.py:535-538": true,
+  "src/requests/sessions.py:330-330": true
+ },
+ "extra": [
+  "src/requests/utils.py:231-257"
+ ],
+ "category": "several",
+ "opened": [
+  "src/requests/sessions.py",
+  "src/requests/utils.py"
+ ]
+}

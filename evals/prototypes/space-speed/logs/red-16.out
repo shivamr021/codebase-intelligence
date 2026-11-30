@@ -1,0 +1,13 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_middle_v2_onnx_scorer_on_a_real_session _________________
+
+    def test_middle_v2_onnx_scorer_on_a_real_session():
+>       from variants import OnnxPairScorer
+E       ImportError: cannot import name 'OnnxPairScorer' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+
+test_speed.py:262: ImportError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_middle_v2_onnx_scorer_on_a_real_session - ImportEr...
+1 failed, 27 deselected in 0.03s
+exit 1

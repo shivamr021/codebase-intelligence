@@ -1,0 +1,23 @@
+{
+ "id": "R4-javascript-19",
+ "reader": "r2-chartjs-a",
+ "packet": {
+  "stem": "How does a new chart pick the platform it renders on when none is configured?",
+  "repo": "chartjs",
+  "pin": "56682e54a082bc7a83d4e3c04f779ef0e0021a4f",
+  "candidates": [
+   "src/platform/index.js:6-11",
+   "src/core/core.controller.js:136-137"
+  ]
+ },
+ "answers": {
+  "src/platform/index.js:6-11": true,
+  "src/core/core.controller.js:136-137": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "src/platform/index.js",
+  "src/core/core.controller.js"
+ ]
+}

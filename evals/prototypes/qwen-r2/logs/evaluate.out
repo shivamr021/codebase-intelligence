@@ -1,0 +1,4 @@
+run 1: written shared/data/runs/20261121-115325-p4-lab2-qwen-6d-g; network_calls 0; run2 None; dev 100/120
+exit 0
+run 2: written shared/data/runs/20261121-115325-p4-lab2-qwen-6d-g; network_calls 0; run2 {'max_abs_diff': 0.06177288293838501, 'match': False, 'pairs': 500, 'tol': 0.0001, 'file': 'shared/data/runs/20261121-115325-p4-lab2-qwen-6d-g/scores-qwen-G-run2-ce47246cd3ac.jsonl'}; dev 100/120
+exit 0

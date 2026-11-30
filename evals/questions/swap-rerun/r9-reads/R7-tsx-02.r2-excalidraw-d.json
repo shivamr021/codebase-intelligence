@@ -1,0 +1,25 @@
+{
+ "id": "R7-tsx-02",
+ "reader": "r2-excalidraw-d",
+ "packet": {
+  "stem": "When saving as png I get error: canvas toobig. My excalidraw file is about 20M. Where is this error thrown?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/components/ImageExportDialog.tsx:155-162",
+   "packages/excalidraw/data/blob.ts:247-252"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/components/ImageExportDialog.tsx:155-162": true,
+  "packages/excalidraw/data/blob.ts:247-252": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "packages/excalidraw/components/ImageExportDialog.tsx",
+  "packages/excalidraw/data/blob.ts",
+  "packages/excalidraw/data/index.ts",
+  "packages/excalidraw/errors.ts"
+ ]
+}

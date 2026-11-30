@@ -1,0 +1,65 @@
+{
+ "arms": {
+  "F2": {
+   "queries_dev": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r5.json"
+   },
+   "queries_heldout": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r6-heldout.json"
+   },
+   "queries_github": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r7-github.json"
+   },
+   "pools": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/gte-f2/data/f2-pools.json"
+   },
+   "reranker_inputs": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/gte-f2/data/all-pairs.jsonl"
+   },
+   "scorer": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/retrieval.py"
+   },
+   "resort": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/rerank.py"
+   },
+   "cut": {
+    "text": "strict span-hit@5 over the 50"
+   },
+   "reranker": {
+    "text": "jinaai/jina-reranker-v2-base-multilingual onnx 0ef3f7978f7b...6012, fastembed 0.9.1, max 1024, logit"
+   }
+  },
+  "gte-F2": {
+   "queries_dev": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r5.json"
+   },
+   "queries_heldout": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r6-heldout.json"
+   },
+   "queries_github": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r7-github.json"
+   },
+   "pools": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/gte-f2/data/f2-pools.json"
+   },
+   "reranker_inputs": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/gte-f2/data/all-pairs.jsonl"
+   },
+   "scorer": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/retrieval.py"
+   },
+   "resort": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/rerank.py"
+   },
+   "cut": {
+    "text": "strict span-hit@5 over the 50"
+   },
+   "reranker": {
+    "text": "Alibaba-NLP/gte-reranker-modernbert-base f7481e60 safetensors 13c533d9..., transformers fp32, max 8192, raw logit"
+   }
+  }
+ },
+ "allowed_diff": [
+  "reranker"
+ ]
+}

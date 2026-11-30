@@ -1,0 +1,26 @@
+{
+ "files": {
+  "queries-r9-dev.json": "8785329ab52b048871c29555ddb8fe2bc0448f804382c4aa0203f61ae5678eb9",
+  "queries-r9-heldout.json": "5b4500aaa5fb755c433a8e2e1c582ec05e6ea1200f4becadbc0a43cee092d88c",
+  "queries-r9-github.json": "43c57f9de51cb1a7b803ed10ac50661fa38d52ace78306274bd79504c4ef2a7c",
+  "questions-removed-r9.json": "0ed370c7cce039d165dcef7bc667420d0b939d339c266067c528f3ab6057b772"
+ },
+ "widened": [
+  "R4-javascript-04",
+  "R4-tsx-14"
+ ],
+ "repairs_sha256": "8903b43e4e02c75583d9f80b955e417355471920f6ab5ba56c4ad51724666961",
+ "old": {
+  "queries-r5.json": "c7f29ed7516489f3d3ad90117903980a2e87fb5cd18306ea674224a58c1d0eb5",
+  "queries-r6-heldout.json": "7a5aee2ba2132b673017fa9c3c593950878224b58cb30c5d354718800962b5eb",
+  "queries-r7-github.json": "b85237298afcc0f82c23081699ea86240a63b03df7ac5b742d33321291d095e4"
+ },
+ "index_sha256": "5d3c39be88ec812da856a821fdb7244f047e11dc58f6f93c90a56f9a21a2da23",
+ "units": {
+  "chartjs": "3d710be64d088f65f25886988ae76eb8ad1e20d96a579ae4bf26e791d387f5f1",
+  "excalidraw": "47d967921bbe0be48c946fc0bb935cbaf3390b8f5f149de8b470f49a696a23e7",
+  "flask": "6b21dedb7ee6eec04a9d962b911109af01a7f2df5412394e275648082747acd7",
+  "requests": "730bbc76f961979e88f42a6f73fe4647ea2792ce993eee74812d20207c609bbf",
+  "zod": "37ac169177f82068e17b2a10feaa44ea441627e3532f882f50a7a3aef5378240"
+ }
+}

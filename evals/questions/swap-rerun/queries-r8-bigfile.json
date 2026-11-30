@@ -1,0 +1,178 @@
+{
+  "about": "P4 round 8 big-file questions: 14 questions, each rewritten from one saved real GitHub issue (fetched 2026-11-20) whose answer is in a pinned source file over 50,000 bytes; spans read at the pins; written without running any search or scoring.",
+  "pins": {
+    "flask": "49943b5a94413a530761350f04e896f76e8d620e",
+    "zod": "e32e08836e451e26f53f5ff6efe4fb92b07a47ad",
+    "excalidraw": "894589f39979ef567c46962f32f4cf6ab8b1f926"
+  },
+  "queries": [
+    {
+      "id": "R8-python-01",
+      "repo": "flask",
+      "language": "python",
+      "url": "https://github.com/pallets/flask/issues/5380",
+      "question": "When a user forgets to return the response in an after_request hook, why is the message a particularly unhelpful TypeError: 'NoneType' object is not callable, which does not point to the involvement of the hook?",
+      "file": "src/flask/app.py",
+      "start_line": 1458,
+      "end_line": 1464,
+      "quote": "        for func in ctx._after_request_functions:",
+      "why": "each after_request hook's return value replaces the response without being checked"
+    },
+    {
+      "id": "R8-typescript-01",
+      "repo": "zod",
+      "language": "typescript",
+      "url": "https://github.com/colinhacks/zod/issues/6545",
+      "question": "In a discriminatedUnion with wrapped discriminators like .default() or .optional(), two or more wrapped members claim undefined and collide in the union's discriminator map. When does building the map throw Duplicate discriminator value, and are collided discriminator values treated as ambiguous?",
+      "file": "packages/zod/src/v4/core/schemas.ts",
+      "start_line": 2704,
+      "end_line": 2712,
+      "quote": "    for (const value of values) {",
+      "why": "the map throws on a repeated value except undefined, which it marks as ambiguous"
+    },
+    {
+      "id": "R8-typescript-02",
+      "repo": "zod",
+      "language": "typescript",
+      "url": "https://github.com/colinhacks/zod/issues/5670",
+      "question": "With an invalid discriminator in Zod 4 I get an invalid_union code with no sub-errors. Where would the error get a list of possible options like Zod 3, so we can tell users what they should be doing?",
+      "file": "packages/zod/src/v4/core/schemas.ts",
+      "start_line": 2790,
+      "end_line": 2800,
+      "quote": "      // no matching discriminator",
+      "why": "the no-match issue takes its options from the discriminator map's unambiguous keys"
+    },
+    {
+      "id": "R8-typescript-03",
+      "repo": "zod",
+      "language": "typescript",
+      "url": "https://github.com/colinhacks/zod/issues/5957",
+      "question": "z.coerce.boolean() now errors on parsing undefined: why does test.parse({}) on z.object( { foo: z.coerce.boolean() } ) give ZodError \"Invalid input: expected nonoptional, received undefined\" when before it returned { foo: false }?",
+      "file": "packages/zod/src/v4/core/schemas.ts",
+      "start_line": 2345,
+      "end_line": 2356,
+      "quote": "        if (!${id}_present && !${id}.issues.length) {",
+      "why": "the default synchronous object parser rejects an absent non-optional key even when coercion succeeded"
+    },
+    {
+      "id": "R8-typescript-04",
+      "repo": "zod",
+      "language": "typescript",
+      "url": "https://github.com/colinhacks/zod/issues/3876",
+      "question": "Schema method .parse() accepts an optional second argument params. Which parse options can I pass in it, like the errorMap property that I found very useful?",
+      "file": "packages/zod/src/v4/core/schemas.ts",
+      "start_line": 17,
+      "end_line": 26,
+      "quote": "export interface ParseContext<T extends errors.$ZodIssueBase = never> {",
+      "why": "ParseContext declares the options that parse accepts as its second argument"
+    },
+    {
+      "id": "R8-typescript-05",
+      "repo": "zod",
+      "language": "typescript",
+      "url": "https://github.com/colinhacks/zod/issues/3187",
+      "question": "Why do the positive and negative functions on a number use zero as the minimum and maximum value, when zero is neither positive nor negative?",
+      "file": "packages/zod/src/v4/classic/schemas.ts",
+      "start_line": 1197,
+      "end_line": 1205,
+      "quote": "      positive(params) {",
+      "why": "positive and negative are strict comparisons with zero, so zero itself fails both"
+    },
+    {
+      "id": "R8-typescript-06",
+      "repo": "zod",
+      "language": "typescript",
+      "url": "https://github.com/colinhacks/zod/issues/6074",
+      "question": "I have this schema z.instanceof(Buffer). When I use it to parse a buffer, why do I get this weird error: \"Invalid input: expected Buffer2, received Buffer\"?",
+      "file": "packages/zod/src/v4/classic/schemas.ts",
+      "start_line": 2879,
+      "end_line": 2889,
+      "quote": "  inst._zod.check = (payload) => {",
+      "why": "the instanceof check fails on class identity and reports the class's runtime name as expected"
+    },
+    {
+      "id": "R8-tsx-01",
+      "repo": "excalidraw",
+      "language": "tsx",
+      "url": "https://github.com/excalidraw/excalidraw/issues/8742",
+      "question": "Pen mode seems to automatically be turned on when I select the pen for the first time in a new drawing. What is turning on pen mode by itself, when I only want pen mode to be activated when I turn it on myself manually?",
+      "file": "packages/excalidraw/components/App.tsx",
+      "start_line": 7676,
+      "end_line": 7686,
+      "quote": "    //fires only once, if pen is detected, penMode is enabled",
+      "why": "the first pen pointer-down sets penMode without consulting any preference"
+    },
+    {
+      "id": "R8-tsx-02",
+      "repo": "excalidraw",
+      "language": "tsx",
+      "url": "https://github.com/excalidraw/excalidraw/issues/3014",
+      "question": "Why is the onChange function getting triggered by itself on each and every component render? I am calling updateScene API and I am running into infinite loop.",
+      "file": "packages/excalidraw/components/App.tsx",
+      "start_line": 4514,
+      "end_line": 4517,
+      "quote": "    if (!this.state.isLoading) {",
+      "why": "a component update that reaches this point calls onChange whenever loading is over, with no change check"
+    },
+    {
+      "id": "R8-tsx-03",
+      "repo": "excalidraw",
+      "language": "tsx",
+      "url": "https://github.com/excalidraw/excalidraw/issues/9091",
+      "question": "Why does the \"Unsupported File Type\" error dialog show up when embedding images on Samsung devices after a recent ONEUI update?",
+      "file": "packages/excalidraw/components/App.tsx",
+      "start_line": 10401,
+      "end_line": 10403,
+      "quote": "    if (!isSupportedImageFile(imageFile)) {",
+      "why": "image initialization throws that error when the file's type is not a supported image type"
+    },
+    {
+      "id": "R8-tsx-04",
+      "repo": "excalidraw",
+      "language": "tsx",
+      "url": "https://github.com/excalidraw/excalidraw/issues/8647",
+      "question": "When I'm adjusting elements on the canvas on mobile, an accidental double tap frequently triggers the text input mode and opens the keyboard. What triggers the add text function on double tap, and is there an option to disable it?",
+      "file": "packages/excalidraw/components/App.tsx",
+      "start_line": 4572,
+      "end_line": 4597,
+      "quote": "    // insert text only if we tapped twice with a single finger at approximately the same position",
+      "why": "two nearby single-finger taps call the double-click text handler with no opt-out of their own"
+    },
+    {
+      "id": "R8-tsx-05",
+      "repo": "excalidraw",
+      "language": "tsx",
+      "url": "https://github.com/excalidraw/excalidraw/issues/7267",
+      "question": "Ready promise discontinued: how do I now perform actions after component is ready? I have a set of actions to run and need to handle them without readyPromise.",
+      "file": "packages/excalidraw/components/App.tsx",
+      "start_line": 4315,
+      "end_line": 4320,
+      "quote": "    // must be updated *before* state change listeners are triggered below",
+      "why": "the first update after loading emits the initialize event and calls onInitialize with the API"
+    },
+    {
+      "id": "R8-tsx-06",
+      "repo": "excalidraw",
+      "language": "tsx",
+      "url": "https://github.com/excalidraw/excalidraw/issues/7214",
+      "question": "I'm trying to upload an image and image upload doesn't work: ImageBlobReduce: failed to create Image() from blob. What does inserting the image do when that error happens?",
+      "file": "packages/excalidraw/components/App.tsx",
+      "start_line": 10437,
+      "end_line": 10446,
+      "quote": "      try {",
+      "why": "image initialization catches a resize failure, logs it and continues with the original file"
+    },
+    {
+      "id": "R8-tsx-07",
+      "repo": "excalidraw",
+      "language": "tsx",
+      "url": "https://github.com/excalidraw/excalidraw/issues/9118",
+      "question": "Is there a way to change the stroke width to something other than just 3 options? While I'm using the tablet and the stylus the stroke in the minimum is still too bold.",
+      "file": "packages/excalidraw/actions/actionProperties.tsx",
+      "start_line": 739,
+      "end_line": 758,
+      "quote": "          options={[",
+      "why": "the stroke width control hard-codes exactly three choices"
+    }
+  ]
+}

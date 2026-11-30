@@ -1,0 +1,38 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_________ test_edge_band_sample_equal_per_band_grouped_by_question[1] __________
+
+seed = 1
+
+    @pytest.mark.parametrize("seed", [1, 7, 20261121])
+    def test_edge_band_sample_equal_per_band_grouped_by_question(seed):
+>       from sample import band_sample
+E       ModuleNotFoundError: No module named 'sample'
+
+test_speed.py:59: ModuleNotFoundError
+_________ test_edge_band_sample_equal_per_band_grouped_by_question[7] __________
+
+seed = 7
+
+    @pytest.mark.parametrize("seed", [1, 7, 20261121])
+    def test_edge_band_sample_equal_per_band_grouped_by_question(seed):
+>       from sample import band_sample
+E       ModuleNotFoundError: No module named 'sample'
+
+test_speed.py:59: ModuleNotFoundError
+______ test_edge_band_sample_equal_per_band_grouped_by_question[20261121] ______
+
+seed = 20261121
+
+    @pytest.mark.parametrize("seed", [1, 7, 20261121])
+    def test_edge_band_sample_equal_per_band_grouped_by_question(seed):
+>       from sample import band_sample
+E       ModuleNotFoundError: No module named 'sample'
+
+test_speed.py:59: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_edge_band_sample_equal_per_band_grouped_by_question[1]
+FAILED test_speed.py::test_edge_band_sample_equal_per_band_grouped_by_question[7]
+FAILED test_speed.py::test_edge_band_sample_equal_per_band_grouped_by_question[20261121]
+3 failed, 8 deselected in 0.01s
+exit 1

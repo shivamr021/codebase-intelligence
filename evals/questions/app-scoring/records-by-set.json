@@ -1,0 +1,4200 @@
+{
+"dev": [
+{
+"id": "R4-python-02",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/models.py",
+"unit": "_encode_files",
+"unit_start": 182,
+"unit_end": 251,
+"unit_tokens": 658,
+"position": "inside",
+"start_line": 196,
+"end_line": 197,
+"question": "Why does building a multipart body fail when I pass the form data as a plain string?",
+"why": "The basestring check raises ValueError \"Data must not be a string.\""
+},
+{
+"id": "R4-python-03",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/json/provider.py",
+"unit": "__init__",
+"unit_start": 38,
+"unit_end": 39,
+"unit_tokens": 35,
+"position": "inside",
+"start_line": 38,
+"end_line": 39,
+"question": "How does the JSON provider keep a reference to the app without a strong reference cycle?",
+"why": "__init__ stores weakref.proxy(app) on _app."
+},
+{
+"id": "R4-python-04",
+"language": "python",
+"repo": "requests",
+"file": "docs/_themes/flask_theme_support.py",
+"unit": "FlaskyStyle",
+"unit_start": 7,
+"unit_end": 86,
+"unit_tokens": 1273,
+"position": "past",
+"start_line": 65,
+"end_line": 65,
+"question": "What style does the documentation highlighting theme give to docstrings?",
+"why": "String.Doc maps to \"italic #8f5902\"."
+},
+{
+"id": "R4-python-05",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/wrappers.py",
+"unit": "Request",
+"unit_start": 18,
+"unit_end": 57,
+"unit_tokens": 454,
+"position": "inside",
+"start_line": 33,
+"end_line": 43,
+"question": "Where does the request object keep the URL rule that matched, so a before-request handler can check allowed methods?",
+"why": "The url_rule attribute and its comment about methods and valid_methods."
+},
+{
+"id": "R4-python-06",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/sessions.py",
+"unit": "__init__",
+"unit_start": 442,
+"unit_end": 503,
+"unit_tokens": 679,
+"position": "past",
+"start_line": 500,
+"end_line": 503,
+"question": "Which transport adapters does a new session register by default for http and https URLs?",
+"why": "Session __init__ mounts HTTPAdapter() for \"https://\" and \"http://\"."
+},
+{
+"id": "R4-python-07",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/templating.py",
+"unit": "list_templates",
+"unit_start": 108,
+"unit_end": 120,
+"unit_tokens": 115,
+"position": "inside",
+"start_line": 108,
+"end_line": 120,
+"question": "How are template names from the app and all blueprints combined into one list?",
+"why": "list_templates unions the app loader's and every blueprint loader's templates into a set."
+},
+{
+"id": "R4-python-08",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/structures.py",
+"unit": "CaseInsensitiveDict",
+"unit_start": 20,
+"unit_end": 47,
+"unit_tokens": 330,
+"position": "inside",
+"start_line": 27,
+"end_line": 36,
+"question": "Does looking up a header with different capitalization return the same value, and which casing is kept when listing keys?",
+"why": "Docstring: the last-set key case is remembered; querying is case insensitive, with the Accept example."
+},
+{
+"id": "R4-python-09",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/blueprints.py",
+"unit": "send_static_file",
+"unit_start": 82,
+"unit_end": 102,
+"unit_tokens": 222,
+"position": "inside",
+"start_line": 94,
+"end_line": 95,
+"question": "What error is raised when a blueprint is asked to serve a static file but has no static folder configured?",
+"why": "send_static_file raises RuntimeError when has_static_folder is false."
+},
+{
+"id": "R4-python-10",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/adapters.py",
+"unit": "__setstate__",
+"unit_start": 226,
+"unit_end": 237,
+"unit_tokens": 142,
+"position": "inside",
+"start_line": 226,
+"end_line": 237,
+"question": "After unpickling a transport adapter, how is its connection pool rebuilt?",
+"why": "__setstate__ resets proxy_manager and config, restores attributes and calls init_poolmanager."
+},
+{
+"id": "R4-python-12",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/adapters.py",
+"unit": "get_connection_with_tls_context",
+"unit_start": 455,
+"unit_end": 510,
+"unit_tokens": 510,
+"position": "inside",
+"start_line": 481,
+"end_line": 510,
+"question": "How does the adapter get a connection for a request while taking TLS verification and the client certificate into account?",
+"why": "send calls get_connection_with_tls_context(request, verify, proxies=proxies, cert=cert).",
+"rivals": [],
+"old_gold": "src/requests/adapters.py:661-663"
+},
+{
+"id": "R4-python-13",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/sansio/app.py",
+"unit": "add_url_rule",
+"unit_start": 605,
+"unit_end": 662,
+"unit_tokens": 552,
+"position": "inside",
+"start_line": 622,
+"end_line": 628,
+"question": "What HTTP methods does a route get when none are given, and what happens if a single string is passed instead of a list?",
+"why": "methods defaults to the view's methods or (\"GET\",); a str raises TypeError."
+},
+{
+"id": "R4-python-14",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/models.py",
+"unit": "Response",
+"unit_start": 732,
+"unit_end": 1184,
+"unit_tokens": 4035,
+"position": "past",
+"start_line": 812,
+"end_line": 816,
+"question": "Can a response be used in a with block, and what happens when the block exits?",
+"why": "__enter__ returns self; __exit__ calls close()."
+},
+{
+"id": "R4-python-15",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/sansio/scaffold.py",
+"unit": "__init__",
+"unit_start": 75,
+"unit_end": 215,
+"unit_tokens": 1592,
+"position": "crossing",
+"start_line": 110,
+"end_line": 126,
+"question": "How are registered error handlers organized by blueprint scope, status code and exception class?",
+"why": "The error_handler_spec comment and its nested defaultdict."
+},
+{
+"id": "R4-python-16",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/help.py",
+"unit": "info",
+"unit_start": 67,
+"unit_end": 123,
+"unit_tokens": 591,
+"position": "past",
+"start_line": 115,
+"end_line": 123,
+"question": "Does the bug-report info include the installed requests version and the versions of dependencies like idna?",
+"why": "info() returns a dict with urllib3, chardet, charset_normalizer, cryptography, idna and requests version entries."
+},
+{
+"id": "R4-python-17",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/json/provider.py",
+"unit": "dumps",
+"unit_start": 166,
+"unit_end": 179,
+"unit_tokens": 215,
+"position": "inside",
+"start_line": 176,
+"end_line": 179,
+"question": "When serializing to JSON, how do the provider's default, ascii and key-sorting attributes get applied?",
+"why": "dumps uses kwargs.setdefault for default, ensure_ascii and sort_keys, then json.dumps."
+},
+{
+"id": "R4-python-18",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/auth.py",
+"unit": "build_digest_header",
+"unit_start": 157,
+"unit_end": 266,
+"unit_tokens": 1275,
+"position": "inside",
+"start_line": 190,
+"end_line": 197,
+"question": "Which hash function is used for digest authentication when the server asks for SHA-256?",
+"why": "The SHA-256 branch defines sha256_utf8 with hashlib.sha256."
+},
+{
+"id": "R4-python-19",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/helpers.py",
+"unit": "send_file",
+"unit_start": 417,
+"unit_end": 540,
+"unit_tokens": 1375,
+"position": "inside",
+"start_line": 440,
+"end_line": 444,
+"question": "How can I make the web server send files directly instead of reading them in Python?",
+"why": "Docstring: a WSGI file_wrapper or X-Sendfile with USE_X_SENDFILE = True."
+},
+{
+"id": "R4-python-20",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/sessions.py",
+"unit": "resolve_redirects",
+"unit_start": 186,
+"unit_end": 307,
+"unit_tokens": 1197,
+"position": "inside",
+"start_line": 211,
+"end_line": 214,
+"question": "While following redirects, how is the previous response's connection freed before the next request, even if decoding the body fails?",
+"why": "resp.content is read to consume the socket; on decode errors resp.raw.read(decode_content=False)."
+},
+{
+"id": "R4-javascript-01",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/scales/scale.time.js",
+"unit": "init",
+"unit_start": 266,
+"unit_end": 288,
+"unit_tokens": 224,
+"position": "inside",
+"start_line": 273,
+"end_line": 277,
+"question": "When the time axis initializes, how are missing date display formats filled in from the date adapter?",
+"why": "Backward-compatibility comment and mergeIf(time.displayFormats, adapter.formats())."
+},
+{
+"id": "R4-javascript-02",
+"language": "javascript",
+"repo": "excalidraw",
+"file": "scripts/release.js",
+"unit": "anonymous",
+"unit_start": 31,
+"unit_end": 95,
+"unit_tokens": 721,
+"position": "inside",
+"start_line": 53,
+"end_line": 59,
+"question": "How does the release script read the tag and version from its command line flags?",
+"why": "--tag= and --version= arguments are split on \"=\"."
+},
+{
+"id": "R4-javascript-04",
+"language": "javascript",
+"repo": "excalidraw",
+"file": "scripts/woff2/woff2-vite-plugins.js",
+"unit": "transform",
+"unit_start": 19,
+"unit_end": 110,
+"unit_tokens": 1026,
+"position": "past",
+"start_line": 77,
+"end_line": 106,
+"question": "Which fonts are preloaded in the built HTML to avoid a font swap on start?",
+"why": "Preload link tags for Excalifont and Nunito woff2 files.",
+"rivals": [],
+"old_gold": "scripts/woff2/woff2-vite-plugins.js:77-92",
+"widened": true
+},
+{
+"id": "R4-javascript-05",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/scales/scale.timeseries.js",
+"unit": "buildLookupTable",
+"unit_start": 79,
+"unit_end": 111,
+"unit_tokens": 285,
+"position": "inside",
+"start_line": 92,
+"end_line": 98,
+"question": "How does the time series axis build its lookup table when there are fewer than two timestamps between min and max?",
+"why": "Returns a two-entry table with min at pos 0 and max at pos 1."
+},
+{
+"id": "R4-javascript-06",
+"language": "javascript",
+"repo": "excalidraw",
+"file": "scripts/woff2/woff2-esbuild-plugins.js",
+"unit": "anonymous",
+"unit_start": 95,
+"unit_end": 249,
+"unit_tokens": 1518,
+"position": "past",
+"start_line": 156,
+"end_line": 159,
+"question": "Why is no TTF generated for the Xiaolai font family during the build?",
+"why": "The loop skips families containing \"Xiaolai\" because it is hardcoded as one ttf."
+},
+{
+"id": "R4-javascript-07",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/scales/scale.radialLinear.js",
+"unit": "RadialLinearScale",
+"unit_start": 338,
+"unit_end": 410,
+"unit_tokens": 351,
+"position": "inside",
+"start_line": 352,
+"end_line": 357,
+"question": "What are the default settings of the lines drawn from the center to each point label on a radar chart axis?",
+"why": "angleLines defaults: display true, lineWidth 1, borderDash [], borderDashOffset 0."
+},
+{
+"id": "R4-javascript-08",
+"language": "javascript",
+"repo": "excalidraw",
+"file": "scripts/woff2/woff2-vite-plugins.js",
+"unit": "config",
+"unit_start": 16,
+"unit_end": 18,
+"unit_tokens": 26,
+"position": "inside",
+"start_line": 16,
+"end_line": 18,
+"question": "How does the font plugin know whether it runs under the dev server or a production build?",
+"why": "config() sets isDev when command === \"serve\"."
+},
+{
+"id": "R4-javascript-09",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/plugins/plugin.tooltip.js",
+"unit": "drawBody",
+"unit_start": 871,
+"unit_end": 933,
+"unit_tokens": 667,
+"position": "past",
+"start_line": 926,
+"end_line": 932,
+"question": "In the tooltip body drawing, what happens to padding and spacing after the last body item, before the after-body lines?",
+"why": "xLinePadding reset to 0, bodyLineHeight reset, afterBody drawn, last bodySpacing removed."
+},
+{
+"id": "R4-javascript-10",
+"language": "javascript",
+"repo": "excalidraw",
+"file": "scripts/woff2/woff2-esbuild-plugins.js",
+"unit": "anonymous",
+"unit_start": 37,
+"unit_end": 92,
+"unit_tokens": 486,
+"position": "inside",
+"start_line": 84,
+"end_line": 91,
+"question": "How are woff2 font files embedded for server-side use in the esbuild plugin?",
+"why": "The loader returns the woff2 buffer as a base64 data URL with loader \"text\"."
+},
+{
+"id": "R4-javascript-11",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/controllers/controller.bar.js",
+"unit": "_calculateBarValuePixels",
+"unit_start": 563,
+"unit_end": 631,
+"unit_tokens": 675,
+"position": "inside",
+"start_line": 579,
+"end_line": 587,
+"question": "How are start and length computed for floating bars, and why are bars crossing the origin not stacked?",
+"why": "The floating branch uses barStart/barEnd and resets start when the sign changes."
+},
+{
+"id": "R4-javascript-12",
+"language": "javascript",
+"repo": "excalidraw",
+"file": "scripts/woff2/woff2-esbuild-plugins.js",
+"unit": "anonymous",
+"unit_start": 95,
+"unit_end": 249,
+"unit_tokens": 1518,
+"position": "inside",
+"start_line": 103,
+"end_line": 111,
+"question": "What happens during the build when the font conversion tool is not installed?",
+"why": "which(\"fonttools\") is checked; if missing an error is logged and TTF generation is skipped."
+},
+{
+"id": "R4-javascript-13",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.controller.js",
+"unit": "constructor",
+"unit_start": 123,
+"unit_end": 195,
+"unit_tokens": 796,
+"position": "inside",
+"start_line": 126,
+"end_line": 132,
+"question": "What happens if I create a new chart on a canvas that already has a chart?",
+"why": "The constructor throws \"Canvas is already in use\" naming the existing chart."
+},
+{
+"id": "R4-javascript-14",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/elements/element.bar.js",
+"unit": "BarElement",
+"unit_start": 141,
+"unit_end": 162,
+"unit_tokens": 106,
+"position": "inside",
+"start_line": 148,
+"end_line": 154,
+"question": "What are the default border settings of a bar element, such as which side is skipped?",
+"why": "static defaults: borderSkipped 'start', borderWidth 0, borderRadius 0, inflateAmount 'auto'."
+},
+{
+"id": "R4-javascript-15",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/plugins/plugin.decimation.js",
+"unit": "anonymous",
+"unit_start": 215,
+"unit_end": 281,
+"unit_tokens": 563,
+"position": "inside",
+"start_line": 220,
+"end_line": 234,
+"question": "Which datasets does the data decimation plugin skip, for example horizontal charts or non-linear axes?",
+"why": "Early returns for y indexAxis, controllers without decimation support and non linear/time axes."
+},
+{
+"id": "R4-javascript-16",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.scale.js",
+"unit": "constructor",
+"unit_start": 171,
+"unit_end": 250,
+"unit_tokens": 677,
+"position": "inside",
+"start_line": 185,
+"end_line": 197,
+"question": "Which layout box dimensions does an axis start with before it is measured?",
+"why": "top, bottom, left, right, width, height set to undefined under \"implements box\"."
+},
+{
+"id": "R4-javascript-17",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.layouts.js",
+"unit": "update",
+"unit_start": 345,
+"unit_end": 454,
+"unit_tokens": 1378,
+"position": "past",
+"start_line": 392,
+"end_line": 403,
+"question": "How does the layout limit the maximum width of vertical boxes such as side axes and legends?",
+"why": "vBoxMaxWidth = availableWidth / 2 / visibleVerticalBoxCount in the frozen params."
+},
+{
+"id": "R4-javascript-18",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/controllers/controller.doughnut.js",
+"unit": "anonymous",
+"unit_start": 99,
+"unit_end": 119,
+"unit_tokens": 189,
+"position": "inside",
+"start_line": 100,
+"end_line": 118,
+"question": "How are the legend items of a doughnut chart built from each slice's style?",
+"why": "generateLabels maps each label to text, fillStyle, strokeStyle and other style fields with its index."
+},
+{
+"id": "R4-javascript-20",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/elements/element.line.js",
+"unit": "LineElement",
+"unit_start": 243,
+"unit_end": 445,
+"unit_tokens": 1646,
+"position": "past",
+"start_line": 333,
+"end_line": 342,
+"question": "How do I get the last point of a line that is not skipped?",
+"why": "last() returns points[segments[count - 1].end]."
+},
+{
+"id": "R4-typescript-01",
+"language": "typescript",
+"repo": "chartjs",
+"file": "src/helpers/helpers.config.ts",
+"unit": "_createResolver",
+"unit_start": 27,
+"unit_end": 108,
+"unit_tokens": 682,
+"position": "past",
+"start_line": 98,
+"end_line": 106,
+"question": "When a value is assigned on a config resolver proxy, where is it stored and which cache is cleared?",
+"why": "The set trap writes to the target and _storage and deletes target._keys."
+},
+{
+"id": "R4-typescript-02",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/App.duplicate.ts",
+"unit": "anonymous",
+"unit_start": 284,
+"unit_end": 360,
+"unit_tokens": 616,
+"position": "inside",
+"start_line": 292,
+"end_line": 304,
+"question": "When duplicating elements at a scene point, how is the offset centered on the selection and snapped to the grid?",
+"why": "Common bounds give the center; dx/dy are snapped with getGridPoint and the grid size."
+},
+{
+"id": "R4-typescript-03",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/tsc/generate.ts",
+"unit": "generate",
+"unit_start": 49,
+"unit_end": 182,
+"unit_tokens": 1415,
+"position": "inside",
+"start_line": 66,
+"end_line": 67,
+"question": "How are the names of the generated benchmark schemas chosen?",
+"why": "names are randomStr(17) strings, one per schema."
+},
+{
+"id": "R4-typescript-04",
+"language": "typescript",
+"repo": "chartjs",
+"file": "src/helpers/helpers.config.ts",
+"unit": "_attachContext",
+"unit_start": 118,
+"unit_end": 195,
+"unit_tokens": 625,
+"position": "inside",
+"start_line": 138,
+"end_line": 145,
+"question": "What does deleting a property on a context-attached options proxy remove?",
+"why": "deleteProperty removes the key from the cache and from the underlying proxy."
+},
+{
+"id": "R4-typescript-05",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/element/src/dragElements.ts",
+"unit": "anonymous",
+"unit_start": 42,
+"unit_end": 184,
+"unit_tokens": 1297,
+"position": "past",
+"start_line": 99,
+"end_line": 104,
+"question": "Why does dragging stop early when an element was duplicated during the drag?",
+"why": "When the original element is missing (duplicated during drag) the function returns."
+},
+{
+"id": "R4-typescript-06",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/core/registries.ts",
+"unit": "add",
+"unit_start": 33,
+"unit_end": 43,
+"unit_tokens": 124,
+"position": "inside",
+"start_line": 37,
+"end_line": 41,
+"question": "When a schema is registered with metadata that has an id, how can it later be found by that id?",
+"why": "add() stores the meta and sets _idmap[meta.id] = schema."
+},
+{
+"id": "R4-typescript-07",
+"language": "typescript",
+"repo": "chartjs",
+"file": "src/elements/element.arc.ts",
+"unit": "getCenterPoint",
+"unit_start": 448,
+"unit_end": 464,
+"unit_tokens": 179,
+"position": "inside",
+"start_line": 448,
+"end_line": 464,
+"question": "How is the center point of a pie slice computed, including its offset and spacing?",
+"why": "getCenterPoint uses half angle and half of inner+outer radius plus spacing and offset."
+},
+{
+"id": "R4-typescript-08",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/element/src/transform.ts",
+"unit": "anonymous",
+"unit_start": 680,
+"unit_end": 1220,
+"unit_tokens": 4700,
+"position": "inside",
+"start_line": 692,
+"end_line": 701,
+"question": "When converting element skeletons, are new ids generated and what creation time do they get?",
+"why": "Unless regenerateIds is false, each element gets randomId() and one shared created timestamp."
+},
+{
+"id": "R4-typescript-10",
+"language": "typescript",
+"repo": "chartjs",
+"file": "src/helpers/helpers.canvas.ts",
+"unit": "drawPointLegend",
+"unit_start": 167,
+"unit_end": 308,
+"unit_tokens": 1846,
+"position": "past",
+"start_line": 237,
+"end_line": 243,
+"question": "How is a square point style drawn when the point is not rotated?",
+"why": "case 'rect' without rotation draws ctx.rect with SQRT1_2 * radius."
+},
+{
+"id": "R4-typescript-11",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/App.flowchart.ts",
+"unit": "resolveKeyboardEventToOperation",
+"unit_start": 97,
+"unit_end": 166,
+"unit_tokens": 542,
+"position": "past",
+"start_line": 165,
+"end_line": 165,
+"question": "What does the flowchart keyboard resolver return once arrow navigation has ended, versus when nothing applies?",
+"why": "Returns { type: \"navigationEnded\" } or { type: \"none\" }."
+},
+{
+"id": "R4-typescript-12",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/locales/sv.ts",
+"unit": "anonymous",
+"unit_start": 5,
+"unit_end": 118,
+"unit_tokens": 1564,
+"position": "inside",
+"start_line": 6,
+"end_line": 12,
+"question": "Which units and verbs do the Swedish error messages use for the sizes of strings, files and arrays?",
+"why": "The Sizable map: tecken, bytes, objekt with att ha / att inneh\u00e5lla."
+},
+{
+"id": "R4-typescript-13",
+"language": "typescript",
+"repo": "chartjs",
+"file": "src/core/core.adapters.ts",
+"unit": "DateAdapter",
+"unit_start": 12,
+"unit_end": 63,
+"unit_tokens": 659,
+"position": "past",
+"start_line": 57,
+"end_line": 62,
+"question": "Which date adapter method returns the end of a time unit for a timestamp?",
+"why": "endOf(timestamp, unit) and its doc comment."
+},
+{
+"id": "R4-typescript-15",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/core/json-schema-processors.ts",
+"unit": "anonymous",
+"unit_start": 425,
+"unit_end": 480,
+"unit_tokens": 555,
+"position": "inside",
+"start_line": 430,
+"end_line": 437,
+"question": "What happens when an object schema with symbol keys is converted to JSON Schema?",
+"why": "Symbol keys go to handleUnrepresentable with \"Symbol keys cannot be represented in JSON Schema\"."
+},
+{
+"id": "R4-typescript-16",
+"language": "typescript",
+"repo": "chartjs",
+"file": "src/elements/element.arc.ts",
+"unit": "pathArc",
+"unit_start": 138,
+"unit_end": 287,
+"unit_tokens": 2163,
+"position": "past",
+"start_line": 183,
+"end_line": 189,
+"question": "With parallel spacing between doughnut slices, how is a zero inner radius handled?",
+"why": "A zero root radius is raised to spacing / maxOffsetSin, capped below the outer radius."
+},
+{
+"id": "R4-typescript-17",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/excalidraw/scene/export.ts",
+"unit": "ExportSizeOptions",
+"unit_start": 366,
+"unit_end": 479,
+"unit_tokens": 1196,
+"position": "inside",
+"start_line": 367,
+"end_line": 377,
+"question": "Which export option makes the image fit inside a maximum size while keeping its aspect ratio?",
+"why": "maxWidthOrHeight and its doc comment."
+},
+{
+"id": "R4-typescript-18",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/locales/km.ts",
+"unit": "anonymous",
+"unit_start": 5,
+"unit_end": 118,
+"unit_tokens": 1280,
+"position": "inside",
+"start_line": 6,
+"end_line": 12,
+"question": "What size units does the Khmer locale use for strings, files and arrays in its error messages?",
+"why": "The Sizable map of km.ts."
+},
+{
+"id": "R4-typescript-20",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/excalidraw/snapping.ts",
+"unit": "anonymous",
+"unit_start": 915,
+"unit_end": 1106,
+"unit_tokens": 1277,
+"position": "inside",
+"start_line": 932,
+"end_line": 940,
+"question": "When drawing gap snap guides, how is the overlap between the dragged selection and the gap computed?",
+"why": "rangeIntersection of the selection's y and x ranges with gap.overlap."
+},
+{
+"id": "R4-tsx-02",
+"language": "tsx",
+"repo": "zod",
+"file": "packages/docs/components/platinum.tsx",
+"unit": "anonymous",
+"unit_start": 25,
+"unit_end": 50,
+"unit_tokens": 328,
+"position": "inside",
+"start_line": 41,
+"end_line": 47,
+"question": "In the platinum sponsors list, where are each company's description and website link shown?",
+"why": "Paragraphs rendering company.description and an anchor with company.href and url."
+},
+{
+"id": "R4-tsx-03",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/Stats/DragInput.tsx",
+"unit": "anonymous",
+"unit_start": 120,
+"unit_end": 177,
+"unit_tokens": 583,
+"position": "inside",
+"start_line": 139,
+"end_line": 146,
+"question": "When a width is typed into the stats panel, how many decimal places is it rounded to?",
+"why": "\"should keep only two decimal places\": 123.123 becomes 123.12.",
+"rivals": [],
+"old_gold": "packages/excalidraw/components/Stats/stats.test.tsx:224-237"
+},
+{
+"id": "R4-tsx-04",
+"language": "tsx",
+"repo": "zod",
+"file": "packages/docs/components/github-star-pill.tsx",
+"unit": "GitHubMark",
+"unit_start": 4,
+"unit_end": 10,
+"unit_tokens": 519,
+"position": "inside",
+"start_line": 4,
+"end_line": 6,
+"question": "Which component draws the GitHub logo icon used in the docs star pill?",
+"why": "GitHubMark returns an svg with currentColor fill."
+},
+{
+"id": "R4-tsx-06",
+"language": "tsx",
+"repo": "zod",
+"file": "packages/docs/app/(doc)/[[...slug]]/page.tsx",
+"unit": "Page",
+"unit_start": 17,
+"unit_end": 81,
+"unit_tokens": 776,
+"position": "inside",
+"start_line": 28,
+"end_line": 32,
+"question": "Which heading levels are kept in a docs page's table of contents?",
+"why": "toc is filtered to item.depth <= 3."
+},
+{
+"id": "R4-tsx-07",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/TTDDialog/TextToDiagram.tsx",
+"unit": "anonymous",
+"unit_start": 105,
+"unit_end": 150,
+"unit_tokens": 338,
+"position": "inside",
+"start_line": 105,
+"end_line": 109,
+"question": "What happens when inserting a chat message whose diagram content is empty?",
+"why": "handleInsertMessage returns early when the trimmed content is empty."
+},
+{
+"id": "R4-tsx-10",
+"language": "tsx",
+"repo": "zod",
+"file": "packages/docs/app/blog/[slug]/page.tsx",
+"unit": "Page",
+"unit_start": 36,
+"unit_end": 113,
+"unit_tokens": 1099,
+"position": "inside",
+"start_line": 45,
+"end_line": 50,
+"question": "Which headings appear in a blog post's table of contents, and whose subheadings are left out?",
+"why": "h2s plus h3s, except h3s under the #bug-fixes section."
+},
+{
+"id": "R4-tsx-12",
+"language": "tsx",
+"repo": "zod",
+"file": "packages/docs/components/silver.tsx",
+"unit": "anonymous",
+"unit_start": 9,
+"unit_end": 106,
+"unit_tokens": 1334,
+"position": "inside",
+"start_line": 29,
+"end_line": 34,
+"question": "Which silver sponsor link carries referral tracking parameters for a sponsorship campaign?",
+"why": "Transloadit's href has utm_medium=referral and utm_campaign=sponsorship."
+},
+{
+"id": "R4-tsx-14",
+"language": "tsx",
+"repo": "zod",
+"file": "packages/docs/components/blog-toc.tsx",
+"unit": "anonymous",
+"unit_start": 35,
+"unit_end": 78,
+"unit_tokens": 538,
+"position": "crossing",
+"start_line": 73,
+"end_line": 78,
+"question": "What does the table-of-contents scroll effect clean up when it unmounts, and when does it re-run?",
+"why": "Cleanup removes the end marker; the effect depends on idKey.",
+"rivals": [],
+"old_gold": "packages/docs/components/blog-toc.tsx:76-78",
+"widened": true
+},
+{
+"id": "R4-tsx-16",
+"language": "tsx",
+"repo": "zod",
+"file": "packages/docs/app/blog/page.tsx",
+"unit": "BlogIndexPage",
+"unit_start": 7,
+"unit_end": 61,
+"unit_tokens": 697,
+"position": "inside",
+"start_line": 8,
+"end_line": 10,
+"question": "How does the blog index hide drafts and order the posts?",
+"why": "Filters out data.draft and sorts by date, newest first."
+},
+{
+"id": "R4-tsx-18",
+"language": "tsx",
+"repo": "zod",
+"file": "packages/docs/components/blog-toc.tsx",
+"unit": "sync",
+"unit_start": 41,
+"unit_end": 62,
+"unit_tokens": 292,
+"position": "inside",
+"start_line": 50,
+"end_line": 53,
+"question": "How does the blog table of contents highlight a short last section that never reaches the marker?",
+"why": "At the page end the last heading becomes active."
+},
+{
+"id": "R4-tsx-19",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "excalidraw-app/ExcalidrawPlusIframeExport.tsx",
+"unit": "anonymous",
+"unit_start": 157,
+"unit_end": 203,
+"unit_tokens": 400,
+"position": "inside",
+"start_line": 173,
+"end_line": 176,
+"question": "What error is thrown when verifying the token for the iframe export fails?",
+"why": "catch logs \"Failed to verify JWT\" and throws Error with the message or \"Invalid JWT\".",
+"rivals": [],
+"old_gold": "excalidraw-app/ExcalidrawPlusIframeExport.tsx:147-150"
+},
+{
+"id": "R4-tsx-20",
+"language": "tsx",
+"repo": "zod",
+"file": "packages/docs/components/bronze.tsx",
+"unit": "anonymous",
+"unit_start": 1,
+"unit_end": 63,
+"unit_tokens": 799,
+"position": "inside",
+"start_line": 3,
+"end_line": 8,
+"question": "Which bronze sponsor's logo is served from a local sponsors image file?",
+"why": "Code for Japan uses logoSrc \"/sponsors/code-for-japan.png\"."
+},
+{
+"id": "R5-python-01",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/cli.py",
+"unit": "find_app_by_string",
+"unit_start": 120,
+"unit_end": 197,
+"unit_tokens": 669,
+"position": "past",
+"start_line": 191,
+"end_line": 192,
+"question": "When a factory string is resolved to an object, what check decides it is a real application before it is returned?",
+"why": "isinstance(app, Flask) then return app"
+},
+{
+"id": "R5-python-03",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/testing.py",
+"unit": "__init__",
+"unit_start": 125,
+"unit_end": 133,
+"unit_tokens": 154,
+"position": "inside",
+"start_line": 130,
+"end_line": 133,
+"question": "What default client address and user agent does the test client put into every request environment?",
+"why": "environ_base sets REMOTE_ADDR 127.0.0.1 and a Werkzeug user agent"
+},
+{
+"id": "R5-python-04",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/cookies.py",
+"unit": "add_header",
+"unit_start": 89,
+"unit_end": 93,
+"unit_tokens": 76,
+"position": "inside",
+"start_line": 89,
+"end_line": 93,
+"question": "Why does the fake request used by the cookie jar refuse plain header additions, and what should be used instead?",
+"why": "add_header raises NotImplementedError pointing to the unredirected variant"
+},
+{
+"id": "R5-python-05",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/sansio/blueprints.py",
+"unit": "add_url_rule",
+"unit_start": 87,
+"unit_end": 116,
+"unit_tokens": 304,
+"position": "inside",
+"start_line": 98,
+"end_line": 102,
+"question": "How is a blueprint's URL prefix combined with a rule, and what happens when the rule is empty?",
+"why": "url_prefix rstrip + rule lstrip joined by /; empty rule -> the prefix alone"
+},
+{
+"id": "R5-python-06",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/adapters.py",
+"unit": "cert_verify",
+"unit_start": 307,
+"unit_end": 363,
+"unit_tokens": 581,
+"position": "past",
+"start_line": 360,
+"end_line": 363,
+"question": "What error does the adapter raise when the TLS private key file path does not exist?",
+"why": "key_file missing -> OSError with invalid path message"
+},
+{
+"id": "R5-python-07",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/sessions.py",
+"unit": "is_null_session",
+"unit_start": 162,
+"unit_end": 169,
+"unit_tokens": 85,
+"position": "inside",
+"start_line": 162,
+"end_line": 169,
+"question": "How does the session interface tell whether a session object is the placeholder that should never be saved?",
+"why": "is_null_session: isinstance of null_session_class"
+},
+{
+"id": "R5-python-09",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/config.py",
+"unit": "Config",
+"unit_start": 50,
+"unit_end": 92,
+"unit_tokens": 423,
+"position": "inside",
+"start_line": 69,
+"end_line": 73,
+"question": "Which keys get added when configuration is loaded from a Python file or module, and why does that let you keep temporary values there?",
+"why": "only uppercase keys are added; lowercase values stay out"
+},
+{
+"id": "R5-javascript-01",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/plugins/plugin.tooltip.js",
+"unit": "_drawColorBox",
+"unit_start": 789,
+"unit_end": 869,
+"unit_tokens": 971,
+"position": "inside",
+"start_line": 811,
+"end_line": 814,
+"question": "When a tooltip colour box is drawn as a point style, why is the point painted once with a background colour before the real colours?",
+"why": "fill with multiKeyBackground first so colours merge when opacity < 1"
+},
+{
+"id": "R5-javascript-02",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/plugins/plugin.decimation.js",
+"unit": "anonymous",
+"unit_start": 215,
+"unit_end": 281,
+"unit_tokens": 563,
+"position": "past",
+"start_line": 276,
+"end_line": 277,
+"question": "What happens when the data reduction plugin is configured with an algorithm name it does not know?",
+"why": "default case throws Unsupported decimation algorithm error"
+},
+{
+"id": "R5-javascript-03",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/plugins/plugin.decimation.js",
+"unit": "minMaxDecimation",
+"unit_start": 82,
+"unit_end": 154,
+"unit_tokens": 734,
+"position": "past",
+"start_line": 137,
+"end_line": 142,
+"question": "When a new x bucket starts during min/max data reduction, when is the last point of the previous bucket kept?",
+"why": "i > 0 and lastIndex !== startIndex -> push data[lastIndex]"
+},
+{
+"id": "R5-javascript-04",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.animation.js",
+"unit": "cancel",
+"unit_start": 67,
+"unit_end": 74,
+"unit_tokens": 55,
+"position": "inside",
+"start_line": 67,
+"end_line": 72,
+"question": "When an animation is stopped early, how does it keep the animated property from jumping?",
+"why": "cancel ticks to Date.now() before deactivating, for smoother animations"
+},
+{
+"id": "R5-javascript-05",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/plugins/plugin.legend.js",
+"unit": "_draw",
+"unit_start": 283,
+"unit_end": 438,
+"unit_tokens": 1766,
+"position": "inside",
+"start_line": 305,
+"end_line": 308,
+"question": "When does the legend skip drawing an item's colour box altogether?",
+"why": "boxWidth NaN or <= 0, or boxHeight NaN or < 0 -> return"
+},
+{
+"id": "R5-javascript-06",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.controller.js",
+"unit": "anonymous",
+"unit_start": 376,
+"unit_end": 379,
+"unit_tokens": 43,
+"position": "inside",
+"start_line": 376,
+"end_line": 379,
+"question": "After the chart's scales are created or updated, how are they handed to the layout system?",
+"why": "each scale: layouts.configure then layouts.addBox"
+},
+{
+"id": "R5-javascript-07",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/scales/scale.radialLinear.js",
+"unit": "fitWithPointLabels",
+"unit_start": 49,
+"unit_end": 116,
+"unit_tokens": 904,
+"position": "inside",
+"start_line": 79,
+"end_line": 84,
+"question": "When the radial scale fits its point labels, how is the starting drawing box computed?",
+"why": "orig l/r/t/b from scale edges plus or minus its padding"
+},
+{
+"id": "R5-javascript-08",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/plugins/plugin.tooltip.js",
+"unit": "getTitle",
+"unit_start": 533,
+"unit_end": 546,
+"unit_tokens": 174,
+"position": "inside",
+"start_line": 536,
+"end_line": 543,
+"question": "How does the tooltip assemble the lines shown in its heading?",
+"why": "before-title, title and after-title callbacks, split on newlines, concatenated"
+},
+{
+"id": "R5-javascript-09",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.scale.js",
+"unit": "fit",
+"unit_start": 634,
+"unit_end": 687,
+"unit_tokens": 613,
+"position": "past",
+"start_line": 680,
+"end_line": 682,
+"question": "For a horizontal axis, how is its final width worked out once margins are handled?",
+"why": "width = length = chart width minus left and right margins"
+},
+{
+"id": "R5-javascript-10",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.scale.js",
+"unit": "_calculatePadding",
+"unit_start": 689,
+"unit_end": 737,
+"unit_tokens": 539,
+"position": "inside",
+"start_line": 710,
+"end_line": 717,
+"question": "For an unrotated horizontal axis, how do start, end and centered label alignment change the left and right padding?",
+"why": "start -> right = last width; end -> left = first width; else half of each unless inner"
+},
+{
+"id": "R5-typescript-01",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/locales/eo.ts",
+"unit": "anonymous",
+"unit_start": 64,
+"unit_end": 116,
+"unit_tokens": 920,
+"position": "inside",
+"start_line": 70,
+"end_line": 72,
+"question": "In the Esperanto error messages, how is an expected type that is a class name reported differently?",
+"why": "expected starting with a capital letter -> 'instanceof' message"
+},
+{
+"id": "R5-typescript-02",
+"language": "typescript",
+"repo": "chartjs",
+"file": "src/elements/element.arc.ts",
+"unit": "clipSelf",
+"unit_start": 7,
+"unit_end": 38,
+"unit_tokens": 553,
+"position": "inside",
+"start_line": 17,
+"end_line": 21,
+"question": "How is the clipping path closed at the center of an arc with no inner radius when borders use a round join?",
+"why": "innerRadius 0: clipWidth, round join -> small arc around the center"
+},
+{
+"id": "R5-typescript-03",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/App.wheel.ts",
+"unit": "anonymous",
+"unit_start": 38,
+"unit_end": 109,
+"unit_tokens": 723,
+"position": "inside",
+"start_line": 43,
+"end_line": 50,
+"question": "What does the wheel handler do when the pointer is over a menu or sidebar rather than the drawing surface?",
+"why": "not over editor surface: preventDefault only with ctrl/cmd (no browser zoom), else let the DOM scroll"
+},
+{
+"id": "R5-typescript-04",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/locales/ja.ts",
+"unit": "anonymous",
+"unit_start": 5,
+"unit_end": 113,
+"unit_tokens": 1595,
+"position": "inside",
+"start_line": 6,
+"end_line": 12,
+"question": "Which size units and verbs does the Japanese error map use for strings, files and arrays?",
+"why": "Sizable table: \u6587\u5b57, \u30d0\u30a4\u30c8, \u8981\u7d20 with \u3067\u3042\u308b"
+},
+{
+"id": "R5-typescript-05",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/element/src/duplicate.ts",
+"unit": "anonymous",
+"unit_start": 505,
+"unit_end": 616,
+"unit_tokens": 987,
+"position": "past",
+"start_line": 559,
+"end_line": 564,
+"question": "When some duplicates are vetoed, what happens to a duplicated label whose container was itself rejected?",
+"why": "bound to a vetoed container -> removed from the survivors"
+},
+{
+"id": "R5-typescript-06",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/App.selection.ts",
+"unit": "AppSelection",
+"unit_start": 540,
+"unit_end": 756,
+"unit_tokens": 1921,
+"position": "inside",
+"start_line": 568,
+"end_line": 573,
+"question": "How do you add elements to the current selection, with their groups, instead of replacing it?",
+"why": "add: resolve, beforeChange(false), selection state adding elements"
+},
+{
+"id": "R5-typescript-07",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/locales/gu.ts",
+"unit": "anonymous",
+"unit_start": 61,
+"unit_end": 116,
+"unit_tokens": 829,
+"position": "past",
+"start_line": 105,
+"end_line": 109,
+"question": "In the Gujarati error map, how is a union failure with known discriminator options reported?",
+"why": "invalid_union with options -> options quoted and joined by |"
+},
+{
+"id": "R5-typescript-08",
+"language": "typescript",
+"repo": "chartjs",
+"file": "src/elements/element.point.ts",
+"unit": "inRange",
+"unit_start": 62,
+"unit_end": 66,
+"unit_tokens": 111,
+"position": "inside",
+"start_line": 62,
+"end_line": 65,
+"question": "How does a point decide that the mouse is close enough to count as being on it?",
+"why": "squared distance < (hitRadius + radius) squared"
+},
+{
+"id": "R5-typescript-09",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/excalidraw/actions/actionStyles.ts",
+"unit": "anonymous",
+"unit_start": 111,
+"unit_end": 218,
+"unit_tokens": 918,
+"position": "past",
+"start_line": 162,
+"end_line": 170,
+"question": "When pasting styles onto a sticky note's label, how is a transparent copied text colour avoided?",
+"why": "sticky-note bound text gets a colour update of its stroke colour; a note's label is never transparent"
+},
+{
+"id": "R5-typescript-10",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/locales/fr.ts",
+"unit": "anonymous",
+"unit_start": 5,
+"unit_end": 134,
+"unit_tokens": 1671,
+"position": "past",
+"start_line": 69,
+"end_line": 69,
+"question": "In the French error map, what word names the array type in messages?",
+"why": "array: tableau"
+},
+{
+"id": "R5-tsx-01",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/actions/actionDeleteSelected.tsx",
+"unit": "anonymous",
+"unit_start": 222,
+"unit_end": 318,
+"unit_tokens": 681,
+"position": "past",
+"start_line": 311,
+"end_line": 316,
+"question": "After deleting the selection, when is the change recorded for undo right away and when later?",
+"why": "captureUpdate IMMEDIATELY if some element was selected, else EVENTUALLY"
+},
+{
+"id": "R5-tsx-03",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/hyperlink/Hyperlink.tsx",
+"unit": "anonymous",
+"unit_start": 150,
+"unit_end": 223,
+"unit_tokens": 560,
+"position": "inside",
+"start_line": 157,
+"end_line": 159,
+"question": "When is an analytics event sent for creating a link on an element?",
+"why": "element had no link and a new normalized link exists -> track create"
+},
+{
+"id": "R5-tsx-04",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/actions/actionCanvas.tsx",
+"unit": "anonymous",
+"unit_start": 457,
+"unit_end": 473,
+"unit_tokens": 115,
+"position": "inside",
+"start_line": 461,
+"end_line": 464,
+"question": "When the host app supplies an onThemeChange callback, what does the theme toggle do with the new theme instead of changing it itself?",
+"why": "onThemeChange called with DARK while state theme stays LIGHT",
+"rivals": [],
+"old_gold": "packages/excalidraw/tests/excalidraw.test.tsx:476-488"
+},
+{
+"id": "R5-tsx-06",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/FilledButton.tsx",
+"unit": "anonymous",
+"unit_start": 58,
+"unit_end": 79,
+"unit_tokens": 153,
+"position": "inside",
+"start_line": 61,
+"end_line": 65,
+"question": "Why does the button wait before showing its loading state when the click handler returns a promise?",
+"why": "50 ms timer before loading to prevent flicker on a quick response"
+},
+{
+"id": "R5-tsx-07",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/element/src/stickyNote.ts",
+"unit": "anonymous",
+"unit_start": 416,
+"unit_end": 424,
+"unit_tokens": 108,
+"position": "inside",
+"start_line": 416,
+"end_line": 424,
+"question": "When a user picks a new font size for plain text that is not a sticky-note label, which field is updated, and does a leftover base font size change?",
+"why": "after increase fontSize 22, baseFontSize stays 28",
+"rivals": [],
+"old_gold": "packages/excalidraw/tests/stickyNotes.test.tsx:804-809"
+},
+{
+"id": "R5-tsx-08",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "excalidraw-app/share/ShareDialog.tsx",
+"unit": "anonymous",
+"unit_start": 202,
+"unit_end": 205,
+"unit_tokens": 54,
+"position": "inside",
+"start_line": 202,
+"end_line": 205,
+"question": "What happens when the user clicks the button to start a live session in the share dialog?",
+"why": "trackEvent room creation then startCollaboration(null)"
+},
+{
+"id": "R5-tsx-09",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/actions/actionFlip.ts",
+"unit": "anonymous",
+"unit_start": 126,
+"unit_end": 135,
+"unit_tokens": 111,
+"position": "inside",
+"start_line": 128,
+"end_line": 131,
+"question": "When an arrow bound at both ends is flipped horizontally, what happens to its start and end heads?",
+"why": "flip horizontal swaps startArrowhead and endArrowhead",
+"rivals": [],
+"old_gold": "packages/excalidraw/actions/actionFlip.test.tsx:156-158"
+},
+{
+"id": "R5-tsx-10",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/App.arrowText.ts",
+"unit": "getBindableEndpointAtPosition",
+"unit_start": 52,
+"unit_end": 93,
+"unit_tokens": 403,
+"position": "inside",
+"start_line": 83,
+"end_line": 90,
+"question": "When a rectangle is drawn over an arrow's tip, where does a text label clicked there get bound?",
+"why": "the click belongs to the rect: endBinding null, text containerId rect",
+"rivals": [],
+"old_gold": "packages/excalidraw/tests/arrowEndpointTextBinding.test.tsx:661-664"
+}
+],
+"heldout": [
+{
+"id": "R6-python-01",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/debughelpers.py",
+"unit": "explain_template_loading_attempts",
+"unit_start": 124,
+"unit_end": 179,
+"unit_tokens": 558,
+"position": "inside",
+"start_line": 163,
+"end_line": 169,
+"question": "When the app explains which template loaders it tried, in which cases is the lookup flagged as suspicious?",
+"why": "no loader matched, or more than one matched",
+"shared_identifiers": []
+},
+{
+"id": "R6-python-03",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/testing.py",
+"unit": "__init__",
+"unit_start": 49,
+"unit_end": 86,
+"unit_tokens": 375,
+"position": "inside",
+"start_line": 59,
+"end_line": 63,
+"question": "Which test-environment arguments are refused when a full base address is also passed?",
+"why": "subdomain or url scheme together with base_url",
+"shared_identifiers": []
+},
+{
+"id": "R6-python-04",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/auth.py",
+"unit": "build_digest_header",
+"unit_start": 157,
+"unit_end": 266,
+"unit_tokens": 1275,
+"position": "inside",
+"start_line": 169,
+"end_line": 170,
+"question": "In HTTP digest auth, which hashing scheme is assumed when the server's challenge names none?",
+"why": "MD5",
+"shared_identifiers": []
+},
+{
+"id": "R6-python-05",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/json/tag.py",
+"unit": "register",
+"unit_start": 256,
+"unit_end": 287,
+"unit_tokens": 259,
+"position": "inside",
+"start_line": 278,
+"end_line": 280,
+"question": "What happens when a serializer tag whose key is already taken is added without asking to override?",
+"why": "KeyError unless force",
+"shared_identifiers": []
+},
+{
+"id": "R6-python-06",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/cookies.py",
+"unit": "keys",
+"unit_start": 259,
+"unit_end": 265,
+"unit_tokens": 75,
+"position": "inside",
+"start_line": 259,
+"end_line": 265,
+"question": "How does the cookie jar hand back a plain list of just the cookie names, dict style?",
+"why": "keys() returns list of iterkeys()",
+"shared_identifiers": []
+},
+{
+"id": "R6-python-07",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/sansio/blueprints.py",
+"unit": "register",
+"unit_start": 273,
+"unit_end": 377,
+"unit_tokens": 1137,
+"position": "inside",
+"start_line": 306,
+"end_line": 314,
+"question": "What error is raised when a blueprint is attached under a name that is already taken, and what fix does it suggest?",
+"why": "ValueError telling to pass a unique name=",
+"shared_identifiers": []
+},
+{
+"id": "R6-python-08",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/adapters.py",
+"unit": "build_connection_pool_key_attributes",
+"unit_start": 403,
+"unit_end": 453,
+"unit_tokens": 687,
+"position": "past",
+"start_line": 448,
+"end_line": 453,
+"question": "What two parts make up the key an adapter uses to pick a connection pool?",
+"why": "host parameters (scheme, host, port) and SSL context parameters, from the urllib3 helper",
+"shared_identifiers": []
+},
+{
+"id": "R6-python-09",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/sessions.py",
+"unit": "save_session",
+"unit_start": 337,
+"unit_end": 385,
+"unit_tokens": 374,
+"position": "inside",
+"start_line": 352,
+"end_line": 365,
+"question": "When a signed-cookie session has been emptied, what does saving it do to the browser cookie?",
+"why": "deletes the cookie if it was modified and adds Vary: Cookie",
+"shared_identifiers": []
+},
+{
+"id": "R6-python-10",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/utils.py",
+"unit": "super_len",
+"unit_start": 160,
+"unit_end": 228,
+"unit_tokens": 607,
+"position": "past",
+"start_line": 214,
+"end_line": 223,
+"question": "When measuring a file-like body, how is its end found, and what length is used if seeking fails?",
+"why": "seek to end and tell, seek back; OSError gives 0",
+"shared_identifiers": []
+},
+{
+"id": "R6-javascript-01",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.defaults.js",
+"unit": "route",
+"unit_start": 130,
+"unit_end": 157,
+"unit_tokens": 237,
+"position": "inside",
+"start_line": 130,
+"end_line": 140,
+"question": "How can a chart default read another default's value at access time instead of copying it?",
+"why": "route defines a private holder and a getter/setter falling back to the target scope",
+"shared_identifiers": []
+},
+{
+"id": "R6-javascript-02",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.controller.js",
+"unit": "update",
+"unit_start": 475,
+"unit_end": 537,
+"unit_tokens": 699,
+"position": "inside",
+"start_line": 490,
+"end_line": 492,
+"question": "Which plugin hook can cancel a chart refresh before any dataset controller is rebuilt?",
+"why": "beforeUpdate, cancelable, returns false",
+"shared_identifiers": []
+},
+{
+"id": "R6-javascript-03",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.scale.js",
+"unit": "_computeLabelItems",
+"unit_start": 1147,
+"unit_end": 1329,
+"unit_tokens": 1641,
+"position": "past",
+"start_line": 1196,
+"end_line": 1202,
+"question": "On a vertical axis, how does the tick label align option change the text's vertical anchor?",
+"why": "start gives top, end gives bottom",
+"shared_identifiers": []
+},
+{
+"id": "R6-javascript-04",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/plugins/plugin.title.js",
+"unit": "update",
+"unit_start": 29,
+"unit_end": 52,
+"unit_tokens": 195,
+"position": "inside",
+"start_line": 35,
+"end_line": 38,
+"question": "What size does the chart heading take when it is set not to show?",
+"why": "width, height, right and bottom all 0",
+"shared_identifiers": []
+},
+{
+"id": "R6-javascript-05",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.animator.js",
+"unit": "anonymous",
+"unit_start": 60,
+"unit_end": 100,
+"unit_tokens": 298,
+"position": "inside",
+"start_line": 81,
+"end_line": 84,
+"question": "How does the animation loop drop a finished item quickly without splicing the list?",
+"why": "replace it with the last item and pop",
+"shared_identifiers": []
+},
+{
+"id": "R6-javascript-07",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/controllers/controller.bar.js",
+"unit": "updateRangeFromParsed",
+"unit_start": 343,
+"unit_end": 351,
+"unit_tokens": 122,
+"position": "inside",
+"start_line": 345,
+"end_line": 350,
+"question": "For bars that float between two values, how is the value axis range widened?",
+"why": "range min/max take the custom min and max",
+"shared_identifiers": []
+},
+{
+"id": "R6-javascript-08",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.config.js",
+"unit": "mergeScaleConfig",
+"unit_start": 71,
+"unit_end": 113,
+"unit_tokens": 644,
+"position": "past",
+"start_line": 106,
+"end_line": 110,
+"question": "After dataset-level defaults are merged into the axes, what fills in any scale options still missing?",
+"why": "mergeIf with the per-type scale defaults and the generic scale defaults",
+"shared_identifiers": []
+},
+{
+"id": "R6-javascript-09",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.scale.js",
+"unit": "_computeLabelSizes",
+"unit_start": 819,
+"unit_end": 870,
+"unit_tokens": 627,
+"position": "past",
+"start_line": 860,
+"end_line": 869,
+"question": "What does measuring the tick labels report about the first, last, widest and tallest label?",
+"why": "width and height of each, plus all widths and heights",
+"shared_identifiers": []
+},
+{
+"id": "R6-javascript-10",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.scale.js",
+"unit": "calculateLabelRotation",
+"unit_start": 586,
+"unit_end": 623,
+"unit_tokens": 614,
+"position": "inside",
+"start_line": 609,
+"end_line": 611,
+"question": "When the widest tick label plus padding does not fit its grid slot, how is the per-tick width recomputed?",
+"why": "maxWidth divided by tick count minus 0.5 or 1 depending on offset",
+"shared_identifiers": []
+},
+{
+"id": "R6-typescript-01",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/locales/ms.ts",
+"unit": "anonymous",
+"unit_start": 5,
+"unit_end": 114,
+"unit_tokens": 1501,
+"position": "past",
+"start_line": 55,
+"end_line": 60,
+"question": "In the Malay error messages, what word is shown for a numeric expected type?",
+"why": "nombor",
+"shared_identifiers": []
+},
+{
+"id": "R6-typescript-02",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/common/debug.ts",
+"unit": "anonymous",
+"unit_start": 47,
+"unit_end": 100,
+"unit_tokens": 589,
+"position": "crossing",
+"start_line": 84,
+"end_line": 94,
+"question": "When does the performance timing logger stop its recording loop on its own?",
+"why": "over 600 ms since the last log call while the interval is set",
+"shared_identifiers": []
+},
+{
+"id": "R6-typescript-04",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/excalidraw/charts/charts.helpers.ts",
+"unit": "anonymous",
+"unit_start": 307,
+"unit_end": 379,
+"unit_tokens": 553,
+"position": "inside",
+"start_line": 340,
+"end_line": 343,
+"question": "How is the horizontal text alignment of a spider-chart axis label chosen from its angle?",
+"why": "cosine above the threshold left, below minus threshold right, else center",
+"shared_identifiers": []
+},
+{
+"id": "R6-typescript-05",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/locales/th.ts",
+"unit": "anonymous",
+"unit_start": 64,
+"unit_end": 117,
+"unit_tokens": 756,
+"position": "inside",
+"start_line": 79,
+"end_line": 79,
+"question": "In the Thai validation messages, what phrase is used for an inclusive maximum when a value is too large?",
+"why": "the Thai word for not exceeding",
+"shared_identifiers": []
+},
+{
+"id": "R6-typescript-06",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/excalidraw/animatedTrail.ts",
+"unit": "anonymous",
+"unit_start": 98,
+"unit_end": 107,
+"unit_tokens": 46,
+"position": "inside",
+"start_line": 98,
+"end_line": 106,
+"question": "What does a pointer trail do on an animation frame once it has nothing left to draw?",
+"why": "onFrame false: cleanup and return null to stop",
+"shared_identifiers": []
+},
+{
+"id": "R6-typescript-07",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/locales/nl.ts",
+"unit": "anonymous",
+"unit_start": 62,
+"unit_end": 119,
+"unit_tokens": 1023,
+"position": "inside",
+"start_line": 79,
+"end_line": 79,
+"question": "In the Dutch messages for too-large values, how is the adjective picked for dates versus strings?",
+"why": "date laat, string lang, else groot",
+"shared_identifiers": []
+},
+{
+"id": "R6-typescript-09",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/locales/ta.ts",
+"unit": "anonymous",
+"unit_start": 5,
+"unit_end": 117,
+"unit_tokens": 1469,
+"position": "past",
+"start_line": 55,
+"end_line": 62,
+"question": "In the Tamil error map, which expected-type names get their own translations?",
+"why": "nan, number, array and null",
+"shared_identifiers": []
+},
+{
+"id": "R6-typescript-10",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/element/src/embeddable.ts",
+"unit": "anonymous",
+"unit_start": 179,
+"unit_end": 432,
+"unit_tokens": 2426,
+"position": "inside",
+"start_line": 218,
+"end_line": 218,
+"question": "What width and height does an embedded video get when its link is a vertical short?",
+"why": "315 by 560",
+"shared_identifiers": []
+},
+{
+"id": "R6-tsx-01",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "excalidraw-app/components/TopErrorBoundary.tsx",
+"unit": "createGithubIssue",
+"unit_start": 55,
+"unit_end": 73,
+"unit_tokens": 165,
+"position": "inside",
+"start_line": 63,
+"end_line": 72,
+"question": "When a user reports a crash from the app's error screen, how is the bug report opened and what does it carry?",
+"why": "opens a new GitHub issue with the encoded template holding the error event id",
+"shared_identifiers": []
+},
+{
+"id": "R6-tsx-03",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/App.tsx",
+"unit": "anonymous",
+"unit_start": 9456,
+"unit_end": 10303,
+"unit_tokens": 6772,
+"position": "past",
+"start_line": 9958,
+"end_line": 9976,
+"question": "If a diamond is drawn with a click and no drag, is it kept in the drawing?",
+"why": "no elements are added and no selection remains",
+"shared_identifiers": [],
+"rivals": [],
+"old_gold": "packages/excalidraw/tests/dragCreate.test.tsx:519-529"
+},
+{
+"id": "R6-tsx-06",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/element/src/comparisons.ts",
+"unit": "anonymous",
+"unit_start": 16,
+"unit_end": 17,
+"unit_tokens": 37,
+"position": "inside",
+"start_line": 16,
+"end_line": 17,
+"question": "Is the fill-pattern choice offered when the sticky note tool is picked?",
+"why": "no, the hachure button is absent",
+"shared_identifiers": [],
+"rivals": [],
+"old_gold": "packages/excalidraw/actions/actionProperties.test.tsx:74-84"
+},
+{
+"id": "R6-tsx-07",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "excalidraw-app/collab/Collab.tsx",
+"unit": "anonymous",
+"unit_start": 172,
+"unit_end": 209,
+"unit_tokens": 298,
+"position": "inside",
+"start_line": 173,
+"end_line": 176,
+"question": "What stops a shared session from uploading files when the room details are missing?",
+"why": "an AbortError is thrown",
+"shared_identifiers": []
+},
+{
+"id": "R6-tsx-09",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/Stats/MultiDimension.tsx",
+"unit": "anonymous",
+"unit_start": 471,
+"unit_end": 521,
+"unit_tokens": 380,
+"position": "inside",
+"start_line": 503,
+"end_line": 504,
+"question": "What does the size panel show when shapes of different sizes are selected together?",
+"why": "Mixed",
+"shared_identifiers": [],
+"rivals": [],
+"old_gold": "packages/excalidraw/components/Stats/stats.test.tsx:556-559"
+},
+{
+"id": "R6-tsx-10",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/TTDDialog/MermaidToExcalidraw.tsx",
+"unit": "anonymous",
+"unit_start": 186,
+"unit_end": 239,
+"unit_tokens": 393,
+"position": "inside",
+"start_line": 197,
+"end_line": 210,
+"question": "How many repair attempts are made on a broken diagram definition, and what ends the search early?",
+"why": "capped by the max candidate count, seen texts skipped; the first one that parses ends it",
+"shared_identifiers": []
+}
+],
+"github": [
+{
+"id": "R7-python-01",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/cookies.py",
+"unit": "set_cookie",
+"unit_start": 382,
+"unit_end": 389,
+"unit_tokens": 104,
+"position": "inside",
+"start_line": 383,
+"end_line": 388,
+"question": "In cookies.py, why does requests replace an escaped quote with nothing in a cookie value? An escaped quote can be sent when sending json in the cookie and this code mangles that json.",
+"why": "set_cookie strips \\\" from a value that starts and ends with a double quote",
+"shared_identifiers": [],
+"source_url": "https://github.com/psf/requests/issues/3759",
+"source_quote": "this code mangles that json",
+"kind": "behaviour",
+"rivals": []
+},
+{
+"id": "R7-python-02",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/utils.py",
+"unit": "get_encoding_from_headers",
+"unit_start": 569,
+"unit_end": 591,
+"unit_tokens": 212,
+"position": "inside",
+"start_line": 583,
+"end_line": 587,
+"question": "Why is the encoding hard coding to \"ISO-8859-1\" when I download subtitle content? UTF-8 is better.",
+"why": "no charset in the content-type header and a text/* type falls back to ISO-8859-1",
+"shared_identifiers": [],
+"source_url": "https://github.com/psf/requests/issues/6528",
+"source_quote": "UTF-8 is better",
+"kind": "behaviour",
+"rivals": []
+},
+{
+"id": "R7-python-03",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/models.py",
+"unit": "raise_for_status",
+"unit_start": 1144,
+"unit_end": 1171,
+"unit_tokens": 284,
+"position": "inside",
+"start_line": 1160,
+"end_line": 1168,
+"question": "Sometimes the proper reason is missing in the error thrown by the raise_for_status method, like `405 Client Error:  for url: https://bla.com`. Where is that message built?",
+"why": "raise_for_status formats '<code> Client Error: <reason> for url' from self.reason, which can be empty",
+"shared_identifiers": [
+"raise_for_status"
+],
+"source_url": "https://github.com/psf/requests/issues/6319",
+"source_quote": "405 Client Error:  for url: https://bla.com",
+"kind": "error",
+"rivals": []
+},
+{
+"id": "R7-python-04",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/sessions.py",
+"unit": "prepare_request",
+"unit_start": 511,
+"unit_end": 555,
+"unit_tokens": 399,
+"position": "inside",
+"start_line": 535,
+"end_line": 538,
+"question": "I don't want my applications to read `.netrc` files. Where does requests decide to read .netrc, and is the undocumented `trust_env=False` the only thing that turns it off?",
+"why": "prepare_request calls get_netrc_auth only when trust_env is set and no auth was given",
+"shared_identifiers": [
+"trust_env"
+],
+"source_url": "https://github.com/psf/requests/issues/2773",
+"source_quote": "Please add a separate option to disable `.netrc` support.",
+"kind": "where",
+"rivals": [
+"src/requests/sessions.py:330-330"
+]
+},
+{
+"id": "R7-python-05",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/auth.py",
+"unit": "handle_401",
+"unit_start": 273,
+"unit_end": 319,
+"unit_tokens": 505,
+"position": "inside",
+"start_line": 291,
+"end_line": 316,
+"question": "Why is requests logging a 401 and 200 status code in the same request when I call requests.get with auth=requests.auth.HTTPDigestAuth(username, password)?",
+"why": "the digest handler reads the 401 challenge and resends the request with the Authorization header",
+"shared_identifiers": [],
+"source_url": "https://github.com/psf/requests/issues/5176",
+"source_quote": "with logs set to DEBUG",
+"kind": "behaviour",
+"rivals": []
+},
+{
+"id": "R7-python-06",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/sessions.py",
+"unit": "should_set_cookie",
+"unit_start": 233,
+"unit_end": 247,
+"unit_tokens": 154,
+"position": "inside",
+"start_line": 245,
+"end_line": 247,
+"question": "Where is SESSION_REFRESH_EACH_REQUEST? I can't find it in default_config, but it is in the doc. Where is it used?",
+"why": "should_set_cookie re-sets the cookie every request when the session is permanent and the config is true",
+"shared_identifiers": [
+"SESSION_REFRESH_EACH_REQUEST"
+],
+"source_url": "https://github.com/pallets/flask/issues/1508",
+"source_quote": "I can't find `SESSION_REFRESH_EACH_REQUEST` in `default_config`",
+"kind": "where",
+"rivals": [
+"src/flask/app.py:223-223"
+]
+},
+{
+"id": "R7-python-07",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/sansio/blueprints.py",
+"unit": "register",
+"unit_start": 273,
+"unit_end": 377,
+"unit_tokens": 1137,
+"position": "inside",
+"start_line": 306,
+"end_line": 314,
+"question": "I get \"The name 'vnc_bp' is already registered for this blueprint. Use 'name=' to provide a unique name.\" but I only see one printout for my blueprint register. Where is that raised, and what decides it?",
+"why": "register raises ValueError when the dotted name is already in app.blueprints",
+"shared_identifiers": [
+"register"
+],
+"source_url": "https://github.com/pallets/flask/issues/4668",
+"source_quote": "I've had to retain an older version that still just warns, rather than raises.",
+"kind": "error",
+"rivals": []
+},
+{
+"id": "R7-python-08",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/sansio/app.py",
+"unit": "add_url_rule",
+"unit_start": 605,
+"unit_end": 662,
+"unit_tokens": 552,
+"position": "inside",
+"start_line": 634,
+"end_line": 646,
+"question": "We call app.add_url_rule() for each method for each endpoint and flask autogenerates an OPTIONS method. Can provide_automatic_options be passed to add_url_rule, and how is it decided when I don't pass it?",
+"why": "argument first, then the view's attribute, then PROVIDE_AUTOMATIC_OPTIONS config when OPTIONS not in methods",
+"shared_identifiers": [
+"add_url_rule",
+"provide_automatic_options"
+],
+"source_url": "https://github.com/pallets/flask/issues/1488",
+"source_quote": "Can `provide_automatic_options` be added as a kwarg to `add_url_rule`",
+"kind": "props-or-options",
+"rivals": []
+},
+{
+"id": "R7-python-09",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/config.py",
+"unit": "from_file",
+"unit_start": 256,
+"unit_end": 302,
+"unit_tokens": 467,
+"position": "inside",
+"start_line": 295,
+"end_line": 300,
+"question": "Why does Config.from_file() with silent=True still raise on ENOTDIR, when Config.from_pyfile() ignores it?",
+"why": "from_file's silent check lists only ENOENT and EISDIR",
+"shared_identifiers": [
+"from_file"
+],
+"source_url": "https://github.com/pallets/flask/issues/5912",
+"source_quote": "`Config.from_file()` is missing `errno.ENOTDIR` in its silent error handling",
+"kind": "behaviour",
+"rivals": [
+"src/flask/config.py:211-212"
+]
+},
+{
+"id": "R7-python-10",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/blueprints.py",
+"unit": "send_static_file",
+"unit_start": 82,
+"unit_end": 102,
+"unit_tokens": 222,
+"position": "inside",
+"start_line": 97,
+"end_line": 102,
+"question": "I want to change cache time for png file by overriding get_send_file_max_age. It works in Flask class, but it doesn't work if I implement it in blueprint. Who calls get_send_file_max_age when a blueprint serves a static file?",
+"why": "Blueprint.send_static_file calls self.get_send_file_max_age and passes max_age to send_from_directory",
+"shared_identifiers": [
+"get_send_file_max_age"
+],
+"source_url": "https://github.com/pallets/flask/issues/1691",
+"source_quote": "It works in Flask class, but it doesn't work if I implement it in blueprint.",
+"kind": "callers",
+"rivals": []
+},
+{
+"id": "R7-javascript-01",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.registry.js",
+"unit": "_get",
+"unit_start": 175,
+"unit_end": 181,
+"unit_tokens": 69,
+"position": "inside",
+"start_line": 175,
+"end_line": 180,
+"question": "Creating a pie chart I get Error: \"arc\" is not a registered element. Where is this error thrown?",
+"why": "registry _get throws when the id is missing from the typed registry",
+"shared_identifiers": [],
+"source_url": "https://github.com/chartjs/Chart.js/issues/11049",
+"source_quote": "Error: \"arc\" is not a registered element.",
+"kind": "error",
+"rivals": []
+},
+{
+"id": "R7-javascript-02",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.controller.js",
+"unit": "constructor",
+"unit_start": 123,
+"unit_end": 195,
+"unit_tokens": 796,
+"position": "past",
+"start_line": 179,
+"end_line": 186,
+"question": "Making a multi-line chart I got the error \"Failed to create chart: can't acquire context from the given item\". Why does it make this error?",
+"why": "the Chart constructor logs it when no context or canvas could be acquired from the item",
+"shared_identifiers": [],
+"source_url": "https://github.com/chartjs/Chart.js/issues/6402",
+"source_quote": "Failed to create chart: can't acquire context from the given item",
+"kind": "error",
+"rivals": []
+},
+{
+"id": "R7-javascript-03",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.datasetController.js",
+"unit": "_onDataSplice",
+"unit_start": 1064,
+"unit_end": 1072,
+"unit_tokens": 81,
+"position": "inside",
+"start_line": 1064,
+"end_line": 1072,
+"question": "Calling splice with a single argument (.splice(0)) on data should clear the array. Instead it throws Uncaught RangeError: Invalid array length. Why?",
+"why": "with no count nothing is removed and arguments.length - 2 = -1 is passed as an insert count",
+"shared_identifiers": [],
+"source_url": "https://github.com/chartjs/Chart.js/issues/12191",
+"source_quote": "Uncaught RangeError: Invalid array length",
+"kind": "behaviour",
+"rivals": []
+},
+{
+"id": "R7-javascript-04",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.defaults.js",
+"unit": "constructor",
+"unit_start": 39,
+"unit_end": 84,
+"unit_tokens": 434,
+"position": "inside",
+"start_line": 47,
+"end_line": 53,
+"question": "Why is the \"touchend\" event gone? Where is the list of events the chart listens to by default?",
+"why": "the default events list has mousemove, mouseout, click, touchstart, touchmove only",
+"shared_identifiers": [],
+"source_url": "https://github.com/chartjs/Chart.js/issues/9257",
+"source_quote": "why the \"touchend\" event is gone?",
+"kind": "where",
+"rivals": []
+},
+{
+"id": "R7-javascript-05",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.scale.js",
+"unit": "drawGrid",
+"unit_start": 1468,
+"unit_end": 1517,
+"unit_tokens": 411,
+"position": "inside",
+"start_line": 1491,
+"end_line": 1501,
+"question": "Where are gridlines drawn? I want a line chart to display gridlines only horizontally, not vertically, but I don't see where they're painted.",
+"why": "drawGrid strokes each grid line item when grid.display and drawOnChartArea are set",
+"shared_identifiers": [],
+"source_url": "https://github.com/chartjs/Chart.js/issues/422",
+"source_quote": "I've searched the code but don't see where they're painted.",
+"kind": "where",
+"rivals": [
+"src/scales/scale.radialLinear.js:567-600"
+]
+},
+{
+"id": "R7-javascript-06",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/plugins/plugin.legend.js",
+"unit": "onClick",
+"unit_start": 645,
+"unit_end": 655,
+"unit_tokens": 87,
+"position": "inside",
+"start_line": 645,
+"end_line": 655,
+"question": "Why does my legend onClick override the default action? When I set onClick just to log which legend is clicked, the dataset doesn't disappear any more.",
+"why": "the default onClick is the function that hides/shows the dataset, so replacing it drops that",
+"shared_identifiers": [
+"onClick"
+],
+"source_url": "https://github.com/chartjs/Chart.js/issues/2437",
+"source_quote": "the default action is cancelled",
+"kind": "behaviour",
+"rivals": []
+},
+{
+"id": "R7-javascript-07",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/plugins/plugin.tooltip.js",
+"unit": "drawTitle",
+"unit_start": 756,
+"unit_end": 784,
+"unit_tokens": 294,
+"position": "inside",
+"start_line": 775,
+"end_line": 781,
+"question": "Why does the tooltip titleSpacing option have no effect? Setting titleSpacing: 50 does not change title and body spacing of tooltip.",
+"why": "spacing is added between title lines and removed again after the last line",
+"shared_identifiers": [
+"titleSpacing"
+],
+"source_url": "https://github.com/chartjs/Chart.js/issues/11459",
+"source_quote": "DOES NOT change title and body spacing of tooltip",
+"kind": "behaviour",
+"rivals": [
+"src/plugins/plugin.tooltip.js:169-169"
+]
+},
+{
+"id": "R7-javascript-08",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.datasetController.js",
+"unit": "initialize",
+"unit_start": 280,
+"unit_end": 290,
+"unit_tokens": 138,
+"position": "inside",
+"start_line": 287,
+"end_line": 289,
+"question": "`fill: true` silently does nothing when filler is not registered. Is there a warning, and where is it emitted, maybe in the initialize function of the controllers?",
+"why": "dataset controller initialize warns when fill is set and the filler plugin is not enabled",
+"shared_identifiers": [
+"initialize"
+],
+"source_url": "https://github.com/chartjs/Chart.js/issues/10700",
+"source_quote": "`fill: true` silently does nothing when filler is not registered.",
+"kind": "where",
+"rivals": []
+},
+{
+"id": "R7-javascript-09",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.config.js",
+"unit": "getAxisFromDefaultScaleID",
+"unit_start": 11,
+"unit_end": 19,
+"unit_tokens": 86,
+"position": "inside",
+"start_line": 11,
+"end_line": 19,
+"question": "Why are the scale ids _index_ and _value_ instead of x and y in the default scale options for bar and line charts?",
+"why": "_index_/_value_ map to x or y depending on indexAxis, so one default covers horizontal and vertical",
+"shared_identifiers": [
+"_index_",
+"_value_"
+],
+"source_url": "https://github.com/chartjs/Chart.js/issues/7542",
+"source_quote": "not equals to `x` and `y`",
+"kind": "behaviour",
+"rivals": [
+"src/core/core.config.js:21-23",
+"src/controllers/controller.bar.js:286-286"
+]
+},
+{
+"id": "R7-javascript-10",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/plugins/plugin.legend.js",
+"unit": "handleEvent",
+"unit_start": 528,
+"unit_end": 552,
+"unit_tokens": 238,
+"position": "inside",
+"start_line": 537,
+"end_line": 542,
+"question": "What triggers the legend onLeave callback? Scrolling down the page while hovering does not trigger onLeave.",
+"why": "legend handleEvent calls onLeave only on a mousemove or mouseout event that leaves the hovered item",
+"shared_identifiers": [
+"onLeave"
+],
+"source_url": "https://github.com/chartjs/Chart.js/issues/10384",
+"source_quote": "Scrolling down the page while hovering over tooltip does not trigger onLeave",
+"kind": "callers",
+"rivals": []
+},
+{
+"id": "R7-typescript-01",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/core/errors.ts",
+"unit": "toDotPath",
+"unit_start": 514,
+"unit_end": 528,
+"unit_tokens": 254,
+"position": "inside",
+"start_line": 517,
+"end_line": 525,
+"question": "z.prettifyError leaves an empty-string key out of the path it prints, though the issue's own path is right ([ 'result', '', 0 ]). Why?",
+"why": "toDotPath brackets a segment only when it has a non-word character, so \"\" is pushed bare after a dot",
+"shared_identifiers": [],
+"source_url": "https://github.com/colinhacks/zod/issues/6682",
+"source_quote": "leaves an empty-string key out of the path it prints, though the issue's own `path` is right",
+"kind": "behaviour",
+"rivals": []
+},
+{
+"id": "R7-typescript-02",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v3/types.ts",
+"unit": "floatSafeRemainder",
+"unit_start": 1354,
+"unit_end": 1361,
+"unit_tokens": 191,
+"position": "inside",
+"start_line": 1354,
+"end_line": 1361,
+"question": "multipleOf acts wrong starting with 7 decimal places: multipleOf(0.000001) works but with 7 decimals and above it stops working. Why?",
+"why": "multipleOf uses a float-safe remainder with an epsilon tolerance on val / step",
+"shared_identifiers": [],
+"source_url": "https://github.com/colinhacks/zod/issues/3486",
+"source_quote": "it stops working with 7 decimals and above",
+"kind": "behaviour",
+"rivals": [],
+"old_gold": "packages/zod/src/v4/core/util.ts:327-334"
+},
+{
+"id": "R7-typescript-03",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/core/core.ts",
+"unit": "$ZodAsyncError",
+"unit_start": 166,
+"unit_end": 170,
+"unit_tokens": 47,
+"position": "inside",
+"start_line": 166,
+"end_line": 170,
+"question": "Calling .parse() on a schema with async refinement gives no TS error, but at runtime: Uncaught Error: Encountered Promise during synchronous parse. Use .parseAsync() instead. Where does this error come from?",
+"why": "$ZodAsyncError carries that message; sync parse throws it when a check returns a Promise",
+"shared_identifiers": [
+"parseAsync"
+],
+"source_url": "https://github.com/colinhacks/zod/issues/4980",
+"source_quote": "Uncaught Error: Encountered Promise during synchronous parse. Use .parseAsync() instead.",
+"kind": "error",
+"rivals": [
+"packages/zod/src/v4/core/parse.ts:27-27"
+]
+},
+{
+"id": "R7-typescript-06",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/locales/en.ts",
+"unit": "anonymous",
+"unit_start": 71,
+"unit_end": 129,
+"unit_tokens": 867,
+"position": "inside",
+"start_line": 73,
+"end_line": 78,
+"question": "zod.number().parse(Infinity) gives the confusing default error message \"Invalid input: expected number, received number\". Where is that message built? I assume it uses typeof.",
+"why": "the English locale invalid_type branch names the received type from parsedType(input)",
+"shared_identifiers": [],
+"source_url": "https://github.com/colinhacks/zod/issues/5186",
+"source_quote": "Invalid input: expected number, received number",
+"kind": "error",
+"rivals": []
+},
+{
+"id": "R7-typescript-07",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/locales/en.ts",
+"unit": "anonymous",
+"unit_start": 71,
+"unit_end": 129,
+"unit_tokens": 867,
+"position": "inside",
+"start_line": 90,
+"end_line": 95,
+"question": "z.string().length(4).parse(\"abc\") gives an error message with range wording (>=4) instead of exactly 4. Where is the .length() error message text decided?",
+"why": "the English locale too_small branch picks 'exactly ' only when issue.exact is set",
+"shared_identifiers": [],
+"source_url": "https://github.com/colinhacks/zod/issues/6176",
+"source_quote": "The error message uses range wording (e.g. `>=4` / `<=4`)",
+"kind": "where",
+"rivals": [
+"packages/zod/src/v4/locales/en.ts:83-88"
+]
+},
+{
+"id": "R7-typescript-08",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/core/util.ts",
+"unit": "anonymous",
+"unit_start": 530,
+"unit_end": 548,
+"unit_tokens": 162,
+"position": "inside",
+"start_line": 530,
+"end_line": 545,
+"question": "We see CSP errors in production because Zod checks new Function(\"\") to determine whether unsafe-eval is possible. Where is that check, and does z.config({ jitless: true }) skip it?",
+"why": "allowsEval returns false under globalConfig.jitless before probing new Function",
+"shared_identifiers": [],
+"source_url": "https://github.com/colinhacks/zod/issues/5789",
+"source_quote": "Zod checks `new Function(\"\")` to determine whether unsafe-eval is possible",
+"kind": "where",
+"rivals": []
+},
+{
+"id": "R7-typescript-10",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/core/to-json-schema.ts",
+"unit": "JSONSchemaGeneratorParams",
+"unit_start": 39,
+"unit_end": 74,
+"unit_tokens": 572,
+"position": "crossing",
+"start_line": 39,
+"end_line": 74,
+"question": "Is there an exclude option for toJSONSchema, like Pydantic's SkipJsonSchema? What options does toJSONSchema take?",
+"why": "the generator params: metadata, target, unrepresentable, override, io, cycles, reused, external; no exclude",
+"shared_identifiers": [],
+"source_url": "https://github.com/colinhacks/zod/issues/4826",
+"source_quote": "which prevents the enclosed type from being serialized in the JSON schema",
+"kind": "props-or-options",
+"rivals": []
+},
+{
+"id": "R7-tsx-03",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/LayerUI.tsx",
+"unit": "anonymous",
+"unit_start": 322,
+"unit_end": 461,
+"unit_tokens": 1199,
+"position": "past",
+"start_line": 441,
+"end_line": 447,
+"question": "How do I hide the default library button? Where is the button that opens the library rendered in the top right?",
+"why": "the top-right UI renders the default sidebar trigger unless view mode or the sidebar is docked",
+"shared_identifiers": [],
+"source_url": "https://github.com/excalidraw/excalidraw/issues/7425",
+"source_quote": "I would like to hide the button that opens the library.",
+"kind": "where",
+"rivals": [
+"packages/excalidraw/components/LayerUI.tsx:502-502"
+]
+},
+{
+"id": "R7-tsx-05",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/ImageExportDialog.tsx",
+"unit": "anonymous",
+"unit_start": 65,
+"unit_end": 357,
+"unit_tokens": 2241,
+"position": "past",
+"start_line": 225,
+"end_line": 238,
+"question": "Why does Export Image show the \"Only selected\" option only sometimes? It should always show (disabled if n/a).",
+"why": "the Only selected switch is rendered only when some element is selected",
+"shared_identifiers": [],
+"source_url": "https://github.com/excalidraw/excalidraw/issues/9050",
+"source_quote": "It will be nice to have a \"Viewport\" option in Export Image.",
+"kind": "behaviour",
+"rivals": []
+},
+{
+"id": "R7-tsx-06",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "excalidraw-app/App.tsx",
+"unit": "anonymous",
+"unit_start": 668,
+"unit_end": 678,
+"unit_tokens": 84,
+"position": "inside",
+"start_line": 668,
+"end_line": 678,
+"question": "The tab syncing handler can get triggered before the initial scene init is done, for example when the visibilitychange is triggered after confirming a modal. What triggers tab-sync?",
+"why": "the visibilitychange/focus listener calls syncData, which loads newer browser-storage state",
+"shared_identifiers": [],
+"source_url": "https://github.com/excalidraw/excalidraw/issues/5548",
+"source_quote": "the tab syncing handler can get triggered before the initial scene init is done",
+"kind": "callers",
+"rivals": [
+"excalidraw-app/App.tsx:598-612"
+]
+},
+{
+"id": "R7-tsx-07",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "excalidraw-app/collab/Collab.tsx",
+"unit": "anonymous",
+"unit_start": 334,
+"unit_end": 374,
+"unit_tokens": 344,
+"position": "inside",
+"start_line": 350,
+"end_line": 359,
+"question": "During the collab, an error message pops up \"Couldn't save to the backend database, the canvas seems to be too big. You should save the file locally to ensure you don't lose your work.\" Where does it come from, and why does it keep appearing?",
+"why": "a failed save whose error says 'is longer than ... bytes' sets the size-exceeded error dialog unless already notified",
+"shared_identifiers": [],
+"source_url": "https://github.com/excalidraw/excalidraw/issues/6221",
+"source_quote": "Couldn't save to the backend database, the canvas seems to be too big.",
+"kind": "error",
+"rivals": []
+},
+{
+"id": "R7-tsx-08",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/TTDDialog/TTDDialog.tsx",
+"unit": "anonymous",
+"unit_start": 30,
+"unit_end": 47,
+"unit_tokens": 163,
+"position": "inside",
+"start_line": 30,
+"end_line": 47,
+"question": "Using the @excalidraw/excalidraw package in my Next js App, it does not show the AI features like Text to Mermaid. How do I enable that part, and what does it need to be passed?",
+"why": "the text-to-diagram dialog needs onTextSubmit and a persistenceAdapter, and renders only when the ttd dialog is open",
+"shared_identifiers": [],
+"source_url": "https://github.com/excalidraw/excalidraw/issues/8988",
+"source_quote": "it does not show the AI features like `Text to Mermaid` and `Wireframe to Code`",
+"kind": "props-or-options",
+"rivals": []
+},
+{
+"id": "R7-tsx-10",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "excalidraw-app/App.tsx",
+"unit": "anonymous",
+"unit_start": 376,
+"unit_end": 1319,
+"unit_tokens": 8182,
+"position": "past",
+"start_line": 1127,
+"end_line": 1128,
+"question": "How to enable the command palette when using the excalidraw package? Where does excalidraw.com turn it on?",
+"why": "the excalidraw.com app renders <CommandPalette customCommandPaletteItems> as a child of Excalidraw",
+"shared_identifiers": [],
+"source_url": "https://github.com/excalidraw/excalidraw/issues/10047",
+"source_quote": "Also how do you change the default font families",
+"kind": "where",
+"rivals": [
+"excalidraw-app/components/AppMainMenu.tsx:39-39"
+]
+}
+],
+"r10": [
+{
+"id": "R10-python-01",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/logging.py",
+"unit": "wsgi_errors_stream",
+"unit_start": 15,
+"unit_end": 28,
+"unit_tokens": 180,
+"position": "inside",
+"start_line": 16,
+"end_line": 28,
+"question": "Where do my Flask app's log messages go when they are logged outside of any request, for example during startup?",
+"why": "sys.stderr; inside a request they go to the request's WSGI errors stream",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q18",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/logging.py:15-28"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/logging.py:15-28"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-02",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/views.py",
+"unit": "dispatch_request",
+"unit_start": 182,
+"unit_end": 191,
+"unit_tokens": 154,
+"position": "inside",
+"start_line": 185,
+"end_line": 188,
+"question": "With a class-based view that only handles GET, what happens when a client sends a HEAD request to it?",
+"why": "no HEAD handler exists, so the GET handler is used",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q39",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/views.py:182-191"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/views.py:182-191"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-03",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/cli.py",
+"unit": "load_dotenv",
+"unit_start": 698,
+"unit_end": 763,
+"unit_tokens": 648,
+"position": "inside",
+"start_line": 732,
+"end_line": 743,
+"question": "I have a .env file, but Flask prints a yellow tip about it and my variables are not set. What is going on?",
+"why": "python-dotenv is not installed; Flask prints a tip and loads nothing",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q09",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/cli.py:732-743"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/cli.py:732-743"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-04",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/ctx.py",
+"unit": "after_this_request",
+"unit_start": 118,
+"unit_end": 148,
+"unit_tokens": 257,
+"position": "inside",
+"start_line": 139,
+"end_line": 145,
+"question": "What happens if I ask Flask to run a function after just the current request, but I do it during app setup instead of inside a view?",
+"why": "RuntimeError: it only works while a request context is active",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q23",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/ctx.py:138-147"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/ctx.py:139-145"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-05",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/sessions.py",
+"unit": "open_session",
+"unit_start": 323,
+"unit_end": 335,
+"unit_tokens": 140,
+"position": "inside",
+"start_line": 331,
+"end_line": 335,
+"question": "If someone edits their session cookie by hand, what session does Flask give that request?",
+"why": "the signature check fails, so the request gets a new empty session",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q01",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/sessions.py:323-335"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/sessions.py:331-335"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-06",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/helpers.py",
+"unit": "get_flashed_messages",
+"unit_start": 360,
+"unit_end": 399,
+"unit_tokens": 418,
+"position": "inside",
+"start_line": 391,
+"end_line": 394,
+"question": "If my page template asks for the flashed messages twice in the same request, does the second call get them again or an empty list?",
+"why": "the same messages again; they are popped from the session once and kept for the rest of the request",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q33",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/helpers.py:391-398"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/helpers.py:391-394"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-07",
+"language": "python",
+"repo": "flask",
+"file": "src/flask/json/tag.py",
+"unit": "TagBytes",
+"unit_start": 159,
+"unit_end": 170,
+"unit_tokens": 115,
+"position": "inside",
+"start_line": 159,
+"end_line": 170,
+"question": "When I put raw bytes into the Flask session, how are they stored in the cookie and turned back into bytes?",
+"why": "base64 encoded to ASCII text, then base64 decoded on load",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q10",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/json/tag.py:159-170"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/flask/json/tag.py:159-170"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-08",
+"language": "python",
+"repo": "flask",
+"file": "examples/tutorial/flaskr/auth.py",
+"unit": "wrapped_view",
+"unit_start": 22,
+"unit_end": 27,
+"unit_tokens": 59,
+"position": "inside",
+"start_line": 22,
+"end_line": 27,
+"question": "In the Flask tutorial blog app, what happens when a visitor who is not logged in opens a page that needs a login?",
+"why": "they are redirected to the login page",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q27",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"examples/tutorial/flaskr/auth.py:19-29"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"examples/tutorial/flaskr/auth.py:19-29"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-09",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/hooks.py",
+"unit": "dispatch_hook",
+"unit_start": 32,
+"unit_end": 48,
+"unit_tokens": 174,
+"position": "inside",
+"start_line": 44,
+"end_line": 48,
+"question": "If my response hook function returns nothing, does requests keep the original response?",
+"why": "yes; a None return leaves the previous response in place",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q14",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/hooks.py:44-47"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/hooks.py:44-47"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-10",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/status_codes.py",
+"unit": "_init",
+"unit_start": 109,
+"unit_end": 125,
+"unit_tokens": 179,
+"position": "inside",
+"start_line": 110,
+"end_line": 114,
+"question": "Can I look up a status code by its name in capitals, like codes.NOT_FOUND, and not only in lowercase?",
+"why": "yes; every name is also set in upper case, except names starting with a slash or backslash",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q21",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/status_codes.py:109-114"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/status_codes.py:109-114"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-11",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/exceptions.py",
+"unit": "ConnectTimeout",
+"unit_start": 91,
+"unit_end": 95,
+"unit_tokens": 45,
+"position": "inside",
+"start_line": 91,
+"end_line": 95,
+"question": "If I only catch connection errors, will a timeout while connecting to the server still be caught?",
+"why": "yes; the connect-timeout error is both a connection error and a timeout",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q06",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/exceptions.py:91-95"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/exceptions.py:91-95"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-12",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/utils.py",
+"unit": "_validate_header_part",
+"unit_start": 1098,
+"unit_end": 1119,
+"unit_tokens": 259,
+"position": "inside",
+"start_line": 1103,
+"end_line": 1112,
+"question": "What happens if I pass a header whose value is a number instead of a string?",
+"why": "InvalidHeader is raised: header parts must be str or bytes",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q35",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/utils.py:1098-1112"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/utils.py:1103-1112"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-13",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/api.py",
+"unit": "request",
+"unit_start": 24,
+"unit_end": 71,
+"unit_tokens": 895,
+"position": "past",
+"start_line": 67,
+"end_line": 71,
+"question": "Does a one-off requests.get call leave its connections open after it returns?",
+"why": "no; it runs inside a with-block session that is closed after the call",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q30",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/api.py:70-71"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/api.py:70-71"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-14",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/models.py",
+"unit": "__iter__",
+"unit_start": 857,
+"unit_end": 859,
+"unit_tokens": 49,
+"position": "inside",
+"start_line": 857,
+"end_line": 859,
+"question": "When I loop straight over a response object in a for loop, how big are the pieces I get?",
+"why": "128 bytes per chunk",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q13",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/models.py:857-859"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/models.py:857-859"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-15",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/structures.py",
+"unit": "__eq__",
+"unit_start": 80,
+"unit_end": 86,
+"unit_tokens": 108,
+"position": "inside",
+"start_line": 80,
+"end_line": 86,
+"question": "Are a response's headers equal to a plain dict that has the same headers in different capitalization?",
+"why": "yes; equality compares the lowercased keys",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q17",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/structures.py:80-86"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/structures.py:80-86"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-python-16",
+"language": "python",
+"repo": "requests",
+"file": "src/requests/sessions.py",
+"unit": "merge_setting",
+"unit_start": 76,
+"unit_end": 105,
+"unit_tokens": 284,
+"position": "inside",
+"start_line": 99,
+"end_line": 103,
+"question": "My session sends a header on every call. How can one single request go out without that header?",
+"why": "set that header to None on the request; keys set to None are removed after merging",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q38",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/sessions.py:96-103"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/requests/sessions.py:99-103"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-javascript-01",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/scales/scale.linearbase.js",
+"unit": "getTickLimit",
+"unit_start": 213,
+"unit_end": 235,
+"unit_tokens": 225,
+"position": "inside",
+"start_line": 219,
+"end_line": 224,
+"question": "I set a very small step size on a number axis and get a console warning. What is the most ticks Chart.js will draw?",
+"why": "1000; the tick count is capped and a warning is logged",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q08",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/scales/scale.linearbase.js:219-224"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/scales/scale.linearbase.js:216-224"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-javascript-02",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/scales/scale.time.js",
+"unit": "_generate",
+"unit_start": 450,
+"unit_end": 489,
+"unit_tokens": 480,
+"position": "inside",
+"start_line": 473,
+"end_line": 476,
+"question": "Why does my time axis throw an error saying two dates are too far apart?",
+"why": "the range covers more than 100000 steps of the time unit; it throws so the browser does not freeze",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q36",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/scales/scale.time.js:473-476"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/scales/scale.time.js:474-475"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-javascript-03",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.ticks.js",
+"unit": "numeric",
+"unit_start": 28,
+"unit_end": 60,
+"unit_tokens": 399,
+"position": "inside",
+"start_line": 37,
+"end_line": 42,
+"question": "When do the labels on a number axis switch to scientific notation?",
+"why": "when the largest tick is below 1e-4 or above 1e15 and there is more than one tick",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q22",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/core/core.ticks.js:37-42"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/core/core.ticks.js:37-42"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-javascript-04",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/platform/platform.dom.js",
+"unit": "initCanvas",
+"unit_start": 41,
+"unit_end": 91,
+"unit_tokens": 483,
+"position": "inside",
+"start_line": 62,
+"end_line": 65,
+"question": "Why does my chart's canvas become display: block after Chart.js takes it over?",
+"why": "Chart.js forces block (unless already set) to avoid inline spacing that breaks responsive resizing",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q31",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/platform/platform.dom.js:62-65"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/platform/platform.dom.js:62-65"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-javascript-05",
+"language": "javascript",
+"repo": "chartjs",
+"file": "src/core/core.animations.defaults.js",
+"unit": "applyAnimationsDefaults",
+"unit_start": 4,
+"unit_end": 72,
+"unit_tokens": 342,
+"position": "inside",
+"start_line": 43,
+"end_line": 47,
+"question": "Does my chart animate when the browser window is resized?",
+"why": "no; the resize transition has an animation duration of 0",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q24",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/core/core.animations.defaults.js:43-47"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/core/core.animations.defaults.js:43-47"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-typescript-01",
+"language": "typescript",
+"repo": "chartjs",
+"file": "src/helpers/helpers.canvas.ts",
+"unit": "drawPointLegend",
+"unit_start": 167,
+"unit_end": 308,
+"unit_tokens": 1846,
+"position": "inside",
+"start_line": 180,
+"end_line": 190,
+"question": "If I use a picture as the point style, does Chart.js resize it to the point radius?",
+"why": "no; the image is drawn at its own width and height, centered on the point and rotated",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q28",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/helpers/helpers.canvas.ts:180-190"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/helpers/helpers.canvas.ts:180-190"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-typescript-02",
+"language": "typescript",
+"repo": "chartjs",
+"file": "src/helpers/helpers.color.ts",
+"unit": "getHoverColor",
+"unit_start": 28,
+"unit_end": 32,
+"unit_tokens": 56,
+"position": "inside",
+"start_line": 28,
+"end_line": 32,
+"question": "If my bars use a gradient fill, does Chart.js darken it on hover the way it does a plain color?",
+"why": "no; gradients and patterns are returned unchanged, plain colors are saturated and darkened",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q40",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/helpers/helpers.color.ts:28-32"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/helpers/helpers.color.ts:28-32"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-typescript-03",
+"language": "typescript",
+"repo": "chartjs",
+"file": "src/helpers/helpers.dom.ts",
+"unit": "retinaScale",
+"unit_start": 208,
+"unit_end": 242,
+"unit_tokens": 411,
+"position": "inside",
+"start_line": 222,
+"end_line": 228,
+"question": "Why does Chart.js write pixel width and height into my canvas's inline style?",
+"why": "with no style set, the larger render size would be used as display size and the chart would look too big",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q03",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/helpers/helpers.dom.ts:222-228"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"src/helpers/helpers.dom.ts:222-228"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-tsx-01",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/Toast.tsx",
+"unit": "anonymous",
+"unit_start": 23,
+"unit_end": 78,
+"unit_tokens": 429,
+"position": "inside",
+"start_line": 54,
+"end_line": 57,
+"question": "Does a notification message in Excalidraw stay on screen while I hover my mouse over it?",
+"why": "yes; hovering clears the auto-close timer and leaving restarts it",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q02",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/excalidraw/components/Toast.tsx:54-57"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/excalidraw/components/Toast.tsx:54-57"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-tsx-02",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/CursorHint.tsx",
+"unit": "anonymous",
+"unit_start": 162,
+"unit_end": 192,
+"unit_tokens": 256,
+"position": "inside",
+"start_line": 176,
+"end_line": 183,
+"question": "Does the hint that follows my mouse cursor go away as soon as I start drawing?",
+"why": "yes; any pointer down hides it at once",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q34",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/excalidraw/components/CursorHint.tsx:176-183"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/excalidraw/components/CursorHint.tsx:176-183"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-tsx-03",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "packages/excalidraw/components/Tooltip.tsx",
+"unit": "anonymous",
+"unit_start": 163,
+"unit_end": 204,
+"unit_tokens": 262,
+"position": "inside",
+"start_line": 192,
+"end_line": 203,
+"question": "When I move my mouse from one toolbar button to the next, why does the second tooltip appear right away without the usual wait?",
+"why": "a tooltip hidden less than the warm window (300 ms) ago means the next one shows at once, without the delay",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q29",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/excalidraw/components/Tooltip.tsx:190-203"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/excalidraw/components/Tooltip.tsx:190-203"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-tsx-04",
+"language": "tsx",
+"repo": "excalidraw",
+"file": "excalidraw-app/share/QRCode.tsx",
+"unit": "anonymous",
+"unit_start": 8,
+"unit_end": 56,
+"unit_tokens": 323,
+"position": "inside",
+"start_line": 18,
+"end_line": 38,
+"question": "If the QR code for a share link cannot be made, what does the share dialog show in its place?",
+"why": "nothing; the component renders no element on error",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q16",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"excalidraw-app/share/QRCode.tsx:36-38"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"excalidraw-app/share/QRCode.tsx:18-38"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-typescript-04",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/excalidraw/data/library.ts",
+"unit": "anonymous",
+"unit_start": 509,
+"unit_end": 522,
+"unit_tokens": 162,
+"position": "inside",
+"start_line": 509,
+"end_line": 522,
+"question": "Will Excalidraw accept a library link hosted on a subdomain of an allowed library site?",
+"why": "yes; the host may be the allowed host or any subdomain of it, and the path must start with the allowed path",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q11",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/excalidraw/data/library.ts:506-527"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/excalidraw/data/library.ts:506-522"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-typescript-05",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "excalidraw-app/data/index.ts",
+"unit": "anonymous",
+"unit_start": 138,
+"unit_end": 146,
+"unit_tokens": 116,
+"position": "inside",
+"start_line": 138,
+"end_line": 146,
+"question": "When I open a live collaboration link, why do I get an alert about an invalid encryption key?",
+"why": "the key part of the link is not 22 characters long",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q07",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"excalidraw-app/data/index.ts:138-146"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"excalidraw-app/data/index.ts:138-146"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-typescript-06",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "packages/excalidraw/data/index.ts",
+"unit": "anonymous",
+"unit_start": 99,
+"unit_end": 228,
+"unit_tokens": 1106,
+"position": "past",
+"start_line": 212,
+"end_line": 219,
+"question": "Copying my drawing to the clipboard as an image fails in Firefox. Why does Excalidraw show an extra hint?",
+"why": "a TypeError on Firefox suggests the clipboard image API is turned off, so a hint about enabling it is added",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q05",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/excalidraw/data/index.ts:212-222"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/excalidraw/data/index.ts:212-222"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-typescript-07",
+"language": "typescript",
+"repo": "excalidraw",
+"file": "excalidraw-app/data/cacheMermaidChunks.ts",
+"unit": "anonymous",
+"unit_start": 38,
+"unit_end": 41,
+"unit_tokens": 37,
+"position": "inside",
+"start_line": 38,
+"end_line": 41,
+"question": "If I open the text-to-diagram dialog while offline, will Excalidraw try again later to save the Mermaid files for offline use?",
+"why": "yes; a failed fetch resets the cache attempt, so it retries the next time the dialog opens",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q26",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"excalidraw-app/data/cacheMermaidChunks.ts:21-42"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"excalidraw-app/data/cacheMermaidChunks.ts:25-41"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-typescript-08",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/locales/de.ts",
+"unit": "anonymous",
+"unit_start": 5,
+"unit_end": 115,
+"unit_tokens": 1525,
+"position": "inside",
+"start_line": 22,
+"end_line": 22,
+"question": "In Zod's German error messages, what is an email address called when its format is wrong?",
+"why": "E-Mail-Adresse",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q12",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/zod/src/v4/locales/de.ts:18-22"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/zod/src/v4/locales/de.ts:22-22"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-typescript-09",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/core/api.ts",
+"unit": "_stringbool",
+"unit_start": 1787,
+"unit_end": 1852,
+"unit_tokens": 806,
+"position": "inside",
+"start_line": 1797,
+"end_line": 1798,
+"question": "When Zod turns a yes/no style string into a boolean, which words count as true and which as false by default?",
+"why": "true,1,yes,on,y,enabled and false,0,no,off,n,disabled (case-insensitive by default)",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q25",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/zod/src/v4/core/api.ts:1797-1802"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/zod/src/v4/core/api.ts:1797-1798"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-typescript-10",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v4/core/regexes.ts",
+"unit": "module_77_112",
+"unit_start": 77,
+"unit_end": 112,
+"unit_tokens": 2142,
+"position": "past",
+"start_line": 95,
+"end_line": 96,
+"question": "How many digits can a phone number have and still pass Zod's E.164 phone check?",
+"why": "7 to 15 digits after the plus sign, first digit 1-9",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q37",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/zod/src/v4/core/regexes.ts:96-96"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/zod/src/v4/core/regexes.ts:96-96"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-typescript-11",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v3/locales/en.ts",
+"unit": "anonymous",
+"unit_start": 4,
+"unit_end": 122,
+"unit_tokens": 1341,
+"position": "past",
+"start_line": 64,
+"end_line": 67,
+"question": "In Zod 3, what default error message does a string that is too short get?",
+"why": "String must contain at least / exactly / over N character(s)",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q15",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/zod/src/v3/locales/en.ts:64-67"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/zod/src/v3/locales/en.ts:64-67"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-typescript-12",
+"language": "typescript",
+"repo": "zod",
+"file": "packages/zod/src/v3/helpers/util.ts",
+"unit": "anonymous",
+"unit_start": 175,
+"unit_end": 224,
+"unit_tokens": 364,
+"position": "inside",
+"start_line": 185,
+"end_line": 186,
+"question": "In Zod 3, if I pass NaN where a number is expected, what type does the error say it received?",
+"why": "nan",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q32",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/zod/src/v3/helpers/util.ts:185-186"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/zod/src/v3/helpers/util.ts:186-186"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-tsx-05",
+"language": "tsx",
+"repo": "zod",
+"file": "packages/docs/components/copy-markdown-button.tsx",
+"unit": "anonymous",
+"unit_start": 14,
+"unit_end": 22,
+"unit_tokens": 84,
+"position": "inside",
+"start_line": 14,
+"end_line": 18,
+"question": "On a Zod docs page, after I click Copy markdown, how long does the check mark stay?",
+"why": "2 seconds",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q20",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/docs/components/copy-markdown-button.tsx:14-18"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/docs/components/copy-markdown-button.tsx:17-18"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-tsx-06",
+"language": "tsx",
+"repo": "zod",
+"file": "packages/docs/components/heading.tsx",
+"unit": "Heading",
+"unit_start": 12,
+"unit_end": 48,
+"unit_tokens": 468,
+"position": "inside",
+"start_line": 15,
+"end_line": 22,
+"question": "When I click a section heading on a Zod docs page, what web address does the link take me to?",
+"why": "?id=<id>#<id>; only headings with an id get a link",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q19",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/docs/components/heading.tsx:19-22"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/docs/components/heading.tsx:19-22"
+],
+"copied_words": "no"
+}
+}
+},
+{
+"id": "R10-tsx-07",
+"language": "tsx",
+"repo": "zod",
+"file": "packages/docs/components/scroller.tsx",
+"unit": "handleScroll",
+"unit_start": 23,
+"unit_end": 28,
+"unit_tokens": 79,
+"position": "inside",
+"start_line": 23,
+"end_line": 28,
+"question": "If a Zod docs link has both an id query parameter and a #anchor, which one decides where the page scrolls?",
+"why": "the id query parameter wins; the #anchor is only the fallback",
+"shared_identifiers": [],
+"status": "frozen",
+"reader_id": "Q04",
+"readers": {
+"A": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/docs/components/scroller.tsx:23-28"
+],
+"copied_words": "no"
+},
+"B": {
+"verdict": "KEEP",
+"category": "one",
+"spans": [
+"packages/docs/components/scroller.tsx:23-28"
+],
+"copied_words": "no"
+}
+}
+}
+]
+}

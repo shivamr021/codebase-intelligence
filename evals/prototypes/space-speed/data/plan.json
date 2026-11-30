@@ -1,0 +1,117 @@
+[
+ {
+  "model": "jina",
+  "variant": "V0",
+  "kind": "v0"
+ },
+ {
+  "model": "jina",
+  "variant": "V1",
+  "kind": "overlay",
+  "run1": "../shared/data/runs/20261121-163449-p4-lab2-speed-jina-V1/scores-run1-dev500.jsonl"
+ },
+ {
+  "model": "jina",
+  "variant": "V2",
+  "kind": "full",
+  "run1": "../shared/data/runs/20261121-163449-p4-lab2-speed-jina-V2/scores-run1-dev.jsonl",
+  "run2": "../shared/data/runs/20261121-163449-p4-lab2-speed-jina-V2/scores-run2-dev.jsonl",
+  "run2_batchmates": "../shared/data/runs/20261121-163449-p4-lab2-speed-jina-V2/scores-run2-dev500.jsonl"
+ },
+ {
+  "model": "jina",
+  "variant": "V4-512",
+  "kind": "overlay",
+  "run1": "../shared/data/runs/20261121-163449-p4-lab2-speed-jina-V4-512/scores-run1-over512.jsonl",
+  "run2": "../shared/data/runs/20261121-163449-p4-lab2-speed-jina-V4-512/scores-run2-over512.jsonl"
+ },
+ {
+  "model": "jina",
+  "variant": "V5",
+  "kind": "resort",
+  "k": 20,
+  "keep_tail": true
+ },
+ {
+  "model": "jina",
+  "variant": "V6",
+  "kind": "resort",
+  "k": 30,
+  "keep_tail": false
+ },
+ {
+  "model": "gte",
+  "variant": "V0",
+  "kind": "v0"
+ },
+ {
+  "model": "gte",
+  "variant": "V1",
+  "kind": "overlay",
+  "run1": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V1/scores-run1-dev500.jsonl"
+ },
+ {
+  "model": "gte",
+  "variant": "V2",
+  "kind": "full",
+  "run1": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V2/scores-run1-dev.jsonl",
+  "run2": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V2/scores-run2-dev.jsonl",
+  "run2_batchmates": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V2/scores-run2-dev500.jsonl"
+ },
+ {
+  "model": "gte",
+  "variant": "X-fp32onnx",
+  "kind": "overlay",
+  "run1": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-X-fp32onnx/scores-run1-gate50.jsonl"
+ },
+ {
+  "model": "gte",
+  "variant": "V3",
+  "kind": "full",
+  "run1": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V3/scores-run1-dev.jsonl",
+  "run2": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V3/scores-run2-dev.jsonl",
+  "run2_batchmates": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V3/scores-run2-dev500.jsonl"
+ },
+ {
+  "model": "gte",
+  "variant": "V4-512",
+  "kind": "overlay",
+  "run1": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V4-512/scores-run1-over512.jsonl",
+  "run2": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V4-512/scores-run2-over512.jsonl"
+ },
+ {
+  "model": "gte",
+  "variant": "V4-1024",
+  "kind": "overlay",
+  "run1": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V4-1024/scores-run1-over1024.jsonl",
+  "run2": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V4-1024/scores-run2-over1024.jsonl"
+ },
+ {
+  "model": "gte",
+  "variant": "V5",
+  "kind": "resort",
+  "k": 20,
+  "keep_tail": true
+ },
+ {
+  "model": "gte",
+  "variant": "V6",
+  "kind": "resort",
+  "k": 30,
+  "keep_tail": false
+ },
+ {
+  "model": "gte",
+  "variant": "V1+V3",
+  "kind": "full",
+  "run1": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V1+V3/scores-run1-dev.jsonl",
+  "run2": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V1+V3/scores-run2-dev.jsonl"
+ },
+ {
+  "model": "gte",
+  "variant": "V1+V4-512",
+  "kind": "full",
+  "run1": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V1+V4-512/scores-run1-dev.jsonl",
+  "run2": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V1+V4-512/scores-run2-dev500.jsonl"
+ }
+]

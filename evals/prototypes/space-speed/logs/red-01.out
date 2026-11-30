@@ -1,0 +1,53 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+____________ test_edge_ratio_noisy_cut_at_1_15[1.15-1.0-1.15-False] ____________
+
+t1 = 1.15, t2 = 1.0, want_ratio = 1.15, want = False
+
+    @pytest.mark.parametrize("t1, t2, want_ratio, want", [(1.15, 1.0, 1.15, False), (1.0, 1.15, 1.15, False),
+                                                          (1.16, 1.0, 1.16, True), (2.0, 2.32, 1.16, True)])
+    def test_edge_ratio_noisy_cut_at_1_15(t1, t2, want_ratio, want):
+>       from marks import ratio_marks
+E       ModuleNotFoundError: No module named 'marks'
+
+test_speed.py:16: ModuleNotFoundError
+____________ test_edge_ratio_noisy_cut_at_1_15[1.0-1.15-1.15-False] ____________
+
+t1 = 1.0, t2 = 1.15, want_ratio = 1.15, want = False
+
+    @pytest.mark.parametrize("t1, t2, want_ratio, want", [(1.15, 1.0, 1.15, False), (1.0, 1.15, 1.15, False),
+                                                          (1.16, 1.0, 1.16, True), (2.0, 2.32, 1.16, True)])
+    def test_edge_ratio_noisy_cut_at_1_15(t1, t2, want_ratio, want):
+>       from marks import ratio_marks
+E       ModuleNotFoundError: No module named 'marks'
+
+test_speed.py:16: ModuleNotFoundError
+____________ test_edge_ratio_noisy_cut_at_1_15[1.16-1.0-1.16-True] _____________
+
+t1 = 1.16, t2 = 1.0, want_ratio = 1.16, want = True
+
+    @pytest.mark.parametrize("t1, t2, want_ratio, want", [(1.15, 1.0, 1.15, False), (1.0, 1.15, 1.15, False),
+                                                          (1.16, 1.0, 1.16, True), (2.0, 2.32, 1.16, True)])
+    def test_edge_ratio_noisy_cut_at_1_15(t1, t2, want_ratio, want):
+>       from marks import ratio_marks
+E       ModuleNotFoundError: No module named 'marks'
+
+test_speed.py:16: ModuleNotFoundError
+____________ test_edge_ratio_noisy_cut_at_1_15[2.0-2.32-1.16-True] _____________
+
+t1 = 2.0, t2 = 2.32, want_ratio = 1.16, want = True
+
+    @pytest.mark.parametrize("t1, t2, want_ratio, want", [(1.15, 1.0, 1.15, False), (1.0, 1.15, 1.15, False),
+                                                          (1.16, 1.0, 1.16, True), (2.0, 2.32, 1.16, True)])
+    def test_edge_ratio_noisy_cut_at_1_15(t1, t2, want_ratio, want):
+>       from marks import ratio_marks
+E       ModuleNotFoundError: No module named 'marks'
+
+test_speed.py:16: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_edge_ratio_noisy_cut_at_1_15[1.15-1.0-1.15-False]
+FAILED test_speed.py::test_edge_ratio_noisy_cut_at_1_15[1.0-1.15-1.15-False]
+FAILED test_speed.py::test_edge_ratio_noisy_cut_at_1_15[1.16-1.0-1.16-True]
+FAILED test_speed.py::test_edge_ratio_noisy_cut_at_1_15[2.0-2.32-1.16-True]
+4 failed in 0.01s
+exit 1

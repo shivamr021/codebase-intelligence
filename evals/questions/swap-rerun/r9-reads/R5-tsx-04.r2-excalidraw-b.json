@@ -1,0 +1,24 @@
+{
+ "id": "R5-tsx-04",
+ "reader": "r2-excalidraw-b",
+ "packet": {
+  "stem": "When the host app supplies an onThemeChange callback, what does the theme toggle do with the new theme instead of changing it itself?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/actions/actionCanvas.tsx:461-464"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/actions/actionCanvas.tsx:461-464": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/excalidraw/actions/actionCanvas.tsx",
+  "packages/excalidraw/components/main-menu/DefaultItems.tsx",
+  "packages/excalidraw/types.ts",
+  "packages/excalidraw/index.tsx",
+  "excalidraw-app/App.tsx"
+ ]
+}

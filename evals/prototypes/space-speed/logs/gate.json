@@ -1,0 +1,30 @@
+{
+ "jina": {
+  "ok": true,
+  "max_abs_diff": 0.0,
+  "pairs": 50,
+  "flat": false,
+  "tol": 0.0001,
+  "cache": "../shared/data/runs/20261121-162613-p4-lab2-speed-gate/scores-jina-V0-gate50.jsonl",
+  "threads": 8
+ },
+ "gte": {
+  "ok": true,
+  "max_abs_diff": 1.430511474609375e-06,
+  "pairs": 50,
+  "flat": false,
+  "tol": 0.0001,
+  "cache": "../shared/data/runs/20261121-162613-p4-lab2-speed-gate/scores-gte-V0-gate50.jsonl",
+  "threads": 8
+ },
+ "jina_resort": {
+  "same_order_as_6d_path": 120,
+  "dev": 99,
+  "saved_dev": 99
+ },
+ "gte_resort": {
+  "same_order_as_6d_path": 120,
+  "dev": 101,
+  "saved_dev": 101
+ }
+}

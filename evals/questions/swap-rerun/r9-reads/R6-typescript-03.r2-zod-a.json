@@ -1,0 +1,23 @@
+{
+ "id": "R6-typescript-03",
+ "reader": "r2-zod-a",
+ "packet": {
+  "stem": "When comparing two schema instances' own properties, how is a getter/setter pair judged to be created per instance?",
+  "repo": "zod",
+  "pin": "e32e08836e451e26f53f5ff6efe4fb92b07a47ad",
+  "candidates": [
+   "packages/bench/memory/survey.ts:23-24",
+   "packages/bench/memory/own-props.ts:21-24"
+  ]
+ },
+ "answers": {
+  "packages/bench/memory/survey.ts:23-24": true,
+  "packages/bench/memory/own-props.ts:21-24": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "packages/bench/memory/survey.ts",
+  "packages/bench/memory/own-props.ts"
+ ]
+}

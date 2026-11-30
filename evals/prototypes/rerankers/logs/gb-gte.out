@@ -1,0 +1,6 @@
+| row | dev strict@5 | held-out strict@5 | dev fixes vs 6d | dev losses vs 6d |
+|---|---|---|---|---|
+| gte-6d 6r2 (siblings of the top 10 windows) | 105/120 | 29/40 | 9 R4-python-14, R4-python-15, R4-tsx-07, R4-tsx-09, R4-typescript-10, R5-python-02, R5-tsx-03, R5-tsx-09, R5-typescript-10 | 3 R4-typescript-12, R5-python-08, R5-typescript-04 |
+| gte-6d +I9 T=3 | 105/120 | 29/40 | 9 R4-python-14, R4-python-15, R4-tsx-07, R4-tsx-09, R4-typescript-10, R5-python-02, R5-tsx-03, R5-tsx-09, R5-typescript-10 | 3 R4-typescript-12, R5-python-08, R5-typescript-04 |
+| gte-6d +I12 h=0 | 103/120 | 30/40 | 8 R4-python-14, R4-python-15, R4-tsx-09, R4-typescript-10, R5-python-02, R5-tsx-03, R5-tsx-09, R5-typescript-10 | 4 R4-python-12, R4-typescript-12, R5-python-08, R5-typescript-04 |
+| gte-6d +I1 | 103/120 | 30/40 | 8 R4-python-14, R4-python-15, R4-tsx-09, R4-typescript-10, R5-python-02, R5-tsx-03, R5-tsx-09, R5-typescript-10 | 4 R4-python-12, R4-typescript-12, R5-python-08, R5-typescript-04 |

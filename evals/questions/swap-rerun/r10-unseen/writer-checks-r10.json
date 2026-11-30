@@ -1,0 +1,1325 @@
+{
+ "about": "writer's 6-check log for r10 candidates; readers never get this file",
+ "checks": {
+  "R10-python-01": {
+   "gold": "src/flask/logging.py:16-28",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'sys.stderr|wsgi.errors' src: only logging.py:18,26,28 (create_logger docstring logging.py:69 names the stream, not stderr)"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/flask/logging.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "logging.py:25-28: no active request -> returns sys.stderr; default_handler uses it (logging.py:52)"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "13 lines <= CAP 30 (questions.py:31); expected answer inside span: 'sys.stderr' at logging.py:28 and :18",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-02": {
+   "gold": "src/flask/views.py:185-188",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'HEAD' src: views.py:185-188 is the only handler fallback; scaffold.py:360,408 and app.py:586 are routing/method lists, not which handler runs"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/flask/views.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "views.py:183-188: meth is None and method == HEAD -> getattr(self,'get')"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "4 lines <= CAP 30 (questions.py:31); expected answer inside span: HEAD->get fallback at views.py:187-188",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-03": {
+   "gold": "src/flask/cli.py:732-743",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg '.env files present' : only cli.py:737; other .env mentions (cli.py:522,543-560) are option help text"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/flask/cli.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "cli.py:732-743: ImportError on dotenv and a .env/.flaskenv file present -> yellow secho, return False"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "12 lines <= CAP 30 (questions.py:31); expected answer inside span: 'Install python-dotenv' tip and fg='yellow' at cli.py:737-740",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-04": {
+   "gold": "src/flask/ctx.py:139-145",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg \"after_this_request' can only\": only ctx.py:143; its own docstring ctx.py:123-124 is in the same function"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/flask/ctx.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "ctx.py:139-145: no app ctx or no request -> RuntimeError"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "7 lines <= CAP 30 (questions.py:31); expected answer inside span: RuntimeError text at ctx.py:142-145",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-05": {
+   "gold": "src/flask/sessions.py:331-335",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'BadSignature' src: only sessions.py:10 (import) and :334"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/flask/sessions.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "sessions.py:331-335: s.loads raises BadSignature on a tampered value -> session_class()"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "5 lines <= CAP 30 (questions.py:31); expected answer inside span: except BadSignature -> empty session at sessions.py:334-335",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-06": {
+   "gold": "src/flask/helpers.py:391-394",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg '_flashes' src: read path only helpers.py:391-394; helpers.py:348-350 writes, ctx.py:322 inits to None"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/flask/helpers.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "helpers.py:391-394: first call pops into app_ctx._flashes; later calls reuse it"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "4 lines <= CAP 30 (questions.py:31); expected answer inside span: cache on app_ctx._flashes at helpers.py:391-394",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-07": {
+   "gold": "src/flask/json/tag.py:159-170",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'b64|bytes' src/flask/json src/flask/sessions.py: only tag.py:47-48,164-170 (tag.py:228 is a docstring list)"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/flask/json/tag.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "tag.py:163-170: isinstance bytes -> b64encode; to_python b64decode; session serializer is tagged JSON (sessions.py:300)"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "12 lines <= CAP 30 (questions.py:31); expected answer inside span: b64encode/b64decode at tag.py:167,170",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-08": {
+   "gold": "examples/tutorial/flaskr/auth.py:22-27",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'def login_required' examples: only auth.py:19; blog.py only applies it"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('examples/tutorial/flaskr/auth.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "auth.py:24-25: g.user is None -> redirect(url_for('auth.login'))"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "6 lines <= CAP 30 (questions.py:31); expected answer inside span: redirect to auth.login at auth.py:25",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-09": {
+   "gold": "src/requests/hooks.py:44-48",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "dispatch_hook defined only in hooks.py:32; sessions.py only calls it"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/requests/hooks.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "hooks.py:45-47: result replaces hook_data only if not None"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "5 lines <= CAP 30 (questions.py:31); expected answer inside span: 'if _hook_data is not None' at hooks.py:46",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-10": {
+   "gold": "src/requests/status_codes.py:110-114",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "setattr on codes only in status_codes.py:112-114"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/requests/status_codes.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "status_codes.py:113-114: upper-case alias set for each title"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "5 lines <= CAP 30 (questions.py:31); expected answer inside span: setattr(codes, title.upper(), code) at status_codes.py:114",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "codes.NOT_FOUND is the public API name a user types; it is not in the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-11": {
+   "gold": "src/requests/exceptions.py:91-95",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "class hierarchy only in exceptions.py:91; adapters.py raises it but does not decide what catches it"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/requests/exceptions.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "exceptions.py:91: ConnectTimeout(ConnectionError, Timeout)"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "5 lines <= CAP 30 (questions.py:31); expected answer inside span: bases at exceptions.py:91",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-12": {
+   "gold": "src/requests/utils.py:1103-1112",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'must be of type str or bytes': only utils.py:1111; exceptions.py:122-123 only names the class"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/requests/utils.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "models.py:570-572 calls check_header_validity on every header; int is neither str nor bytes -> utils.py:1108-1112"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "10 lines <= CAP 30 (questions.py:31); expected answer inside span: raise InvalidHeader at utils.py:1109-1112",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-13": {
+   "gold": "src/requests/api.py:67-71",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "the with-Session wrapper is only api.py:70; the other api.py helpers call request()"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/requests/api.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "api.py:70-71: with sessions.Session() as session"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "5 lines <= CAP 30 (questions.py:31); expected answer inside span: comment about sockets at api.py:67-69 and with-block at :70",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-14": {
+   "gold": "src/requests/models.py:857-859",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'iter_content\\(128' : only models.py:859"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/requests/models.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "models.py:857-859: __iter__ returns iter_content(128)"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "3 lines <= CAP 30 (questions.py:31); expected answer inside span: 128 at models.py:859",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-15": {
+   "gold": "src/requests/structures.py:80-86",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "equality logic only structures.py:80-86; docstring structures.py:42-44 covers keys that clash, a different case"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/requests/structures.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "structures.py:81-86: Mapping other -> wrapped and compared by lower_items"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "7 lines <= CAP 30 (questions.py:31); expected answer inside span: dict(self.lower_items()) == ... at structures.py:86",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-python-16": {
+   "gold": "src/requests/sessions.py:99-103",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'v is None' : only sessions.py:101 drops None keys"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/requests/sessions.py') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "sessions.py:547 merges headers via merge_setting; sessions.py:101-103 deletes None keys"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "5 lines <= CAP 30 (questions.py:31); expected answer inside span: none_keys removal at sessions.py:101-103",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-javascript-01": {
+   "gold": "src/scales/scale.linearbase.js:219-224",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'Limiting to' src: only scale.linearbase.js:222"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/scales/scale.linearbase.js') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "scale.linearbase.js:220-224: ceil(max/step)-floor(min/step)+1 > 1000 -> warn, cap"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "6 lines <= CAP 30 (questions.py:31); expected answer inside span: maxTicks = 1000 at scale.linearbase.js:223",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-javascript-02": {
+   "gold": "src/scales/scale.time.js:473-476",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'too far apart' src: only scale.time.js:475"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/scales/scale.time.js') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "scale.time.js:474: adapter.diff(max,min,minor) > 100000*stepSize -> throw"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "4 lines <= CAP 30 (questions.py:31); expected answer inside span: comment and throw at scale.time.js:473-475",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "'too far apart' is the error text the user sees",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-javascript-03": {
+   "gold": "src/core/core.ticks.js:37-42",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'scientific' src: only core.ticks.js:38,41"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/core/core.ticks.js') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "core.ticks.js:37-42: ticks.length > 1 and maxTick out of range -> notation scientific"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "6 lines <= CAP 30 (questions.py:31); expected answer inside span: 1e-4 / 1e+15 bounds at core.ticks.js:40",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-javascript-04": {
+   "gold": "src/platform/platform.dom.js:62-65",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg \"display = |'block'\" src: only platform.dom.js:65 sets it"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/platform/platform.dom.js') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "platform.dom.js:65: style.display = style.display || 'block'"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "4 lines <= CAP 30 (questions.py:31); expected answer inside span: reason comment and assignment at platform.dom.js:62-65",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "'display: block' is the CSS the user sees in the page",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-javascript-05": {
+   "gold": "src/core/core.animations.defaults.js:43-47",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg \"resize: {|'resize'\" src: transition default only core.animations.defaults.js:43-47; platform.dom.js:179,235 only listen for the event"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/core/core.animations.defaults.js') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "core.animations.defaults.js:43-46: transitions.resize.animation.duration = 0"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "5 lines <= CAP 30 (questions.py:31); expected answer inside span: duration: 0 at core.animations.defaults.js:45",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-typescript-01": {
+   "gold": "src/helpers/helpers.canvas.ts:180-190",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'drawImage(style' src: only helpers.canvas.ts:186"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/helpers/helpers.canvas.ts') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "helpers.canvas.ts:182-188: image or canvas style -> drawImage with style.width/height, return before radius use"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "11 lines <= CAP 30 (questions.py:31); expected answer inside span: drawImage(style, -style.width / 2, ...) at helpers.canvas.ts:186",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-typescript-02": {
+   "gold": "src/helpers/helpers.color.ts:28-32",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "hover color recipe only helpers.color.ts:28-32; core.defaults.js:62-64 only wires it"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/helpers/helpers.color.ts') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "helpers.color.ts:29-31: isPatternOrGradient -> value"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "5 lines <= CAP 30 (questions.py:31); expected answer inside span: passthrough and saturate/darken at helpers.color.ts:29-31",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-typescript-03": {
+   "gold": "src/helpers/helpers.dom.ts:222-228",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'canvas.style.height = ' src: only helpers.dom.ts:226"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('src/helpers/helpers.dom.ts') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "helpers.dom.ts:225-227: no style height/width (or forced) -> style set to chart size in px"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "7 lines <= CAP 30 (questions.py:31); expected answer inside span: reason comment and assignments at helpers.dom.ts:222-227",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-tsx-01": {
+   "gold": "packages/excalidraw/components/Toast.tsx:54-57",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg --files toast: only components/Toast.tsx"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('packages/excalidraw/components/Toast.tsx') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "Toast.tsx:54-57: onMouseEnter clearTimeout, onMouseLeave scheduleTimeout when auto-closing"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "4 lines <= CAP 30 (questions.py:31); expected answer inside span: clearTimeout/scheduleTimeout at Toast.tsx:55,57",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-tsx-02": {
+   "gold": "packages/excalidraw/components/CursorHint.tsx:176-183",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'POINTER_DOWN, onPointerDown': only CursorHint.tsx:181,188"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('packages/excalidraw/components/CursorHint.tsx') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "CursorHint.tsx:178-183: pointer down listener -> setHint(null)"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "8 lines <= CAP 30 (questions.py:31); expected answer inside span: comment and listener at CursorHint.tsx:176-183",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-tsx-03": {
+   "gold": "packages/excalidraw/components/Tooltip.tsx:192-203",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'TOOLTIP_WARM_WINDOW' (no tests): only Tooltip.tsx:90,195"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('packages/excalidraw/components/Tooltip.tsx') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "Tooltip.tsx:192-203: delay only if hidden longer than TOOLTIP_WARM_WINDOW ago, else show()"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "12 lines <= CAP 30 (questions.py:31); expected answer inside span: warm-window test and immediate show() at Tooltip.tsx:195,202",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-tsx-04": {
+   "gold": "excalidraw-app/share/QRCode.tsx:18-38",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "QR rendering only excalidraw-app/share/QRCode.tsx"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('excalidraw-app/share/QRCode.tsx') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "QRCode.tsx:20-28 set error on failure; QRCode.tsx:36-38 return null"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "21 lines <= CAP 30 (questions.py:31); expected answer inside span: setError and return null at QRCode.tsx:21,27,36-38",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-typescript-04": {
+   "gold": "packages/excalidraw/data/library.ts:509-522",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "URL allow check only library.ts:506-527"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('packages/excalidraw/data/library.ts') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "library.ts:517: RegExp (^|\\.)host$ matches subdomains"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "14 lines <= CAP 30 (questions.py:31); expected answer inside span: hostname regex at library.ts:517",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-typescript-05": {
+   "gold": "excalidraw-app/data/index.ts:138-146",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'invalidEncryptionKey' (no locales): only excalidraw-app/data/index.ts:142"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('excalidraw-app/data/index.ts') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "index.ts:141-143: match and key length != 22 -> alert"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "9 lines <= CAP 30 (questions.py:31); expected answer inside span: length check and alert at index.ts:141-142",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "'invalid encryption key' is the alert text the user sees",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-typescript-06": {
+   "gold": "packages/excalidraw/data/index.ts:212-219",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'firefox_clipboard_write': data/index.ts:217 (image copy) and actions/actionClipboard.tsx:77 (paste/read, a different action)"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('packages/excalidraw/data/index.ts') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "data/index.ts:214-219: isFirefox and TypeError -> message plus hint"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "8 lines <= CAP 30 (questions.py:31); expected answer inside span: comment and hint at data/index.ts:212-218",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-typescript-07": {
+   "gold": "excalidraw-app/data/cacheMermaidChunks.ts:38-41",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'caching = null|cacheMermaidChunks(' : reset only cacheMermaidChunks.ts:40; AI.tsx:30 only calls it"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "not zod; check 2 does not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('excalidraw-app/data/cacheMermaidChunks.ts') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "cacheMermaidChunks.ts:25-41: guard on caching; catch sets caching = null"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "4 lines <= CAP 30 (questions.py:31); expected answer inside span: comment and reset at cacheMermaidChunks.ts:39-40",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "'Mermaid' is the diagram language name users know",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-typescript-08": {
+   "gold": "packages/zod/src/v4/locales/de.ts:22-22",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'E-Mail-Adresse' src: only v4/locales/de.ts:22; one German locale file"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "no version named; v3 has only an English locale (v3/locales/en.ts), so only v4 produces it"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('packages/zod/src/v4/locales/de.ts') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "de.ts:18-22: FormatDictionary used for invalid_format names"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "1 lines <= CAP 30 (questions.py:31); expected answer inside span: email: 'E-Mail-Adresse' at de.ts:22",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-typescript-09": {
+   "gold": "packages/zod/src/v4/core/api.ts:1797-1798",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg '\"enabled\"|\"yes\"' src (no tests): only v4/core/api.ts:1797; classic/mini wrappers only call it"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "no version named; v3 has no such feature (rg in v3: none), so only v4 produces it"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('packages/zod/src/v4/core/api.ts') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "api.ts:1814-1824: codec maps listed strings to true/false"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "2 lines <= CAP 30 (questions.py:31); expected answer inside span: default lists at api.ts:1797-1798",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-typescript-10": {
+   "gold": "packages/zod/src/v4/core/regexes.ts:95-96",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'e164' : pattern only regexes.ts:96; schemas.ts:1112 uses it"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "no version named; v3/types.ts has no e164 (rg: none), so only v4 produces it"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('packages/zod/src/v4/core/regexes.ts') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "v4/core/schemas.ts:1112 sets pattern to regexes.e164"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "2 lines <= CAP 30 (questions.py:31); expected answer inside span: comment and {6,14} at regexes.ts:95-96",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "E.164 is the phone standard name users know",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-typescript-11": {
+   "gold": "packages/zod/src/v3/locales/en.ts:64-67",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "v3 has one locale file (v3/locales/en.ts)"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "version named (Zod 3) -> v3 only"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('packages/zod/src/v3/locales/en.ts') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "v3/locales/en.ts:59-67 too_small with type string"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "4 lines <= CAP 30 (questions.py:31); expected answer inside span: message template at en.ts:65-67",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-typescript-12": {
+   "gold": "packages/zod/src/v3/helpers/util.ts:185-186",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "v3 parsed type only from util.ts:175-224; v3/types.ts:1374-1380 copies ctx.parsedType"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "version named (Zod 3) -> v3 only"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('packages/zod/src/v3/helpers/util.ts') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "v3/types.ts:1375-1380 invalid_type received ctx.parsedType; util.ts:186 NaN -> nan"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "2 lines <= CAP 30 (questions.py:31); expected answer inside span: ZodParsedType.nan at util.ts:186",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-tsx-05": {
+   "gold": "packages/docs/components/copy-markdown-button.tsx:14-18",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "rg 'setCopied|setTimeout' docs: only copy-markdown-button.tsx:12-18 (stars.ts:30 is a retry)"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "docs site code; v3/v4 do not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('packages/docs/components/copy-markdown-button.tsx') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "copy-markdown-button.tsx:16-18: copied true then false after 2000 ms; icon at :32"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "5 lines <= CAP 30 (questions.py:31); expected answer inside span: 2000 at copy-markdown-button.tsx:18",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "'Copy markdown' is the button label the user sees",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-tsx-06": {
+   "gold": "packages/docs/components/heading.tsx:15-22",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "heading link only heading.tsx:15-22"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "docs site code; v3/v4 do not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('packages/docs/components/heading.tsx') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "heading.tsx:15 no id -> plain heading; :22 href"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "8 lines <= CAP 30 (questions.py:31); expected answer inside span: href template at heading.tsx:22",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  },
+  "R10-tsx-07": {
+   "gold": "packages/docs/components/scroller.tsx:23-28",
+   "1_one_answer": {
+    "result": "pass",
+    "evidence": "scroll-to-id only scroller.tsx:23-28"
+   },
+   "2_no_version_guessing": {
+    "result": "pass",
+    "evidence": "docs site code; v3/v4 do not apply"
+   },
+   "3_library_code": {
+    "result": "pass",
+    "evidence": "is_library_file('packages/docs/components/scroller.tsx') = True (library.py:41-56)"
+   },
+   "4_premise_true": {
+    "result": "pass",
+    "evidence": "scroller.tsx:25: searchParams.get('id') ?? hash"
+   },
+   "5_span_small_exact": {
+    "result": "pass",
+    "evidence": "6 lines <= CAP 30 (questions.py:31); expected answer inside span: ?? fallback at scroller.tsx:25",
+    "second_half_owner_to_confirm": "applied as written; pass"
+   },
+   "6_real_user_wording": {
+    "result": "pass",
+    "evidence": "plain user words; no code identifier copied from the span",
+    "owner_to_confirm": "applied as written; pass"
+   },
+   "overlap_r9": {
+    "result": "pass",
+    "evidence": "no r9 gold span in this file overlaps"
+   }
+  }
+ }
+}

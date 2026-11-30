@@ -1,0 +1,29 @@
+{
+ "settings": {
+  "arm": "gte-6d",
+  "model": "Alibaba-NLP/gte-reranker-modernbert-base",
+  "revision": "f7481e6055501a30fb19d090657df9ec1f79ab2c",
+  "weight_sha256": "13c533d902d6a48fa97375c6856c3e60854f9228ea760e3fc18ebde057e0cf31",
+  "batch": 4,
+  "threads": 8,
+  "dtype": "float32",
+  "device": "cpu",
+  "max_length": 8192,
+  "runtime": {
+   "torch": "2.9.1+cpu",
+   "transformers": "4.57.6",
+   "tokenizers": "0.22.2"
+  },
+  "instruction": null,
+  "score": "raw logit",
+  "onnx_mem_pool": "n/a (torch, not ONNX)"
+ },
+ "pairs": 2227,
+ "scored_now": 2227,
+ "load_s": 2.79,
+ "score_s": 330.55,
+ "peak_rss_mb": 1274,
+ "network_calls": 0,
+ "network": [],
+ "select": null
+}

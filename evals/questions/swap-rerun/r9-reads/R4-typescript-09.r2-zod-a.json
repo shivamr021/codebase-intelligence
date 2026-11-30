@@ -1,0 +1,37 @@
+{
+ "id": "R4-typescript-09",
+ "reader": "r2-zod-a",
+ "packet": {
+  "stem": "What nested object is part of the benchmark's sample input data?",
+  "repo": "zod",
+  "pin": "e32e08836e451e26f53f5ff6efe4fb92b07a47ad",
+  "candidates": [
+   "packages/bench/bench-invalid.ts:18-22",
+   "packages/bench/init.ts:15-19",
+   "packages/bench/compile-output.ts:165-169",
+   "packages/bench/object-moltar-jitless.ts:65-69"
+  ]
+ },
+ "answers": {
+  "packages/bench/bench-invalid.ts:18-22": true,
+  "packages/bench/init.ts:15-19": true,
+  "packages/bench/compile-output.ts:165-169": true,
+  "packages/bench/object-moltar-jitless.ts:65-69": true
+ },
+ "extra": [
+  "packages/bench/compile.ts:35-39",
+  "packages/bench/object-moltar.ts:57-61",
+  "packages/bench/compile-vs-arktype.ts:240-244"
+ ],
+ "category": "several",
+ "opened": [
+  "packages/bench/bench-invalid.ts",
+  "packages/bench/init.ts",
+  "packages/bench/compile-output.ts",
+  "packages/bench/object-moltar-jitless.ts",
+  "packages/bench/compile.ts",
+  "packages/bench/compile-vs-arktype.ts",
+  "packages/bench/typia-case/src/index.ts",
+  "packages/bench/object-moltar.ts"
+ ]
+}

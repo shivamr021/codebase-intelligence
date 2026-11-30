@@ -1,0 +1,20 @@
+{
+ "id": "R4-tsx-09-r9",
+ "reader": "r2-excalidraw-a",
+ "packet": {
+  "stem": "When the selection is flipped, which elements besides the selected shapes are flipped with it?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/actions/actionFlip.ts:84-112"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/actions/actionFlip.ts:84-112": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/excalidraw/actions/actionFlip.ts"
+ ]
+}

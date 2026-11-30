@@ -1,0 +1,24 @@
+{
+ "id": "R7-javascript-05",
+ "reader": "r2-chartjs-a",
+ "packet": {
+  "stem": "Where are gridlines drawn? I want a line chart to display gridlines only horizontally, not vertically, but I don't see where they're painted.",
+  "repo": "chartjs",
+  "pin": "56682e54a082bc7a83d4e3c04f779ef0e0021a4f",
+  "candidates": [
+   "src/scales/scale.radialLinear.js:567-600",
+   "src/core/core.scale.js:1491-1501"
+  ]
+ },
+ "answers": {
+  "src/scales/scale.radialLinear.js:567-600": false,
+  "src/core/core.scale.js:1491-1501": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "src/core/core.scale.js",
+  "src/scales/scale.radialLinear.js",
+  "src/core/core.scale.defaults.js"
+ ]
+}

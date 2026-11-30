@@ -1,0 +1,15 @@
+{
+ "jina_fp32_onnx": "0ef3f7978f7bc52360864d74edc1a0e03d159af770a7767c4d5943496e616012",
+ "jina_int8_onnx": "8cd8c1ab45d7b782b4739f88c46e46ee42c0fd442dda72374627d7d3e36a38c4",
+ "gte_fp32_onnx": "f117d31c7a86add5a7d47f669b5b31797f763ae5dd457cde5f8c9c7827bf91f8",
+ "gte_int8_onnx": "ec31ba0d322c4ad20997008fb034ee9f9a2e8fa857451f397e13eefd9addd6d4",
+ "quantize": "onnxruntime.quantization.quantize_dynamic(weight_type=QInt8), defaults otherwise",
+ "versions": {
+  "onnxruntime": "1.32.0",
+  "onnx": "1.23.2",
+  "optimum": "2.1.0",
+  "optimum-onnx": "0.1.0",
+  "torch": "2.9.1+cpu",
+  "transformers": "4.57.6"
+ }
+}

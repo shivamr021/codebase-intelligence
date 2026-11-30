@@ -1,0 +1,141 @@
+{
+ "arms": {
+  "6d": {
+   "queries_dev": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r5.json"
+   },
+   "queries_heldout": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r6-heldout.json"
+   },
+   "queries_github": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r7-github.json"
+   },
+   "chunks": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/r4-chunks-line-windows+name.json"
+   },
+   "baseline_texts": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/r4-chunks-baseline.json"
+   },
+   "retrieval": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/retrieval.py"
+   },
+   "rerank_code": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/rerank.py"
+   },
+   "bm25": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/bm25.py"
+   },
+   "reranker": {
+    "text": "jina-reranker-v2-base-multilingual rev 9cfeff2df7d40d1b78e75e5e9cebec92a99813c9 onnx 0ef3f797..., batch 4, mem pool off, 8 threads, limit 1024"
+   },
+   "pool_into_reranker": {
+    "text": "50"
+   },
+   "alternates": {
+    "file": "/home/anshu0312/worktrees/.lane-reports/quality-fix/prototypes/reports/replay-scratch/alternates.json"
+   },
+   "fusion": {
+    "text": "RRF K=60, 50 per leg"
+   },
+   "bge_query_prefix": {
+    "text": "none"
+   },
+   "third_list": {
+    "text": "none"
+   }
+  },
+  "F1": {
+   "queries_dev": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r5.json"
+   },
+   "queries_heldout": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r6-heldout.json"
+   },
+   "queries_github": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r7-github.json"
+   },
+   "chunks": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/r4-chunks-line-windows+name.json"
+   },
+   "baseline_texts": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/r4-chunks-baseline.json"
+   },
+   "retrieval": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/retrieval.py"
+   },
+   "rerank_code": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/rerank.py"
+   },
+   "bm25": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/bm25.py"
+   },
+   "reranker": {
+    "text": "jina-reranker-v2-base-multilingual rev 9cfeff2df7d40d1b78e75e5e9cebec92a99813c9 onnx 0ef3f797..., batch 4, mem pool off, 8 threads, limit 1024"
+   },
+   "pool_into_reranker": {
+    "text": "50"
+   },
+   "alternates": {
+    "file": "/home/anshu0312/worktrees/.lane-reports/quality-fix/prototypes/reports/replay-scratch/alternates.json"
+   },
+   "fusion": {
+    "text": "RRF grid K in {20,60}, per-leg depth in {50,100}; best dev recall@50 cell"
+   },
+   "bge_query_prefix": {
+    "text": "grid: none | 'Represent this sentence for searching relevant passages: '"
+   },
+   "third_list": {
+    "text": "none"
+   }
+  },
+  "F2": {
+   "queries_dev": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r5.json"
+   },
+   "queries_heldout": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r6-heldout.json"
+   },
+   "queries_github": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r7-github.json"
+   },
+   "chunks": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/r4-chunks-line-windows+name.json"
+   },
+   "baseline_texts": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/data/r4-chunks-baseline.json"
+   },
+   "retrieval": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/retrieval.py"
+   },
+   "rerank_code": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/rerank.py"
+   },
+   "bm25": {
+    "file": "/home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/bm25.py"
+   },
+   "reranker": {
+    "text": "jina-reranker-v2-base-multilingual rev 9cfeff2df7d40d1b78e75e5e9cebec92a99813c9 onnx 0ef3f797..., batch 4, mem pool off, 8 threads, limit 1024"
+   },
+   "pool_into_reranker": {
+    "text": "50"
+   },
+   "alternates": {
+    "file": "/home/anshu0312/worktrees/.lane-reports/quality-fix/prototypes/reports/replay-scratch/alternates.json"
+   },
+   "fusion": {
+    "text": "RRF K=60, 50 per leg, three lists"
+   },
+   "bge_query_prefix": {
+    "text": "none"
+   },
+   "third_list": {
+    "text": "nomic-ai/CodeRankEmbed rev 3c4b60807d71f79b43f3c4363786d9493691f8b1, query prefix 'Represent this query for searching relevant code: ', CLS, cap 2048"
+   }
+  }
+ },
+ "allowed_diff": [
+  "fusion",
+  "bge_query_prefix",
+  "third_list"
+ ]
+}

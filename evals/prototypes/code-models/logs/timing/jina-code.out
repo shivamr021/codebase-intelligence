@@ -1,0 +1,1 @@
+{"model": "jinaai/jina-code-embeddings-0.5b", "role": "passage", "unique": 200, "embedded": 200, "cut": 0, "wall_seconds": 52.5, "peak_rss_mb": 3743.4, "network_calls": 0}

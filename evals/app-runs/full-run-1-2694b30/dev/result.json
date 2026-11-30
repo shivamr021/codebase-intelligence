@@ -1,0 +1,717 @@
+{
+ "set": "dev",
+ "repos": [
+  "requests",
+  "flask",
+  "chartjs",
+  "zod",
+  "excalidraw"
+ ],
+ "totals": [
+  93,
+  100
+ ],
+ "questions": {
+  "R4-python-02": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-03": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-04": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-05": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-06": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-07": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-08": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-09": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-10": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-12": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-13": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-14": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-15": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-16": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R4-python-17": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-18": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-19": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-python-20": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-javascript-01": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-javascript-02": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R4-javascript-04": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R4-javascript-05": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-javascript-06": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R4-javascript-07": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 3,
+   "depth": 5
+  },
+  "R4-javascript-08": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R4-javascript-09": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-javascript-10": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R4-javascript-11": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-javascript-12": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R4-javascript-13": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-javascript-14": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-javascript-15": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-javascript-16": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R4-javascript-17": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-javascript-18": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-javascript-20": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-01": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-02": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-03": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-04": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-05": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-06": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-07": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-08": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-10": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-11": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-12": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-13": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-15": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-16": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-17": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-18": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-20": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-02": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-03": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-04": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 3,
+   "depth": 5
+  },
+  "R4-tsx-06": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R4-tsx-07": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-10": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-12": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-14": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 3,
+   "depth": 5
+  },
+  "R4-tsx-16": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-18": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-19": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-20": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-01": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-03": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-04": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-05": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-06": {
+   "set": "dev",
+   "repo": "requests",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-07": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-python-09": {
+   "set": "dev",
+   "repo": "flask",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-javascript-01": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-javascript-02": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-javascript-03": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-javascript-04": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R5-javascript-05": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-javascript-06": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-javascript-07": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-javascript-08": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-javascript-09": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-javascript-10": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-01": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-02": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-03": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-04": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-05": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-06": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-07": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-08": {
+   "set": "dev",
+   "repo": "chartjs",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-09": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R5-typescript-10": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 3,
+   "depth": 5
+  },
+  "R5-tsx-01": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 3,
+   "depth": 5
+  },
+  "R5-tsx-03": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-tsx-04": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-tsx-06": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-tsx-07": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-tsx-08": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-tsx-09": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-tsx-10": {
+   "set": "dev",
+   "repo": "excalidraw",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  }
+ },
+ "rule": "score_r10.score_row: collapse_top K=5 + strict span_hit"
+}

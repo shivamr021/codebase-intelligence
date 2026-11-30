@@ -1,0 +1,22 @@
+{
+ "id": "R4-python-12",
+ "reader": "r3-requests",
+ "packet": {
+  "stem": "How does the adapter get a connection for a request while taking TLS verification and the client certificate into account?",
+  "repo": "requests",
+  "pin": "3c7baaa05ab4",
+  "candidates": [
+   "src/requests/adapters.py:455-510",
+   "src/requests/adapters.py:661-663"
+  ]
+ },
+ "answers": {
+  "src/requests/adapters.py:455-510": true,
+  "src/requests/adapters.py:661-663": false
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "src/requests/adapters.py"
+ ]
+}

@@ -1,0 +1,50 @@
+copy: /tmp/claude-1000/-home-anshu0312-personal-ai-feature-lab-p4-chunking/5718a871-0b62-4c5a-a238-fd941d6a26ee/scratchpad/mut/qwen-r2
+795433dc7081400cd11d98962268598c17609370935949b03059d5a6d79e4807  /home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2lib.py
+795433dc7081400cd11d98962268598c17609370935949b03059d5a6d79e4807  r2lib.py
+c70e99be6061b02a0487308fa89b3e74adc236989ea0db82e4132e651c38ff81  /home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2model.py
+c70e99be6061b02a0487308fa89b3e74adc236989ea0db82e4132e651c38ff81  r2model.py
+7ebfc8e9726318daff5796249c59635f57c91a8852cf0fe5cd70224c235c6c3c  /home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/run2.py
+7ebfc8e9726318daff5796249c59635f57c91a8852cf0fe5cd70224c235c6c3c  run2.py
+c94b0c963b2aa0bd0b1a69d318942de8042d008a1b12841adf1f7b394d868c1d  /home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/test_r2.py
+c94b0c963b2aa0bd0b1a69d318942de8042d008a1b12841adf1f7b394d868c1d  test_r2.py
+baseline: pytest -q -p no:cacheprovider test_r2.py on the unmutated copy
+...................                                                      [100%]
+19 passed in 1.63s
+baseline exit 0
+CAUGHT  r2lib.py: torn last line made fatal -> test_bad_a_torn_last_line_is_skipped_not_parsed_and_the_next_append_stays_whole
+CAUGHT  r2lib.py: torn tail not cut off -> test_bad_a_torn_last_line_is_skipped_not_parsed_and_the_next_append_stays_whole
+CAUGHT  r2lib.py: foreign settings line reused -> test_bad_a_cache_line_written_under_other_settings_is_never_reused
+CAUGHT  r2lib.py: file header check off -> test_bad_a_cache_line_written_under_other_settings_is_never_reused
+CAUGHT  r2lib.py: ties break against pool order -> test_middle_rank5_match_is_per_question_and_a_tie_keeps_the_pool_order, test_bad_a_scorer_giving_every_piece_the_same_score_fails_the_canary_and_is_not_picked
+CAUGHT  r2lib.py: rank-6 set -> test_middle_rank5_match_is_per_question_and_a_tie_keeps_the_pool_order
+CAUGHT  r2lib.py: match always true -> test_middle_rank5_match_is_per_question_and_a_tie_keeps_the_pool_order, test_bad_a_scorer_giving_every_piece_the_same_score_fails_the_canary_and_is_not_picked
+CAUGHT  r2lib.py: pick the slowest -> test_middle_pick_is_the_fastest_variant_whose_rank5_sets_match_a_on_every_canary_question
+CAUGHT  r2lib.py: pick bar 99% -> test_edge_a_variant_matching_99_of_100_canary_questions_is_not_picked
+CAUGHT  r2lib.py: pick ignores the canary -> test_middle_pick_is_the_fastest_variant_whose_rank5_sets_match_a_on_every_canary_question, test_edge_a_variant_matching_99_of_100_canary_questions_is_not_picked, test_bad_a_scorer_giving_every_piece_the_same_score_fails_the_canary_and_is_not_picked
+CAUGHT  r2lib.py: drift band = smallest gap -> test_middle_drift_band_is_the_largest_bf16_vs_fp32_gap_per_input_length_band
+CAUGHT  r2lib.py: band edge off by one -> test_middle_drift_band_is_the_largest_bf16_vs_fp32_gap_per_input_length_band
+CAUGHT  r2lib.py: band edge excluded -> test_edge_a_piece_exactly_on_the_drift_band_edge_is_rescored
+CAUGHT  r2lib.py: line at ranks 4-5 -> test_middle_f_rescores_only_pieces_whose_bf16_score_can_cross_the_rank_5_line
+CAUGHT  r2lib.py: piece's own drift ignored -> test_middle_f_rescores_only_pieces_whose_bf16_score_can_cross_the_rank_5_line, test_edge_a_piece_exactly_on_the_drift_band_edge_is_rescored
+CAUGHT  r2lib.py: canary bands by name, not tokens -> test_middle_canary_takes_one_whole_question_from_each_length_band_by_total_tokens
+CAUGHT  r2lib.py: fragile hits before misses -> test_middle_scoring_order_is_dev_misses_then_fragile_hits_at_ranks_4_5_then_the_rest
+SURVIVED r2lib.py: fragile = ranks 3-5 -> -
+CAUGHT  r2model.py: yes and no swapped -> test_middle_b_reads_yes_probability_from_the_yes_and_no_rows_only, test_middle_c_length_sorted_batches_return_scores_in_pool_order, test_edge_e_shared_prefix_score_equals_the_no_prefix_score_on_a_two_piece_case
+CAUGHT  r2model.py: last position, not last real token -> test_edge_the_last_real_token_is_read_with_left_padding_and_with_right_padding, test_edge_e_shared_prefix_score_equals_the_no_prefix_score_on_a_two_piece_case
+CAUGHT  r2model.py: length sort off -> test_middle_c_length_sorted_batches_return_scores_in_pool_order
+CAUGHT  r2model.py: scores put back in the wrong order -> test_middle_c_length_sorted_batches_return_scores_in_pool_order, test_edge_e_shared_prefix_score_equals_the_no_prefix_score_on_a_two_piece_case
+CAUGHT  r2model.py: prefix masked out -> test_edge_e_shared_prefix_score_equals_the_no_prefix_score_on_a_two_piece_case
+CAUGHT  r2model.py: prefix never shared -> test_edge_e_shared_prefix_score_equals_the_no_prefix_score_on_a_two_piece_case
+CAUGHT  r2model.py: prefix may swallow a whole piece -> test_middle_e_shared_prefix_is_the_question_common_token_prefix_leaving_each_piece_a_token
+CAUGHT  r2model.py: left pad after the prefix cache -> test_edge_e_shared_prefix_score_equals_the_no_prefix_score_on_a_two_piece_case
+CAUGHT  run2.py: A loses the round-1 fingerprint -> test_middle_variant_a_keeps_the_round_1_fingerprint_and_every_other_variant_gets_its_own
+CAUGHT  run2.py: F cache key ignores the band -> test_middle_variant_a_keeps_the_round_1_fingerprint_and_every_other_variant_gets_its_own
+CAUGHT  run2.py: bf16 not in the settings -> test_middle_variant_a_keeps_the_round_1_fingerprint_and_every_other_variant_gets_its_own
+mutations 29; survived or skipped: 1
+mutate_check exit 1
+795433dc7081400cd11d98962268598c17609370935949b03059d5a6d79e4807  /home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2lib.py
+795433dc7081400cd11d98962268598c17609370935949b03059d5a6d79e4807  r2lib.py
+c70e99be6061b02a0487308fa89b3e74adc236989ea0db82e4132e651c38ff81  /home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/r2model.py
+c70e99be6061b02a0487308fa89b3e74adc236989ea0db82e4132e651c38ff81  r2model.py
+7ebfc8e9726318daff5796249c59635f57c91a8852cf0fe5cd70224c235c6c3c  /home/anshu0312/personal/ai-feature-lab/p4-chunking/qwen-r2/run2.py
+7ebfc8e9726318daff5796249c59635f57c91a8852cf0fe5cd70224c235c6c3c  run2.py

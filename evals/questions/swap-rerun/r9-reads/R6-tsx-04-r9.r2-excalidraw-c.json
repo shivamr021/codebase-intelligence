@@ -1,0 +1,20 @@
+{
+ "id": "R6-tsx-04-r9",
+ "reader": "r2-excalidraw-c",
+ "packet": {
+  "stem": "When does the frame-membership check count a shape as still inside its frame without testing overlap?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/element/src/frame.ts:960-970"
+  ]
+ },
+ "answers": {
+  "packages/element/src/frame.ts:960-970": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/element/src/frame.ts"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "R7-javascript-07",
+ "reader": "r3-chartjs",
+ "packet": {
+  "stem": "Why does the tooltip titleSpacing option have no effect? Setting titleSpacing: 50 does not change title and body spacing of tooltip.",
+  "repo": "chartjs",
+  "pin": "56682e54a082bc7a83d4e3c04f779ef0e0021a4f",
+  "candidates": [
+   "src/plugins/plugin.tooltip.js:775-781",
+   "src/plugins/plugin.tooltip.js:169-169"
+  ]
+ },
+ "answers": {
+  "src/plugins/plugin.tooltip.js:775-781": true,
+  "src/plugins/plugin.tooltip.js:169-169": false
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "src/plugins/plugin.tooltip.js",
+  "src/types/index.d.ts"
+ ]
+}

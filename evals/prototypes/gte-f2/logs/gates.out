@@ -1,0 +1,6 @@
+gate 1 run 1 (jina, F2 pools): re-sorted == saved (all 50 ids in order): 200/200
+gate 1 run 2 (jina, F2 pools): re-sorted == saved (all 50 ids in order): 200/200
+gate 2 run 1 (gte, 6-base pools): re-sorted == saved (all 50 ids in order): 200/200
+gate 2 run 2 (gte, 6-base pools): re-sorted == saved (all 50 ids in order): 200/200
+GATES PASS
+exit=0

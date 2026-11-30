@@ -1,0 +1,29 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________________ test_bad_constant_scorer_fails_gate[ref0-0.0] _________________
+
+ref = {('R4-typescript-14', '05b7'): 1.9417765140533447, ('R4-typescript-14', '8fa2'): -0.3610575795173645, ('R5-python-07', '8163'): -2.6142923831939697}
+const = 0.0
+
+    @pytest.mark.parametrize("ref, const", [(REF, 0.0), ({k: 0.5 for k in REF}, 0.5)])
+    def test_bad_constant_scorer_fails_gate(ref, const):
+>       from variants import gate
+E       ImportError: cannot import name 'gate' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+
+test_speed.py:131: ImportError
+________________ test_bad_constant_scorer_fails_gate[ref1-0.5] _________________
+
+ref = {('R4-typescript-14', '05b7'): 0.5, ('R4-typescript-14', '8fa2'): 0.5, ('R5-python-07', '8163'): 0.5}
+const = 0.5
+
+    @pytest.mark.parametrize("ref, const", [(REF, 0.0), ({k: 0.5 for k in REF}, 0.5)])
+    def test_bad_constant_scorer_fails_gate(ref, const):
+>       from variants import gate
+E       ImportError: cannot import name 'gate' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+
+test_speed.py:131: ImportError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_bad_constant_scorer_fails_gate[ref0-0.0] - ImportE...
+FAILED test_speed.py::test_bad_constant_scorer_fails_gate[ref1-0.5] - ImportE...
+2 failed, 19 deselected in 0.02s
+exit 1

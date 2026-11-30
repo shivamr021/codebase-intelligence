@@ -1,0 +1,27 @@
+{
+ "id": "R7-typescript-02",
+ "reader": "r2-zod-a",
+ "packet": {
+  "stem": "multipleOf acts wrong starting with 7 decimal places: multipleOf(0.000001) works but with 7 decimals and above it stops working. Why?",
+  "repo": "zod",
+  "pin": "e32e08836e451e26f53f5ff6efe4fb92b07a47ad",
+  "candidates": [
+   "packages/zod/src/v3/types.ts:1354-1361",
+   "packages/zod/src/v4/core/util.ts:327-334",
+   "packages/zod/src/v4/core/checks.ts:173-173"
+  ]
+ },
+ "answers": {
+  "packages/zod/src/v3/types.ts:1354-1361": true,
+  "packages/zod/src/v4/core/util.ts:327-334": false,
+  "packages/zod/src/v4/core/checks.ts:173-173": false
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/zod/src/v3/types.ts",
+  "packages/zod/src/v4/core/util.ts",
+  "packages/zod/src/v4/core/checks.ts",
+  "packages/zod/src/v4/core/compile.ts"
+ ]
+}

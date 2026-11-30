@@ -1,0 +1,26 @@
+{
+ "id": "R7-typescript-05",
+ "reader": "r2-zod-b",
+ "packet": {
+  "stem": "Why are the error messages always in array form in x.error?.flatten()? I cannot figure out how to make the error messages array have more than one element.",
+  "repo": "zod",
+  "pin": "e32e08836e451e26f53f5ff6efe4fb92b07a47ad",
+  "candidates": [
+   "packages/zod/src/v3/ZodError.ts:308-321",
+   "packages/zod/src/v4/core/errors.ts:352-395",
+   "packages/zod/src/v4/core/errors.ts:324-335"
+  ]
+ },
+ "answers": {
+  "packages/zod/src/v3/ZodError.ts:308-321": true,
+  "packages/zod/src/v4/core/errors.ts:352-395": false,
+  "packages/zod/src/v4/core/errors.ts:324-335": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "packages/zod/src/v4/core/errors.ts",
+  "packages/zod/src/v3/ZodError.ts",
+  "packages/zod/src/v4/classic/errors.ts"
+ ]
+}

@@ -1,0 +1,11 @@
+| variant | 8 threads `0-7` | 2 threads `0,16` | 2 threads `0,1` | AVX2 stand-in, 8 threads | peak RSS MB | max abs diff vs A | rank-5 match |
+|---|---|---|---|---|---|---|---|
+| A | 46.30 / 45.16 (ratio 1.03) | 198.25 / 143.45 (ratio 1.38 NOISY) | - | - | 5041 | 0 | 100% |
+| B | 34.48 / 34.12 (ratio 1.01) | - | - | 34.34 | 3861 | 2.38e-06 | 100% |
+| C | 25.98 / 24.98 (ratio 1.04) | - | - | - | 3860 | 1.03e-05 | 100% |
+| D | 8.95 / 8.96 (ratio 1.00) | - | - | - | 1644 | 0.0462 | 100% |
+| E | 20.66 / 19.12 (ratio 1.08) | - | - | - | 3859 | 9.06e-06 | 100% |
+| F | 14.31 / 14.16 (ratio 1.01) | - | - | - | 3975 | 0.0462 | 100% |
+| G | 7.14 / 6.77 (ratio 1.06) | - | - | - | 2040 | 0.0669 | 100% |
+
+PICK G (fastest mean 8-thread s/query with 100% canary rank-5 match vs A; candidates [('A', 45.73, True), ('B', 34.3, True), ('C', 25.48, True), ('D', 8.96, True), ('E', 19.89, True), ('F', 14.24, True), ('G', 6.95, True)])

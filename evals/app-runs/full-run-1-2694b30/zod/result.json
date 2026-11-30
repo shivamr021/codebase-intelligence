@@ -1,0 +1,287 @@
+{
+ "repo": "zod",
+ "totals": {
+  "dev": [
+   18,
+   18
+  ],
+  "heldout": [
+   3,
+   4
+  ],
+  "github": [
+   6,
+   7
+  ],
+  "r10": [
+   6,
+   8
+  ],
+  "unseen": [
+   15,
+   19
+  ]
+ },
+ "rule": "score_r10.score_row: collapse_top K=5 + strict span_hit",
+ "questions": {
+  "R4-typescript-03": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-06": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-12": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-15": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-typescript-18": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-02": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-04": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 3,
+   "depth": 5
+  },
+  "R4-tsx-06": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R4-tsx-10": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-12": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-14": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 3,
+   "depth": 5
+  },
+  "R4-tsx-16": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-18": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R4-tsx-20": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-01": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-04": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-07": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R5-typescript-10": {
+   "set": "dev",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 3,
+   "depth": 5
+  },
+  "R6-typescript-01": {
+   "set": "heldout",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-typescript-05": {
+   "set": "heldout",
+   "repo": "zod",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R6-typescript-07": {
+   "set": "heldout",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R6-typescript-09": {
+   "set": "heldout",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-typescript-01": {
+   "set": "github",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 5,
+   "depth": 5
+  },
+  "R7-typescript-02": {
+   "set": "github",
+   "repo": "zod",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R7-typescript-03": {
+   "set": "github",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-typescript-06": {
+   "set": "github",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R7-typescript-07": {
+   "set": "github",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 2,
+   "depth": 5
+  },
+  "R7-typescript-08": {
+   "set": "github",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R7-typescript-10": {
+   "set": "github",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 5,
+   "depth": 5
+  },
+  "R10-typescript-08": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-09": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R10-typescript-10": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-11": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-typescript-12": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": false,
+   "first_hit_rank": null,
+   "depth": 5
+  },
+  "R10-tsx-05": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  },
+  "R10-tsx-06": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 3,
+   "depth": 5
+  },
+  "R10-tsx-07": {
+   "set": "r10",
+   "repo": "zod",
+   "hit5": true,
+   "first_hit_rank": 1,
+   "depth": 5
+  }
+ }
+}

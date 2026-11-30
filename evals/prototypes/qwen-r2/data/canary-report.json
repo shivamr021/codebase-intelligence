@@ -1,0 +1,111 @@
+{
+ "rows": [
+  {
+   "variant": "A",
+   "max_abs_diff_vs_A": 0.0,
+   "match": {
+    "R6-typescript-05": true,
+    "R7-tsx-05": true,
+    "R4-javascript-09": true,
+    "R5-tsx-01": true,
+    "R4-javascript-05": true,
+    "R4-typescript-20": true
+   }
+  },
+  {
+   "variant": "B",
+   "max_abs_diff_vs_A": 2.384185791015625e-06,
+   "match": {
+    "R6-typescript-05": true,
+    "R7-tsx-05": true,
+    "R4-javascript-09": true,
+    "R5-tsx-01": true,
+    "R4-javascript-05": true,
+    "R4-typescript-20": true
+   }
+  },
+  {
+   "variant": "C",
+   "max_abs_diff_vs_A": 1.0281801223754883e-05,
+   "match": {
+    "R6-typescript-05": true,
+    "R7-tsx-05": true,
+    "R4-javascript-09": true,
+    "R5-tsx-01": true,
+    "R4-javascript-05": true,
+    "R4-typescript-20": true
+   }
+  },
+  {
+   "variant": "D",
+   "max_abs_diff_vs_A": 0.04618212580680847,
+   "match": {
+    "R6-typescript-05": true,
+    "R7-tsx-05": true,
+    "R4-javascript-09": true,
+    "R5-tsx-01": true,
+    "R4-javascript-05": true,
+    "R4-typescript-20": true
+   }
+  },
+  {
+   "variant": "E",
+   "max_abs_diff_vs_A": 9.059906005859375e-06,
+   "match": {
+    "R6-typescript-05": true,
+    "R7-tsx-05": true,
+    "R4-javascript-09": true,
+    "R5-tsx-01": true,
+    "R4-javascript-05": true,
+    "R4-typescript-20": true
+   },
+   "vs_C": {
+    "max_abs_diff": 1.1563301086425781e-05,
+    "match": {
+     "R6-typescript-05": true,
+     "R7-tsx-05": true,
+     "R4-javascript-09": true,
+     "R5-tsx-01": true,
+     "R4-javascript-05": true,
+     "R4-typescript-20": true
+    }
+   }
+  },
+  {
+   "variant": "F",
+   "max_abs_diff_vs_A": 0.04618212580680847,
+   "match": {
+    "R6-typescript-05": true,
+    "R7-tsx-05": true,
+    "R4-javascript-09": true,
+    "R5-tsx-01": true,
+    "R4-javascript-05": true,
+    "R4-typescript-20": true
+   }
+  },
+  {
+   "variant": "G",
+   "max_abs_diff_vs_A": 0.06689053773880005,
+   "match": {
+    "R6-typescript-05": true,
+    "R7-tsx-05": true,
+    "R4-javascript-09": true,
+    "R5-tsx-01": true,
+    "R4-javascript-05": true,
+    "R4-typescript-20": true
+   }
+  }
+ ],
+ "band": {
+  "0": 0.025756478309631348,
+  "1": 0.019753336906433105,
+  "2": 0.028611570596694946,
+  "3": 0.03793439269065857,
+  "4": 0.029263094067573547,
+  "5": 0.0304567813873291,
+  "6": 0.04618212580680847,
+  "7": 0.014059573411941528,
+  "8": 0.015742510557174683,
+  "9": 0.015144824981689453
+ }
+}

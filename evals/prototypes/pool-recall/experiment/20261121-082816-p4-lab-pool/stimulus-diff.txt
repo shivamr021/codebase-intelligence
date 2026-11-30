@@ -1,0 +1,6 @@
+# stimulus_diff report
+
+manifest: /home/anshu0312/personal/ai-feature-lab/p4-chunking/pool-recall/experiment/20261121-082816-p4-lab-pool/manifest.json
+arms: 6d, F1, F2
+
+No violating channels.

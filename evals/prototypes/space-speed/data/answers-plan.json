@@ -1,0 +1,389 @@
+{
+ "rows": [
+  {
+   "model": "jina",
+   "variant": "V0",
+   "kind": "v0",
+   "dev": 99,
+   "fixes": [],
+   "losses": [],
+   "dev500_max_abs_diff_vs_v0": 0.0,
+   "rescored_pairs": 0
+  },
+  {
+   "model": "jina",
+   "variant": "V1",
+   "kind": "overlay",
+   "dev": 99,
+   "fixes": [],
+   "losses": [],
+   "dev500_max_abs_diff_vs_v0": 0.0,
+   "rescored_pairs": 500
+  },
+  {
+   "model": "jina",
+   "variant": "V2",
+   "kind": "full",
+   "dev": 97,
+   "fixes": [
+    "R5-javascript-08"
+   ],
+   "losses": [
+    "R4-javascript-17",
+    "R4-typescript-12",
+    "R5-typescript-08"
+   ],
+   "dev500_max_abs_diff_vs_v0": 1.0060413256287575,
+   "rescored_pairs": 6000,
+   "run2": {
+    "pairs": 6000,
+    "max_abs_diff": 0.0,
+    "match": true,
+    "file": "../shared/data/runs/20261121-163449-p4-lab2-speed-jina-V2/scores-run2-dev.jsonl"
+   },
+   "run2_batchmates": {
+    "pairs": 500,
+    "max_abs_diff": 0.4179234728217125,
+    "file": "../shared/data/runs/20261121-163449-p4-lab2-speed-jina-V2/scores-run2-dev500.jsonl"
+   }
+  },
+  {
+   "model": "jina",
+   "variant": "V4-512",
+   "kind": "overlay",
+   "dev": 98,
+   "fixes": [],
+   "losses": [
+    "R4-python-10"
+   ],
+   "dev500_max_abs_diff_vs_v0": 1.509852647781372,
+   "rescored_pairs": 2408,
+   "run2": {
+    "pairs": 2408,
+    "max_abs_diff": 0.0,
+    "match": true,
+    "file": "../shared/data/runs/20261121-163449-p4-lab2-speed-jina-V4-512/scores-run2-over512.jsonl"
+   }
+  },
+  {
+   "model": "jina",
+   "variant": "V5",
+   "kind": "resort",
+   "dev": 98,
+   "fixes": [
+    "R5-javascript-08",
+    "R5-python-02"
+   ],
+   "losses": [
+    "R4-python-12",
+    "R5-javascript-06",
+    "R5-python-04"
+   ],
+   "dev500_max_abs_diff_vs_v0": 0.0,
+   "rescored_pairs": 0
+  },
+  {
+   "model": "jina",
+   "variant": "V6",
+   "kind": "resort",
+   "dev": 99,
+   "fixes": [
+    "R5-javascript-08"
+   ],
+   "losses": [
+    "R4-tsx-15"
+   ],
+   "dev500_max_abs_diff_vs_v0": 0.0,
+   "rescored_pairs": 0
+  },
+  {
+   "model": "gte",
+   "variant": "V0",
+   "kind": "v0",
+   "dev": 101,
+   "fixes": [],
+   "losses": [],
+   "dev500_max_abs_diff_vs_v0": 0.0,
+   "rescored_pairs": 0
+  },
+  {
+   "model": "gte",
+   "variant": "V1",
+   "kind": "overlay",
+   "dev": 101,
+   "fixes": [],
+   "losses": [],
+   "dev500_max_abs_diff_vs_v0": 3.844499588012695e-06,
+   "rescored_pairs": 500
+  },
+  {
+   "model": "gte",
+   "variant": "V2",
+   "kind": "full",
+   "dev": 97,
+   "fixes": [
+    "R5-javascript-04"
+   ],
+   "losses": [
+    "R4-tsx-02",
+    "R4-typescript-10",
+    "R4-typescript-19",
+    "R5-javascript-05",
+    "R5-javascript-07"
+   ],
+   "dev500_max_abs_diff_vs_v0": 1.9657644033432007,
+   "rescored_pairs": 6000,
+   "run2": {
+    "pairs": 6000,
+    "max_abs_diff": 0.0,
+    "match": true,
+    "file": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V2/scores-run2-dev.jsonl"
+   },
+   "run2_batchmates": {
+    "pairs": 500,
+    "max_abs_diff": 0.6992523670196533,
+    "file": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V2/scores-run2-dev500.jsonl"
+   }
+  },
+  {
+   "model": "gte",
+   "variant": "X-fp32onnx",
+   "kind": "overlay",
+   "dev": 101,
+   "fixes": [],
+   "losses": [],
+   "dev500_max_abs_diff_vs_v0": 1.4901161193847656e-06,
+   "rescored_pairs": 50
+  },
+  {
+   "model": "gte",
+   "variant": "V3",
+   "kind": "full",
+   "dev": 101,
+   "fixes": [],
+   "losses": [],
+   "dev500_max_abs_diff_vs_v0": 0.0758013129234314,
+   "rescored_pairs": 6000,
+   "run2": {
+    "pairs": 6000,
+    "max_abs_diff": 0.0,
+    "match": true,
+    "file": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V3/scores-run2-dev.jsonl"
+   },
+   "run2_batchmates": {
+    "pairs": 500,
+    "max_abs_diff": 0.06640625,
+    "file": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V3/scores-run2-dev500.jsonl"
+   }
+  },
+  {
+   "model": "gte",
+   "variant": "V4-512",
+   "kind": "overlay",
+   "dev": 101,
+   "fixes": [],
+   "losses": [],
+   "dev500_max_abs_diff_vs_v0": 0.4203675389289856,
+   "rescored_pairs": 1821,
+   "run2": {
+    "pairs": 1821,
+    "max_abs_diff": 0.0,
+    "match": true,
+    "file": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V4-512/scores-run2-over512.jsonl"
+   }
+  },
+  {
+   "model": "gte",
+   "variant": "V4-1024",
+   "kind": "overlay",
+   "dev": 101,
+   "fixes": [],
+   "losses": [],
+   "dev500_max_abs_diff_vs_v0": 0.0,
+   "rescored_pairs": 1,
+   "run2": {
+    "pairs": 1,
+    "max_abs_diff": 0.0,
+    "match": true,
+    "file": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V4-1024/scores-run2-over1024.jsonl"
+   }
+  },
+  {
+   "model": "gte",
+   "variant": "V5",
+   "kind": "resort",
+   "dev": 98,
+   "fixes": [
+    "R4-typescript-12",
+    "R5-javascript-08"
+   ],
+   "losses": [
+    "R4-python-12",
+    "R4-tsx-07",
+    "R4-tsx-09",
+    "R4-typescript-10",
+    "R5-python-04"
+   ],
+   "dev500_max_abs_diff_vs_v0": 0.0,
+   "rescored_pairs": 0
+  },
+  {
+   "model": "gte",
+   "variant": "V6",
+   "kind": "resort",
+   "dev": 102,
+   "fixes": [
+    "R4-typescript-12",
+    "R5-javascript-08"
+   ],
+   "losses": [
+    "R4-typescript-10"
+   ],
+   "dev500_max_abs_diff_vs_v0": 0.0,
+   "rescored_pairs": 0
+  },
+  {
+   "model": "gte",
+   "variant": "V1+V3",
+   "kind": "full",
+   "dev": 101,
+   "fixes": [],
+   "losses": [],
+   "dev500_max_abs_diff_vs_v0": 0.07994747161865234,
+   "rescored_pairs": 6000,
+   "run2": {
+    "pairs": 6000,
+    "max_abs_diff": 0.0,
+    "match": true,
+    "file": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V1+V3/scores-run2-dev.jsonl"
+   }
+  },
+  {
+   "model": "gte",
+   "variant": "V1+V4-512",
+   "kind": "full",
+   "dev": 101,
+   "fixes": [],
+   "losses": [],
+   "dev500_max_abs_diff_vs_v0": 0.4203675389289856,
+   "rescored_pairs": 6000,
+   "run2": {
+    "pairs": 500,
+    "max_abs_diff": 3.844499588012695e-06,
+    "match": true,
+    "file": "../shared/data/runs/20261121-163449-p4-lab2-speed-gte-V1+V4-512/scores-run2-dev500.jsonl"
+   }
+  }
+ ],
+ "fixes_losses_detail": {
+  "V0@jina": [
+   [],
+   []
+  ],
+  "V1@jina": [
+   [],
+   []
+  ],
+  "V2@jina": [
+   [
+    "R5-javascript-08"
+   ],
+   [
+    "R4-javascript-17",
+    "R4-typescript-12",
+    "R5-typescript-08"
+   ]
+  ],
+  "V4-512@jina": [
+   [],
+   [
+    "R4-python-10"
+   ]
+  ],
+  "V5@jina": [
+   [
+    "R5-javascript-08",
+    "R5-python-02"
+   ],
+   [
+    "R4-python-12",
+    "R5-javascript-06",
+    "R5-python-04"
+   ]
+  ],
+  "V6@jina": [
+   [
+    "R5-javascript-08"
+   ],
+   [
+    "R4-tsx-15"
+   ]
+  ],
+  "V0@gte": [
+   [],
+   []
+  ],
+  "V1@gte": [
+   [],
+   []
+  ],
+  "V2@gte": [
+   [
+    "R5-javascript-04"
+   ],
+   [
+    "R4-tsx-02",
+    "R4-typescript-10",
+    "R4-typescript-19",
+    "R5-javascript-05",
+    "R5-javascript-07"
+   ]
+  ],
+  "X-fp32onnx@gte": [
+   [],
+   []
+  ],
+  "V3@gte": [
+   [],
+   []
+  ],
+  "V4-512@gte": [
+   [],
+   []
+  ],
+  "V4-1024@gte": [
+   [],
+   []
+  ],
+  "V5@gte": [
+   [
+    "R4-typescript-12",
+    "R5-javascript-08"
+   ],
+   [
+    "R4-python-12",
+    "R4-tsx-07",
+    "R4-tsx-09",
+    "R4-typescript-10",
+    "R5-python-04"
+   ]
+  ],
+  "V6@gte": [
+   [
+    "R4-typescript-12",
+    "R5-javascript-08"
+   ],
+   [
+    "R4-typescript-10"
+   ]
+  ],
+  "V1+V3@gte": [
+   [],
+   []
+  ],
+  "V1+V4-512@gte": [
+   [],
+   []
+  ]
+ }
+}

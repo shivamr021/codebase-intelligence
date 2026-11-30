@@ -1,0 +1,22 @@
+{
+ "id": "R6-typescript-08",
+ "reader": "r2-excalidraw-c",
+ "packet": {
+  "stem": "When exporting a scene as vector graphics, what happens if drawing one element throws?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/renderer/staticSvgScene.ts:935-937",
+   "packages/excalidraw/renderer/staticSvgScene.ts:913-915"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/renderer/staticSvgScene.ts:935-937": true,
+  "packages/excalidraw/renderer/staticSvgScene.ts:913-915": true
+ },
+ "extra": [],
+ "category": "several",
+ "opened": [
+  "packages/excalidraw/renderer/staticSvgScene.ts"
+ ]
+}

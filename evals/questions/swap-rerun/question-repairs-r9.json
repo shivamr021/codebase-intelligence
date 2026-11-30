@@ -1,0 +1,764 @@
+{
+ "about": "Q2 draft r9 question repairs (QAD19; PF section H). One record per non-KEEP row plus R4-python-04 KEEP. first_read = the writer's own reasoning; written blind (no search, no score, no run file).",
+ "repairs": [
+  {
+   "id": "R4-javascript-03",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: core.scale.js:174-177 and core.controller.js:344-361 both answer where an axis id and type come from",
+   "first_read": {
+    "answers": {
+     "src/core/core.scale.js:174-177": true,
+     "src/core/core.controller.js:344-361": true
+    },
+    "category": "several",
+    "why": "Constructor copies cfg.id/cfg.type (core.scale.js:174-177); controller derives them (valueOrDefault(scaleOptions.type, item.dtype), core.controller.js:346). Both answer equally."
+   }
+  },
+  {
+   "id": "R4-javascript-04",
+   "verdict": "REPOINT",
+   "file": "scripts/woff2/woff2-vite-plugins.js",
+   "start_line": 77,
+   "end_line": 106,
+   "first_read": {
+    "answers": {
+     "scripts/woff2/woff2-vite-plugins.js:77-106": true,
+     "scripts/woff2/woff2-vite-plugins.js:77-92": true
+    },
+    "category": "one",
+    "why": "Preload block lists Excalifont, Nunito, Assistant-SemiBold (:95) and ComicShanns (:102); old gold 77-92 stops before the last two."
+   }
+  },
+  {
+   "id": "R4-javascript-19",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: core.controller.js:136-137 and platform/index.js:6-11 both answer how the platform is picked",
+   "first_read": {
+    "answers": {
+     "src/core/core.controller.js:136-137": true,
+     "src/platform/index.js:6-11": true
+    },
+    "category": "several",
+    "why": "Fallback call _detectPlatform (core.controller.js:136-137) and its pick rule returning BasicPlatform (platform/index.js:8) answer equally."
+   }
+  },
+  {
+   "id": "R4-python-01",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: views.py:44-45 docstring and views.py:66-76 attribute comment both answer",
+   "first_read": {
+    "answers": {
+     "src/flask/views.py:44-45": true,
+     "src/flask/views.py:66-76": true
+    },
+    "category": "several",
+    "why": "Docstring (:44-45) and init_every_request comment 'A single instance is more efficient' (:70) give the same answer."
+   }
+  },
+  {
+   "id": "R4-python-04",
+   "verdict": "KEEP",
+   "reason": "owner ruling 2026-11-23 (qf-p4-fixplan-rev1.md:29): kept; helper said REMOVE-BOGUS; A8 keeps non-test code in scope",
+   "first_read": {
+    "answers": {
+     "docs/_themes/flask_theme_support.py:65-65": true
+    },
+    "category": "one",
+    "why": "String.Doc: \"italic #8f5902\" at :65 answers the docstring style exactly."
+   }
+  },
+  {
+   "id": "R4-python-11",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: ctx.py:271-273 docstring and ctx.py:488-496 pop() give the same teardown order",
+   "first_read": {
+    "answers": {
+     "src/flask/ctx.py:271-273": true,
+     "src/flask/ctx.py:488-496": true
+    },
+    "category": "several",
+    "why": "Docstring order (:271-273) and pop() calling do_teardown_appcontext (:496) answer equally."
+   }
+  },
+  {
+   "id": "R4-python-12",
+   "verdict": "REPOINT",
+   "file": "src/requests/adapters.py",
+   "start_line": 481,
+   "end_line": 510,
+   "first_read": {
+    "answers": {
+     "src/requests/adapters.py:661-663": true,
+     "src/requests/adapters.py:455-510": true
+    },
+    "category": "several",
+    "why": "send() call site (:661-663) and get_connection_with_tls_context (:455) answer equally."
+   }
+  },
+  {
+   "id": "R4-tsx-01",
+   "verdict": "REPLACE",
+   "reason": "test-file gold, no library re-point: replaced by R4-tsx-01-r9",
+   "first_read": {
+    "answers": {},
+    "category": "none",
+    "why": "Old gold pixelSnap.test.tsx:248-254 is pure test cleanup (Object.defineProperty :249); no library span restores a pixel ratio."
+   },
+   "new": {
+    "file": "packages/excalidraw/appState.ts",
+    "start_line": 24,
+    "end_line": 28,
+    "question": "What image export scale does a new editor pick by default, and how does the screen's pixel ratio affect it?",
+    "why": "getDefaultExportScale uses window.devicePixelRatio (1 outside a browser) when it is one of EXPORT_SCALES, else 1.",
+    "first_read": {
+     "answers": {
+      "packages/excalidraw/appState.ts:24-28": true
+     },
+     "category": "one",
+     "why": "Written from appState.ts:24-28 at the pin: the only library code that turns the device pixel ratio into the default export scale; one span, 5 lines."
+    }
+   }
+  },
+  {
+   "id": "R4-tsx-03",
+   "verdict": "REPOINT",
+   "file": "packages/excalidraw/components/Stats/DragInput.tsx",
+   "start_line": 139,
+   "end_line": 146,
+   "question": "When a width is typed into the stats panel, how many decimal places is it rounded to?",
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/components/Stats/DragInput.tsx:139-146": true
+    },
+    "category": "one",
+    "why": "Typed value is rounded with Number(parsed.toFixed(2)) at :139 and only applied when it differs by SMALLEST_DELTA (0.01). Stem reworded from the test to the behaviour."
+   }
+  },
+  {
+   "id": "R4-tsx-05",
+   "verdict": "REPLACE",
+   "reason": "test-file gold, no library re-point: replaced by R4-tsx-05-r9",
+   "first_read": {
+    "answers": {},
+    "category": "none",
+    "why": "Old gold fitToContent.test.tsx:276-280 asks why a test sets the flag; the reason is only a test comment, reactUtils.ts:52 only reads the flag."
+   },
+   "new": {
+    "file": "packages/excalidraw/reactUtils.ts",
+    "start_line": 38,
+    "end_line": 66,
+    "question": "When does the editor throttle its canvas renders, and why is throttling never used on React 17 or older?",
+    "why": "isRenderThrottlingEnabled returns true only when window.EXCALIDRAW_THROTTLE_RENDER is true and React is 18+; on older React it warns once and returns false (issue #5439).",
+    "first_read": {
+     "answers": {
+      "packages/excalidraw/reactUtils.ts:38-66": true
+     },
+     "category": "one",
+     "why": "Written from reactUtils.ts:38-66 at the pin: the one function that reads the throttle flag and the React version gate; 29 lines."
+    }
+   }
+  },
+  {
+   "id": "R4-tsx-08",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: og.png/route.tsx:81-89 and pages/api/_og.tsx:100-108 render the same logo",
+   "first_read": {
+    "answers": {
+     "packages/docs/app/og.png/route.tsx:81-89": true,
+     "packages/docs/pages/api/_og.tsx:100-108": true
+    },
+    "category": "several",
+    "why": "Two OG image generators both render img alt=\"GitHub logo\" (_og.tsx:103); stem names neither."
+   }
+  },
+  {
+   "id": "R4-tsx-09",
+   "verdict": "REPLACE",
+   "reason": "test-file gold, no library re-point: replaced by R4-tsx-09-r9",
+   "first_read": {
+    "answers": {},
+    "category": "none",
+    "why": "Old gold flip.test.tsx:860-872 asks how the test builds its labeled arrow (UI.createElement :862); no library answer."
+   },
+   "new": {
+    "file": "packages/excalidraw/actions/actionFlip.ts",
+    "start_line": 84,
+    "end_line": 112,
+    "question": "When the selection is flipped, which elements besides the selected shapes are flipped with it?",
+    "why": "flipSelectedElements collects the selection with includeBoundTextElement and includeElementsInFrames, so bound labels and elements inside selected frames flip too.",
+    "first_read": {
+     "answers": {
+      "packages/excalidraw/actions/actionFlip.ts:84-112": true
+     },
+     "category": "one",
+     "why": "Written from actionFlip.ts:84-112 at the pin: one function gathers what a flip covers; 29 lines."
+    }
+   }
+  },
+  {
+   "id": "R4-tsx-11",
+   "verdict": "REPLACE",
+   "reason": "test-file gold, no library re-point: replaced by R4-tsx-11-r9",
+   "first_read": {
+    "answers": {},
+    "category": "none",
+    "why": "Old gold onDuplicate.test.tsx:154-162 checks a stamp that the test's own host callback adds (customData :160); no library answer."
+   },
+   "new": {
+    "file": "packages/excalidraw/actions/actionDuplicateSelection.tsx",
+    "start_line": 86,
+    "end_line": 98,
+    "question": "When the duplicate action runs and the host's onDuplicate callback vetoes every copy, what does the action do?",
+    "why": "With props.onDuplicate set, runOnDuplicate reconciles the host result; if no duplicates remain the action returns false (no change).",
+    "first_read": {
+     "answers": {
+      "packages/excalidraw/actions/actionDuplicateSelection.tsx:86-98": true
+     },
+     "category": "one",
+     "why": "Written from actionDuplicateSelection.tsx:86-98 at the pin (basis App.duplicate.ts:71-87 per PF H); the action owns the veto branch; 13 lines."
+    }
+   }
+  },
+  {
+   "id": "R4-tsx-13",
+   "verdict": "REPLACE",
+   "reason": "test-file gold, no library re-point: replaced by R4-tsx-13-r9",
+   "first_read": {
+    "answers": {},
+    "category": "none",
+    "why": "Old gold arrowEndpointTextBinding.test.tsx:745-751 checks a generic undo/redo replay (endBinding :751); no single library span."
+   },
+   "new": {
+    "file": "packages/excalidraw/components/App.arrowText.ts",
+    "start_line": 137,
+    "end_line": 161,
+    "question": "When a new text bound to an arrow's endpoint is drag-created, what does the drag change and what stays fixed?",
+    "why": "maybeDragNewText: an endpoint-bound text is placed by its binding, so the drag only sizes its width via dragNewTextElement with the endpoint anchor.",
+    "first_read": {
+     "answers": {
+      "packages/excalidraw/components/App.arrowText.ts:137-161": true
+     },
+     "category": "one",
+     "why": "Written from App.arrowText.ts:137-161 at the pin: one method, 25 lines; same arrow-endpoint text binding area."
+    }
+   }
+  },
+  {
+   "id": "R4-tsx-14",
+   "verdict": "REPOINT",
+   "file": "packages/docs/components/blog-toc.tsx",
+   "start_line": 73,
+   "end_line": 78,
+   "first_read": {
+    "answers": {
+     "packages/docs/components/blog-toc.tsx:73-78": true,
+     "packages/docs/components/blog-toc.tsx:76-78": true
+    },
+    "category": "one",
+    "why": "Cleanup disconnects observer and endObserver (:74-75) and removes the end marker (:76); deps [idKey] (:78). Old gold 76-78 missed the disconnects."
+   }
+  },
+  {
+   "id": "R4-tsx-15",
+   "verdict": "REPLACE",
+   "reason": "test-file gold, no library re-point: replaced by R4-tsx-15-r9",
+   "first_read": {
+    "answers": {},
+    "category": "none",
+    "why": "Old gold resize.test.tsx:1349-1355 asks where the bottom label ends up; library covers only the font scaling part."
+   },
+   "new": {
+    "file": "packages/element/src/resizeElements.ts",
+    "start_line": 1533,
+    "end_line": 1544,
+    "question": "When shapes with labels are resized together, how does each label's font size change, and what happens when it would drop below the minimum?",
+    "why": "With aspect ratio kept the label font is fontSize * scale and the resize is skipped below MIN_FONT_SIZE; otherwise the size is kept; sticky notes are left to their layout.",
+    "first_read": {
+     "answers": {
+      "packages/element/src/resizeElements.ts:1533-1544": true
+     },
+     "category": "one",
+     "why": "Written from resizeElements.ts:1533-1544 at the pin: the library covers only font scaling (:1536), so the new question asks that; 12 lines."
+    }
+   }
+  },
+  {
+   "id": "R4-tsx-17",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague (CK-Q owner ruling): actionToggleSearchMenu.ts:57-57 and shortcuts.ts:115-115 both answer",
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/actions/actionToggleSearchMenu.ts:57-57": true
+    },
+    "category": "one",
+    "why": "keyTest: CTRL_OR_CMD + F (:57) is the library key binding that opens the canvas-search tab. Stem drops 'in the tests'."
+   }
+  },
+  {
+   "id": "R4-tsx-19",
+   "verdict": "REPOINT",
+   "file": "excalidraw-app/ExcalidrawPlusIframeExport.tsx",
+   "start_line": 173,
+   "end_line": 176,
+   "first_read": {
+    "answers": {
+     "excalidraw-app/ExcalidrawPlusIframeExport.tsx:147-150": true,
+     "excalidraw-app/ExcalidrawPlusIframeExport.tsx:173-176": true
+    },
+    "category": "several",
+    "why": "Two spans throw on a failed JWT check (:175 'Failed to verify JWT'); stem names neither."
+   }
+  },
+  {
+   "id": "R4-typescript-09",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: the same nested sample object is in several bench files",
+   "first_read": {
+    "answers": {
+     "packages/bench/init.ts:15-19": true,
+     "packages/bench/bench-invalid.ts:18-22": true,
+     "packages/bench/object-moltar-jitless.ts:65-69": true
+    },
+    "category": "several",
+    "why": "deeplyNested sits in init.ts:15-19, bench-invalid.ts:18 and object-moltar-jitless.ts:65-69; stem names no benchmark."
+   }
+  },
+  {
+   "id": "R4-typescript-14",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "bogus (PF H REMOVE-BOGUS): arrowOtherEndpointInitialBinding is null unconditionally (focus.ts:500), so the 'no initial binding' premise is wrong",
+   "first_read": {
+    "answers": {
+     "packages/element/src/arrows/focus.ts:499-501": false,
+     "packages/element/src/arrows/focus.ts:430-434": false
+    },
+    "category": "none",
+    "why": "Null is returned unconditionally (:500); no span answers the conditional the stem asks about."
+   }
+  },
+  {
+   "id": "R4-typescript-19",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: helpers.extras.ts:129-131 and plugin.decimation.js:187-191 hold the same limit logic",
+   "first_read": {
+    "answers": {
+     "src/helpers/helpers.extras.ts:129-131": true,
+     "src/plugins/plugin.decimation.js:187-191": true
+    },
+    "category": "several",
+    "why": "_limitValue count clamp appears in both (plugin.decimation.js:188); stem names neither."
+   }
+  },
+  {
+   "id": "R5-python-02",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague (CK-Q owner ruling): exceptions.py:138-139 and models.py:958-959 both answer"
+  },
+  {
+   "id": "R5-python-08",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: models.py:293-295 docstring and models.py:638-644 prepare_body both answer",
+   "first_read": {
+    "answers": {
+     "src/requests/models.py:293-295": true,
+     "src/requests/models.py:638-644": true
+    },
+    "category": "several",
+    "why": "data docstring and prepare_body setting application/x-www-form-urlencoded (:644) answer equally."
+   }
+  },
+  {
+   "id": "R5-python-10",
+   "verdict": "REPLACE",
+   "reason": "test-file gold, no library re-point: replaced by R5-python-10-r9",
+   "first_read": {
+    "answers": {},
+    "category": "none",
+    "why": "Old gold tests/testserver/server.py:61-65 is a test server (basic_response_server :62); no library code builds one."
+   },
+   "new": {
+    "file": "src/requests/models.py",
+    "start_line": 1144,
+    "end_line": 1171,
+    "question": "Which status codes make a response's raise_for_status raise, and how is a reason phrase that arrives as bytes decoded for the error message?",
+    "why": "4xx gives 'Client Error', 5xx 'Server Error' with reason and url; a bytes reason is decoded as utf-8, falling back to iso-8859-1.",
+    "first_read": {
+     "answers": {
+      "src/requests/models.py:1144-1171": true
+     },
+     "category": "one",
+     "why": "Written from models.py:1144-1171 at the pin: Response.raise_for_status, one method, 28 lines."
+    }
+   }
+  },
+  {
+   "id": "R5-tsx-02",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: gold.tsx:46-53 and gold.tsx:32-32 are two equal new-tab links",
+   "first_read": {
+    "answers": {
+     "packages/docs/components/gold.tsx:46-53": true,
+     "packages/docs/components/gold.tsx:32-32": true
+    },
+    "category": "several",
+    "why": "Both use target=_blank rel=noopener noreferrer (:32); stem fits both."
+   }
+  },
+  {
+   "id": "R5-tsx-04",
+   "verdict": "REPOINT",
+   "file": "packages/excalidraw/actions/actionCanvas.tsx",
+   "start_line": 461,
+   "end_line": 464,
+   "question": "When the host app supplies an onThemeChange callback, what does the theme toggle do with the new theme instead of changing it itself?",
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/actions/actionCanvas.tsx:461-464": true
+    },
+    "category": "one",
+    "why": "toggleTheme hands nextTheme to app.props.onThemeChange and returns false (:461-464), so the host owns the change. Stem reworded from 'which test' to the behaviour."
+   }
+  },
+  {
+   "id": "R5-tsx-05",
+   "verdict": "REPLACE",
+   "reason": "test-file gold, no library re-point: replaced by R5-tsx-05-r9",
+   "first_read": {
+    "answers": {},
+    "category": "none",
+    "why": "Old gold Sidebar.test.tsx:128-139 is about test steps (querySelectorAll('.sidebar') :137); no library answer to how the test checks."
+   },
+   "new": {
+    "file": "packages/excalidraw/components/Sidebar/Sidebar.tsx",
+    "start_line": 216,
+    "end_line": 222,
+    "question": "When several sidebars are registered, what decides which one is rendered, so that only one shows at a time?",
+    "why": "A Sidebar renders only once mounted and when appState.openSidebar.name equals its own name; every other sidebar returns null.",
+    "first_read": {
+     "answers": {
+      "packages/excalidraw/components/Sidebar/Sidebar.tsx:216-222": true
+     },
+     "category": "one",
+     "why": "Written from Sidebar.tsx:216-222 at the pin (basis Sidebar.tsx:216 per PF H); 7 lines."
+    }
+   }
+  },
+  {
+   "id": "R5-tsx-07",
+   "verdict": "REPOINT",
+   "file": "packages/element/src/stickyNote.ts",
+   "start_line": 416,
+   "end_line": 424,
+   "question": "When a user picks a new font size for plain text that is not a sticky-note label, which field is updated, and does a leftover base font size change?",
+   "first_read": {
+    "answers": {
+     "packages/element/src/stickyNote.ts:406-423": true
+    },
+    "category": "one",
+    "why": "getBaseFontSize returns fontSize for non-sticky text (:412); getBaseFontSizeUpdate returns {fontSize} for it and {baseFontSize} only for sticky labels (:421-423), so a leftover baseFontSize is untouched. Stem reworded from the test."
+   }
+  },
+  {
+   "id": "R5-tsx-09",
+   "verdict": "REPOINT",
+   "file": "packages/excalidraw/actions/actionFlip.ts",
+   "start_line": 128,
+   "end_line": 131,
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/actions/actionFlip.ts:128-131": true
+    },
+    "category": "one",
+    "why": "Bound arrows swap startArrowhead and endArrowhead (:129-130) instead of mirroring."
+   }
+  },
+  {
+   "id": "R5-tsx-10",
+   "verdict": "REPOINT",
+   "file": "packages/excalidraw/components/App.arrowText.ts",
+   "start_line": 83,
+   "end_line": 90,
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/components/App.arrowText.ts:83-90": true
+    },
+    "category": "one",
+    "why": "If the hit element is above the arrow in z-order (:86-87) the endpoint is not offered, so the click belongs to that element."
+   }
+  },
+  {
+   "id": "R6-javascript-06",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: plugin.tooltip.js:173-174 sizing and :912-915 drawing both answer",
+   "first_read": {
+    "answers": {
+     "src/plugins/plugin.tooltip.js:173-174": true,
+     "src/plugins/plugin.tooltip.js:912-915": true
+    },
+    "category": "several",
+    "why": "Both take max(bodyFont.lineHeight, boxHeight) (:914)."
+   }
+  },
+  {
+   "id": "R6-python-02",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: models.py:544-546 and models.py:119-121 both fill an empty path",
+   "first_read": {
+    "answers": {
+     "src/requests/models.py:544-546": true,
+     "src/requests/models.py:119-121": true
+    },
+    "category": "several",
+    "why": "Two places set path to '/' when empty (:120-121)."
+   }
+  },
+  {
+   "id": "R6-tsx-02",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague (CK-Q owner ruling): App.tsx:6055-6060 and App.selectionTool.ts:258-265 both answer",
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/components/App.tsx:6055-6060": true
+    },
+    "category": "one",
+    "why": "getElementsAtPosition drops locked elements unless includeLockedElements (:6057), so a locked shape is not hit and cannot be dragged. Old alternate 6469-6471 is link lookup (PF H)."
+   }
+  },
+  {
+   "id": "R6-tsx-03",
+   "verdict": "REPOINT",
+   "file": "packages/excalidraw/components/App.tsx",
+   "start_line": 9958,
+   "end_line": 9976,
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/components/App.tsx:9958-9976": true
+    },
+    "category": "one",
+    "why": "On pointer up an invisibly small new element (click, no drag) is removed from the scene (:9963-9973)."
+   }
+  },
+  {
+   "id": "R6-tsx-04",
+   "verdict": "REPLACE",
+   "reason": "test-file gold, no library re-point: replaced by R6-tsx-04-r9",
+   "first_read": {
+    "answers": {},
+    "category": "none",
+    "why": "Old gold frame.test.tsx:114 is a test fixture value (x 0, width 150); no library answer."
+   },
+   "new": {
+    "file": "packages/element/src/frame.ts",
+    "start_line": 960,
+    "end_line": 970,
+    "question": "When does the frame-membership check count a shape as still inside its frame without testing overlap?",
+    "why": "isElementInFrame returns true when the shape is not selected, not being dragged, or selected together with its frame, since membership will not change.",
+    "first_read": {
+     "answers": {
+      "packages/element/src/frame.ts:960-970": true
+     },
+     "category": "one",
+     "why": "Written from frame.ts:960-970 at the pin: the early-return branch of isElementInFrame; 11 lines."
+    }
+   }
+  },
+  {
+   "id": "R6-tsx-05",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague (CK-Q owner ruling): App.viewport.ts:466-469 and App.viewport.ts:51-57 both answer",
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/components/App.viewport.ts:466-469": true
+    },
+    "category": "one",
+    "why": "Each viewport instance makes its own Symbol animation keys (:468-469), so two editors never share an animation slot."
+   }
+  },
+  {
+   "id": "R6-tsx-06",
+   "verdict": "REPOINT",
+   "file": "packages/element/src/comparisons.ts",
+   "start_line": 16,
+   "end_line": 17,
+   "first_read": {
+    "answers": {
+     "packages/element/src/comparisons.ts:16-17": true
+    },
+    "category": "one",
+    "why": "hasFillStyle excludes stickynote (:17), so the fill-pattern control is not offered for the sticky note tool."
+   }
+  },
+  {
+   "id": "R6-tsx-08",
+   "verdict": "REPLACE",
+   "reason": "test-file gold, no library re-point: replaced by R6-tsx-08-r9",
+   "first_read": {
+    "answers": {},
+    "category": "none",
+    "why": "Old gold arrowEndpointTextBinding.test.tsx:619-620 asks how the test checks the tip moved; no library answer."
+   },
+   "new": {
+    "file": "packages/excalidraw/actions/actionTextAutoResize.ts",
+    "start_line": 163,
+    "end_line": 173,
+    "question": "When auto-resize is toggled on a text, what happens to arrows bound to that text?",
+    "why": "Each toggled text calls updateBoundElements with the new text, so every bound arrow is re-routed to the text's new box.",
+    "first_read": {
+     "answers": {
+      "packages/excalidraw/actions/actionTextAutoResize.ts:163-173": true
+     },
+     "category": "one",
+     "why": "Written from actionTextAutoResize.ts:163-173 at the pin (basis per PF H); 11 lines."
+    }
+   }
+  },
+  {
+   "id": "R6-tsx-09",
+   "verdict": "REPOINT",
+   "file": "packages/excalidraw/components/Stats/MultiDimension.tsx",
+   "start_line": 503,
+   "end_line": 504,
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/components/Stats/MultiDimension.tsx:503-504": true
+    },
+    "category": "one",
+    "why": "Value is 'Mixed' when the rounded sizes differ (:504)."
+   }
+  },
+  {
+   "id": "R6-typescript-03",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: own-props.ts:21-24 and survey.ts:23-24 both judge accessor pairs",
+   "first_read": {
+    "answers": {
+     "packages/bench/memory/own-props.ts:21-24": true,
+     "packages/bench/memory/survey.ts:23-24": true
+    },
+    "category": "several",
+    "why": "Both count accessors when get or set differ (survey.ts:24)."
+   }
+  },
+  {
+   "id": "R6-typescript-08",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: staticSvgScene.ts:935-937 and :913-915 are two identical catch-and-log loops",
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/renderer/staticSvgScene.ts:935-937": true,
+     "packages/excalidraw/renderer/staticSvgScene.ts:913-915": true
+    },
+    "category": "several",
+    "why": "Both catch, console.error and continue (:913-914)."
+   }
+  },
+  {
+   "id": "R7-tsx-01",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: FontPickerList.tsx:169-177 and font-metadata.ts:87-95 answer equally",
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/components/FontPicker/FontPickerList.tsx:169-177": true,
+     "packages/common/src/font-metadata.ts:87-95": true
+    },
+    "category": "several",
+    "why": "deprecated: true flag (font-metadata.ts:94) and the picker skip answer equally."
+   }
+  },
+  {
+   "id": "R7-tsx-02",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: ImageExportDialog.tsx:155-162 and blob.ts:247-252 both answer where the error comes from",
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/components/ImageExportDialog.tsx:155-162": true,
+     "packages/excalidraw/data/blob.ts:247-252": true
+    },
+    "category": "several",
+    "why": "CanvasError CANVAS_POSSIBLY_TOO_BIG thrown in blob.ts:250 and rethrown by the dialog."
+   }
+  },
+  {
+   "id": "R7-tsx-04",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague (CK-Q owner ruling): shapeActionPredicates.ts:64-79 and comparisons.ts:3-14 both answer",
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/components/shapeActionPredicates.ts:64-79": true,
+     "packages/excalidraw/components/Actions.tsx:172-176": false,
+     "packages/excalidraw/components/shapeActionPredicates.ts:64-77": true
+    },
+    "category": "one",
+    "why": "canChangeBackgroundColor decides (hasBackground(activeTool) || a target with background, :70-77); Actions.tsx:172-176 only reads predicates.backgroundColor. Note: the type list itself is comparisons.ts:3-14 (hasBackground, freedraw :11); left for the blind read."
+   }
+  },
+  {
+   "id": "R7-typescript-02",
+   "verdict": "REPOINT",
+   "file": "packages/zod/src/v3/types.ts",
+   "start_line": 1354,
+   "end_line": 1361,
+   "first_read": {
+    "answers": {
+     "packages/zod/src/v3/types.ts:1354-1361": true,
+     "packages/zod/src/v4/core/util.ts:327-334": false,
+     "packages/zod/src/v4/core/checks.ts:173-173": false
+    },
+    "category": "one",
+    "why": "A9: only v3 counts decimals with toString().split('.') (:1356); 1e-7.toString() is '1e-7' with no '.', so 7+ decimals break. v4 floatSafeRemainder (util.ts:327-334) divides with an epsilon tolerance and does not produce this."
+   }
+  },
+  {
+   "id": "R7-tsx-09",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: index.tsx:127-136 and types.ts:1181-1212 both answer the UI options",
+   "first_read": {
+    "answers": {
+     "packages/excalidraw/index.tsx:127-136": true,
+     "packages/excalidraw/types.ts:1181-1212": true
+    },
+    "category": "several",
+    "why": "UIOptions type (types.ts:1196) and its defaults merge (index.tsx) answer equally."
+   }
+  },
+  {
+   "id": "R7-typescript-04",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague under A9: no version named; v3 ZodError.ts:290-292 and v4 errors.ts:240-244 build the same JSON message",
+   "first_read": {
+    "answers": {
+     "packages/zod/src/v3/ZodError.ts:290-292": true,
+     "packages/zod/src/v4/core/errors.ts:240-244": true
+    },
+    "category": "several",
+    "why": "A9: v3 message getter and v4 internals.message ??= JSON.stringify(...) (errors.ts:242) produce the same behaviour."
+   }
+  },
+  {
+   "id": "R7-typescript-05",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague under A9: no version named; v4 errors.ts:324-335 and v3 ZodError.ts:308-321 both build per-field arrays",
+   "first_read": {
+    "answers": {
+     "packages/zod/src/v4/core/errors.ts:324-335": true,
+     "packages/zod/src/v3/ZodError.ts:308-321": true
+    },
+    "category": "several",
+    "why": "A9: fieldErrors[firstEl].push(mapper(sub)) in v3 (ZodError.ts:315) and v4 flattenError behave alike."
+   }
+  },
+  {
+   "id": "R7-typescript-09",
+   "verdict": "REMOVE-VAGUE",
+   "reason": "vague: checks.ts:14-17 and api.ts:1702-1705 both answer which options decide when a refinement runs",
+   "first_read": {
+    "answers": {
+     "packages/zod/src/v4/core/checks.ts:14-17": true,
+     "packages/zod/src/v4/core/api.ts:1702-1705": true
+    },
+    "category": "several",
+    "why": "Check def abort/when (checks.ts:14-17) and $ZodSuperRefineParams (api.ts:1702) answer equally."
+   }
+  }
+ ]
+}

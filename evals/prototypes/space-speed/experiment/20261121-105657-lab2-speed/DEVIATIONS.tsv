@@ -1,0 +1,6 @@
+utc	what	why
+2026-11-21T13:13:55.546617+00:00	CPU pinning by taskset -c inside the systemd-run scope, not AllowedCPUs	user manager has no cpuset controller; AllowedCPUs=0,16 gave Cpus_allowed_list 0-31 (logs/cpuset-evidence.txt); every timed step now refuses unless Cpus_allowed_list equals the asked set
+2026-11-21T13:13:55.571203+00:00	run 2 of V2, V3 and V1+V3 re-scores all 6000 dev pairs, not dev500; the dev500 re-score is kept and reported as a batch-mate check	int8 and bf16 scores depend on batch-mates: same pairs in other batches differ by 0.418 (jina V2), 0.699 (gte V2), 0.066 (gte V3); same batches give 0.0
+2026-11-21T13:13:55.595945+00:00	one lock hold per row and pass runs its 3 layouts in turn (drive_timed2.sh); pass 1 of every row then pass 2 kept	per-step lock trades with 2 other lanes cost 648 s wait for one 60-pair step
+2026-11-21T13:13:55.620658+00:00	NOISY rows jina V2 (all layouts) and gte V1+V3 (all layouts) re-timed in a new run ts (logs/ts-retime.txt); first timings kept and shown	jina V2 0,1 ratio 1.346; gte V1+V3 0-7 ratio 1.210 (> 1.15)
+2026-11-21T13:13:55.645497+00:00	combos timed and scored: gte V1+V3 and V1+V4-512; jina has no combo	pre-registered combo rule; jina has one safe variant only (V1)

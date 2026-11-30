@@ -1,0 +1,9 @@
+gate2 run 1: re-sorted == saved 6d (all 50) 160/160; dev 99/120, held-out 23/40
+gate2 run 2: re-sorted == saved 6d (all 50) 160/160; dev 99/120, held-out 23/40
+sha256 c7f29ed7516489f3d3ad90117903980a2e87fb5cd18306ea674224a58c1d0eb5 /home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r5.json
+sha256 7a5aee2ba2132b673017fa9c3c593950878224b58cb30c5d354718800962b5eb /home/anshu0312/personal/ai-feature-lab/p4-chunking/shared/queries-r6-heldout.json
+sha256 c349c4352355bab3d4999de402c8ea64af2e97cf814954bcbc618fb7c4984645 /home/anshu0312/personal/ai-feature-lab/p4-chunking/rerankers/data/pools.json
+sha256 9b96fa9391ac0c613b88fcec6c5b8de20a04c692424339f38b379c4a6fec5da8 /home/anshu0312/personal/ai-feature-lab/p4-chunking/rerankers/data/pairs.jsonl
+sha256 dcc89e6e70abb4b9a48b643f700ad58d028cdd65b18f9195fdce89bb05ee17b5 /home/anshu0312/worktrees/.lane-reports/quality-fix/prototypes/reports/replay-scratch/scores-70ee21e7ff95.jsonl
+GATE2 PASS
+exit 0

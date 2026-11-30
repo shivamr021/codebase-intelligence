@@ -1,0 +1,28 @@
+1795259224 jina V1 scores-run1-dev500 exit=0
+1795259349 gte V1 scores-run1-dev500 exit=0
+1795259361 gte X-fp32onnx scores-run1-gate50 exit=0
+1795259673 jina V4-512 scores-run1-over512 exit=0
+1795260019 gte V4-512 scores-run1-over512 exit=0
+1795260024 gte V4-1024 scores-run1-over1024 exit=0
+1795260521 jina V2 scores-run1-dev exit=2
+1795261194 gte V2 scores-run1-dev exit=0
+1795261638 gte V3 scores-run1-dev exit=0
+1795261906 jina V4-512 scores-run2-over512 exit=0
+1795262258 gte V4-512 scores-run2-over512 exit=0
+1795262262 gte V4-1024 scores-run2-over1024 exit=0
+1795262303 jina V2 scores-run2-dev500 exit=0
+1795262353 gte V2 scores-run2-dev500 exit=0
+1795262391 gte V3 scores-run2-dev500 exit=0
+DRIVE DONE 1795262391 data/jobs-untimed.txt
+1795263071 jina V2 scores-run1-dev exit=0
+DRIVE DONE 1795263071 data/jobs-redo.txt
+1795263226 gte V3 scores-run2-dev exit=0
+1795263786 gte V1+V3 scores-run1-dev exit=0
+1795264236 gte V2 scores-run2-dev exit=0
+DRIVE DONE 1795264236 data/jobs-run2full.txt
+1795265119 gte V1+V4-512 scores-run1-dev exit=0
+1795265877 gte V1+V3 scores-run2-dev exit=0
+1795266498 gte V1+V4-512 scores-run2-dev500 exit=0
+DRIVE DONE 1795266498 data/jobs-combo.txt
+1795266748 jina V2 scores-run2-dev exit=0
+DRIVE DONE 1795266748 data/jobs-jv2run2.txt

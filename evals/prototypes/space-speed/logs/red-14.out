@@ -1,0 +1,13 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_middle_speed_row_from_two_timings ____________________
+
+    def test_middle_speed_row_from_two_timings():
+>       from marks import speed_row
+E       ImportError: cannot import name 'speed_row' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:202: ImportError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_middle_speed_row_from_two_timings - ImportError: c...
+1 failed, 25 deselected in 0.02s
+exit 1

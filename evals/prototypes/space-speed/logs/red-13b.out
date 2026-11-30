@@ -1,0 +1,18 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_middle_v6_pool_30_drops_31_to_50 _____________________
+
+    def test_middle_v6_pool_30_drops_31_to_50():
+        from variants import rerank_top
+        scores = {c: -float(i) for i, c in enumerate(POOL, start=1)}  # fusion order already best first
+        scores["c30"] = 99.0
+        out = rerank_top(POOL, scores, k=30, keep_tail=False)
+>       assert len(out) == 30 and out[0] == "c30" and out[1:4] == ["c01", "c02", "c03"] and out[-1] == "c29"
+E       AssertionError: assert (50 == 30)
+E        +  where 50 = len(['c30', 'c01', 'c02', 'c03', 'c04', 'c05', ...])
+
+test_speed.py:197: AssertionError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_middle_v6_pool_30_drops_31_to_50 - AssertionError:...
+1 failed, 24 deselected in 0.02s
+exit 1

@@ -1,0 +1,18 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________ test_middle_gate_passes_within_1e_4_and_reports_max_diff ___________
+
+    def test_middle_gate_passes_within_1e_4_and_reports_max_diff():
+        from variants import gate
+        new = dict(REF)
+        new[("R5-python-07", "8163")] += 9e-5
+        res = gate(new, REF)
+>       assert res["ok"] is True and res["pairs"] == 3
+                                     ^^^^^^^^^^^^
+E       KeyError: 'pairs'
+
+test_speed.py:141: KeyError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_middle_gate_passes_within_1e_4_and_reports_max_diff
+1 failed, 20 deselected in 0.02s
+exit 1

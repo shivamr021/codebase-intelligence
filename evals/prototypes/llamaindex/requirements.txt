@@ -1,0 +1,7 @@
+llama-index-core
+tree-sitter-language-pack<1.0
+tokenizers
+tree-sitter
+tree-sitter-python
+rich
+pytest

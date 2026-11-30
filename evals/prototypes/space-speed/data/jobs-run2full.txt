@@ -1,0 +1,2 @@
+gte V3 ../rerankers/.venv/bin/python dev scores-run2-dev
+gte V2 .venv/bin/python dev scores-run2-dev

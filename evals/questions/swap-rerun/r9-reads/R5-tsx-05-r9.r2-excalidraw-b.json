@@ -1,0 +1,20 @@
+{
+ "id": "R5-tsx-05-r9",
+ "reader": "r2-excalidraw-b",
+ "packet": {
+  "stem": "When several sidebars are registered, what decides which one is rendered, so that only one shows at a time?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/components/Sidebar/Sidebar.tsx:216-222"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/components/Sidebar/Sidebar.tsx:216-222": true
+ },
+ "extra": [],
+ "category": "one",
+ "opened": [
+  "packages/excalidraw/components/Sidebar/Sidebar.tsx"
+ ]
+}

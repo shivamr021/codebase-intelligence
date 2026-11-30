@@ -1,0 +1,65 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+______ test_middle_timed_step_requires_the_asked_cpu_set[0,16-0,16-True] _______
+
+asked = '0,16', allowed = '0,16', ok = True
+
+    @pytest.mark.parametrize("asked, allowed, ok", [("0,16", "0,16", True), ("0-7", "0-7", True), ("0,1", "0-1", True),
+                                                    ("0-7", "0-31", False), ("0,16", "0,1", False)])
+    def test_middle_timed_step_requires_the_asked_cpu_set(asked, allowed, ok):
+>       from marks import Refused, require_cpus
+E       ImportError: cannot import name 'require_cpus' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:311: ImportError
+_______ test_middle_timed_step_requires_the_asked_cpu_set[0-7-0-7-True] ________
+
+asked = '0-7', allowed = '0-7', ok = True
+
+    @pytest.mark.parametrize("asked, allowed, ok", [("0,16", "0,16", True), ("0-7", "0-7", True), ("0,1", "0-1", True),
+                                                    ("0-7", "0-31", False), ("0,16", "0,1", False)])
+    def test_middle_timed_step_requires_the_asked_cpu_set(asked, allowed, ok):
+>       from marks import Refused, require_cpus
+E       ImportError: cannot import name 'require_cpus' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:311: ImportError
+_______ test_middle_timed_step_requires_the_asked_cpu_set[0,1-0-1-True] ________
+
+asked = '0,1', allowed = '0-1', ok = True
+
+    @pytest.mark.parametrize("asked, allowed, ok", [("0,16", "0,16", True), ("0-7", "0-7", True), ("0,1", "0-1", True),
+                                                    ("0-7", "0-31", False), ("0,16", "0,1", False)])
+    def test_middle_timed_step_requires_the_asked_cpu_set(asked, allowed, ok):
+>       from marks import Refused, require_cpus
+E       ImportError: cannot import name 'require_cpus' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:311: ImportError
+______ test_middle_timed_step_requires_the_asked_cpu_set[0-7-0-31-False] _______
+
+asked = '0-7', allowed = '0-31', ok = False
+
+    @pytest.mark.parametrize("asked, allowed, ok", [("0,16", "0,16", True), ("0-7", "0-7", True), ("0,1", "0-1", True),
+                                                    ("0-7", "0-31", False), ("0,16", "0,1", False)])
+    def test_middle_timed_step_requires_the_asked_cpu_set(asked, allowed, ok):
+>       from marks import Refused, require_cpus
+E       ImportError: cannot import name 'require_cpus' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:311: ImportError
+______ test_middle_timed_step_requires_the_asked_cpu_set[0,16-0,1-False] _______
+
+asked = '0,16', allowed = '0,1', ok = False
+
+    @pytest.mark.parametrize("asked, allowed, ok", [("0,16", "0,16", True), ("0-7", "0-7", True), ("0,1", "0-1", True),
+                                                    ("0-7", "0-31", False), ("0,16", "0,1", False)])
+    def test_middle_timed_step_requires_the_asked_cpu_set(asked, allowed, ok):
+>       from marks import Refused, require_cpus
+E       ImportError: cannot import name 'require_cpus' from 'marks' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/marks.py)
+
+test_speed.py:311: ImportError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_middle_timed_step_requires_the_asked_cpu_set[0,16-0,16-True]
+FAILED test_speed.py::test_middle_timed_step_requires_the_asked_cpu_set[0-7-0-7-True]
+FAILED test_speed.py::test_middle_timed_step_requires_the_asked_cpu_set[0,1-0-1-True]
+FAILED test_speed.py::test_middle_timed_step_requires_the_asked_cpu_set[0-7-0-31-False]
+FAILED test_speed.py::test_middle_timed_step_requires_the_asked_cpu_set[0,16-0,1-False]
+5 failed, 32 deselected in 0.05s
+exit 1

@@ -1,0 +1,213 @@
+{
+ "mutants": [
+  {
+   "file": "lt_core.py",
+   "mutation": "name for an invalid code (kh -> 'Unknown language [kh]')",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_locale_names.py::test_new_middle_locale_files_get_their_english_name_and_unmapped_codes_are_listed_not_guessed"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "locale-folder gate off",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_locale_names.py::test_new_middle_a_folder_of_ordinary_source_files_is_not_a_locale_folder_even_when_two_stems_parse"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "locale-folder size gate off",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_locale_names.py::test_new_middle_a_folder_with_fewer_than_ten_files_gets_no_names_even_when_every_stem_is_a_language_code"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "L1 name tokens never added",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_l1_pool.py::test_new_middle_a_question_naming_the_language_lifts_the_locale_file_through_bm25_and_rrf"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "BM25 leg keeps zero-score chunks",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_l1_pool.py::test_new_middle_a_question_naming_the_language_lifts_the_locale_file_through_bm25_and_rrf"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "L2 boost sign flipped",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_l2_boost.py::test_new_middle_matching_the_question_word_lifts_the_locale_chunk_by_delta_only_when_it_crosses"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "L2 boosts without a question-word match",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_l2_boost.py::test_new_middle_matching_the_question_word_lifts_the_locale_chunk_by_delta_only_when_it_crosses"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "T1 rewards shared words",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_s1_stack.py::test_new_middle_s1_boosts_first_then_penalises_on_the_boosted_logits"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "T1 gate inverted",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_t1_penalty.py::test_new_middle_gate_applies_the_penalty_only_when_rank4_and_rank7_are_within_0_2_logits"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "T1 gate threshold moved",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_t1_penalty.py::test_new_middle_gate_applies_the_penalty_only_when_rank4_and_rank7_are_within_0_2_logits"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "fixes and losses swapped",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_keep_rule.py::test_new_middle_flips_count_fixes_and_losses_per_language_from_hand_listed_questions"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "keep bar 5 fixes",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_keep_rule.py::test_new_edge_five_fixes_is_keep_6d"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "keep bar 2 languages",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_keep_rule.py::test_new_edge_six_fixes_in_only_two_languages_is_keep_6d"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "keep rule ignores losses",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_keep_rule.py::test_new_edge_nine_fixes_with_one_loss_is_keep_6d"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "one passing run is enough",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_keep_rule.py::test_new_edge_run_one_passes_and_run_two_fails_is_keep_6d"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "scorer marks every query a hit",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_scoring_bad.py::test_new_bad_a_scorer_that_marks_every_query_a_hit_is_caught_by_wrong_file_late_rank_and_cut_off_gold"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "strict hit@5 counts hits down to rank 10",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_scoring_bad.py::test_new_bad_a_scorer_that_marks_every_query_a_hit_is_caught_by_wrong_file_late_rank_and_cut_off_gold"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "re-sort ascending",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_resort_changed.py::test_new_middle_resort_is_descending_by_score_and_stable_on_equal_scores"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "changed counts only the top 5",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_resort_changed.py::test_new_middle_changed_counts_a_question_when_any_rank_inside_the_top_10_moves"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "S1 skips the L2 stage",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_s1_stack.py::test_new_middle_s1_boosts_first_then_penalises_on_the_boosted_logits"
+   ]
+  },
+  {
+   "file": "lt_core.py",
+   "mutation": "pick ignores the zero-loss rule",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_pick_write.py::test_new_middle_pick_takes_most_fixes_among_zero_loss_variants_then_fewer_changed_questions"
+   ]
+  },
+  {
+   "file": "lt_cache.py",
+   "mutation": "cache with other settings reused",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_scoring_bad.py::test_new_bad_a_score_cache_written_under_other_settings_is_never_reused"
+   ]
+  },
+  {
+   "file": "lt_cache.py",
+   "mutation": "torn middle line skipped",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_scoring_bad.py::test_new_bad_a_torn_last_line_is_skipped_not_parsed_and_a_torn_middle_line_stops_the_load"
+   ]
+  },
+  {
+   "file": "lt_cache.py",
+   "mutation": "torn tail line parsed",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_scoring_bad.py::test_new_bad_a_complete_looking_last_line_without_its_newline_is_a_cut_append_and_is_not_used"
+   ]
+  },
+  {
+   "file": "lt_cache.py",
+   "mutation": "missing() repeats a text",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_score_store.py::test_new_middle_old_scores_are_read_missing_pairs_are_listed_and_added_pairs_land_only_in_the_new_file"
+   ]
+  },
+  {
+   "file": "lt_cache.py",
+   "mutation": "run JSON overwritten",
+   "status": "KILLED",
+   "tests": [
+    "locale-tie/tests/test_pick_write.py::test_new_bad_write_once_never_overwrites_an_existing_run_json_and_leaves_no_temp_file"
+   ]
+  }
+ ],
+ "tests_green_after_restore": true
+}

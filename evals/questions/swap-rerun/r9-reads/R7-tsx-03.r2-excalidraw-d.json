@@ -1,0 +1,28 @@
+{
+ "id": "R7-tsx-03",
+ "reader": "r2-excalidraw-d",
+ "packet": {
+  "stem": "How do I hide the default library button? Where is the button that opens the library rendered in the top right?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "packages/excalidraw/components/LayerUI.tsx:441-447",
+   "packages/excalidraw/components/LayerUI.tsx:502-502"
+  ]
+ },
+ "answers": {
+  "packages/excalidraw/components/LayerUI.tsx:441-447": true,
+  "packages/excalidraw/components/LayerUI.tsx:502-502": true
+ },
+ "extra": [
+  "packages/excalidraw/components/LayerUI.tsx:499-520",
+  "packages/excalidraw/components/DefaultSidebar.tsx:26-43"
+ ],
+ "category": "one",
+ "opened": [
+  "packages/excalidraw/components/LayerUI.tsx",
+  "packages/excalidraw/components/DefaultSidebar.tsx",
+  "packages/excalidraw/components/MobileMenu.tsx",
+  "packages/excalidraw/components/hoc/withInternalFallback.tsx"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "R7-tsx-06",
+ "reader": "r2-excalidraw-d",
+ "packet": {
+  "stem": "The tab syncing handler can get triggered before the initial scene init is done, for example when the visibilitychange is triggered after confirming a modal. What triggers tab-sync?",
+  "repo": "excalidraw",
+  "pin": "894589f39979ef567c46962f32f4cf6ab8b1f926",
+  "candidates": [
+   "excalidraw-app/App.tsx:598-612",
+   "excalidraw-app/App.tsx:668-678"
+  ]
+ },
+ "answers": {
+  "excalidraw-app/App.tsx:598-612": false,
+  "excalidraw-app/App.tsx:668-678": true
+ },
+ "extra": [
+  "excalidraw-app/App.tsx:680-684"
+ ],
+ "category": "one",
+ "opened": [
+  "excalidraw-app/App.tsx"
+ ]
+}

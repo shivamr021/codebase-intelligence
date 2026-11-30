@@ -1,0 +1,9 @@
+MEM avail_mb=39810 ts=1795258501
+`torch_dtype` is deprecated! Use `dtype` instead!
+You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+/home/anshu0312/personal/ai-feature-lab/p4-chunking/rerankers/.venv/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:2919: UserWarning: `max_length` is ignored when `padding`=`True` and there is no truncation strategy. To pad to max length, use `padding='max_length'`.
+  warnings.warn(
+gate1: trial settings == variant A settings: True; fp 681c7f822ad3
+gate1: 50 pairs over 39 questions, max abs diff 5.59e-07; network_calls 0
+GATE1 PASS
+wall 50 s

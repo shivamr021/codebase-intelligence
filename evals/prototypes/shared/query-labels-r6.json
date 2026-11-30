@@ -1,0 +1,28 @@
+{
+ "about": "Round 6 miss audit labels for the kept stack (6-base + 6d), from reading code only. Labels change no score. Vague: two or more code spans answer the question equally well.",
+ "stack": "6d (shared/data/runs/20261120-103916-p4-r6-6d-3)",
+ "queries": {
+  "R4-typescript-09": {
+   "label": "vague",
+   "confidence": "sure",
+   "question": "What nested object is part of the benchmark's sample input data?",
+   "spans": [
+    "zod packages/bench/init.ts:15-19 (deeplyNested in DATA, the gold)",
+    "zod packages/bench/object-moltar-jitless.ts:65-69 (the same deeplyNested object in that benchmark's data)",
+    "zod packages/bench/compile-output.ts:165-169 (DATA_NESTED, a nested user object)"
+   ],
+   "why": "Several bench files build their own sample data with a nested object, and the question names no file or benchmark."
+  },
+  "R5-python-02": {
+   "label": "vague",
+   "confidence": "likely",
+   "question": "What error is raised when someone tries to stream a response body a second time after it was already read?",
+   "spans": [
+    "requests src/requests/models.py:958-959 (the gold: `raise StreamConsumedError()`)",
+    "requests src/requests/exceptions.py:138-139 (`class StreamConsumedError`, docstring: the content was already consumed)"
+   ],
+   "why": "The question asks which error; both spans name it. Flips to search fault if the question is read as asking where it is raised.",
+   "flip_fact": "a question asking where the error is raised"
+  }
+ }
+}

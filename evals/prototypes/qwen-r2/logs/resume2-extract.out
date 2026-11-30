@@ -1,0 +1,40 @@
+## six post-reboot timings
+{"n":"F-avx2-1","s":80.907,"rss":3865,"pressure":0.04,"busy":2.1,"void":false,"wait":0,"cpus":"0-7","f_rescored":21,"network_calls":0}
+{"n":"G-avx2-1","s":59.332,"rss":1797,"pressure":0.0,"busy":1.0,"void":false,"wait":0,"cpus":"0-7","f_rescored":0,"network_calls":0}
+{"n":"G-t2ht-1","s":38.148,"rss":1989,"pressure":0.0,"busy":0.9,"void":false,"wait":0,"cpus":"0,16","f_rescored":0,"network_calls":0}
+{"n":"G-t2ht-2","s":37.982,"rss":1961,"pressure":0.0,"busy":2.1,"void":false,"wait":0,"cpus":"0,16","f_rescored":0,"network_calls":0}
+{"n":"G-t2c-1","s":20.612,"rss":1980,"pressure":0.0,"busy":0.8,"void":false,"wait":0,"cpus":"0,1","f_rescored":0,"network_calls":0}
+{"n":"G-t2c-2","s":20.595,"rss":1954,"pressure":0.0,"busy":0.8,"void":false,"wait":0,"cpus":"0,1","f_rescored":0,"network_calls":0}
+## derived
+{"t2ht_ratio":1.0043704912853457,"t2c_ratio":1.000825443068706,"t2ht_mean":38.065,"t2c_mean":20.603499999999997,"G_avx2_vs_native":8.518592964824121,"G_avx2_vs_A":1.3563770203232517,"G_avx2_vs_E":3.204536862003781,"G_avx2_vs_D":1.3904806849592126,"F_avx2_vs_A":1.8495987929497288,"f2_proj_min":12.327868852459016,"f2_actual_min":4.903499999999999,"f2_err_pct":151.4095819814218,"gb_proj_min":8.497267759562842,"gb_actual_min":5.449333333333333,"gb_err_pct":55.9322441808694}
+## network_calls, new JSONs of this resume
+{"files":8,"nonzero":[]}
+shared/data/runs/20261122-125642-p4-lab2-qwen-gb/logs/gb-check.out:network_calls 0
+shared/data/runs/20261122-115915-p4-lab2-qwen-f2/logs/eval-f2-saved-entries.out:network_calls 0
+## exit files
+shared/data/runs/20261122-115915-p4-lab2-qwen-speed-post-reboot/timing/G-t2c-2.log.exit:1:0
+shared/data/runs/20261122-115915-p4-lab2-qwen-speed-post-reboot/timing/G-t2c-1.log.exit:1:0
+shared/data/runs/20261122-115915-p4-lab2-qwen-speed-post-reboot/timing/G-t2ht-2.log.exit:1:0
+shared/data/runs/20261122-115915-p4-lab2-qwen-speed-post-reboot/timing/G-t2ht-1.log.exit:1:0
+shared/data/runs/20261122-115915-p4-lab2-qwen-speed-post-reboot/timing/G-avx2-1.log.exit:1:0
+shared/data/runs/20261122-115915-p4-lab2-qwen-speed-post-reboot/timing/F-avx2-1.log.exit:1:0
+shared/data/runs/20261122-125642-p4-lab2-qwen-gb/logs/score-gb.log.exit:1:0
+shared/data/runs/20261122-115915-p4-lab2-qwen-f2/logs/score-f2.log.exit:1:0
+## read-only inputs
+c1b383a3f5f1db9934f54d56d050828e7697b39d191cdd10cf0257a51f3c2365  shared/data/runs/20261121-115325-p4-lab2-qwen-6d-g/scores-qwen-G-bfa189a4eae3.jsonl
+c22af6035eefa6f25fcae251077bfbd8e894556f173cefb84148ead2ec2bc942  shared/data/runs/20261121-124941-p4-lab2-qwen-6d-g-run2full/scores-qwen-G-run2full-ce47246cd3ac.jsonl
+dcc89e6e70abb4b9a48b643f700ad58d028cdd65b18f9195fdce89bb05ee17b5  /home/anshu0312/worktrees/.lane-reports/quality-fix/prototypes/reports/replay-scratch/scores-70ee21e7ff95.jsonl
+replay-scratch files changed in 4h: 0
+## logged one-off program lines
+shared/data/runs/20261122-115915-p4-lab2-qwen-f2/logs/eval-f2-saved-entries.out 62
+shared/data/runs/20261122-125642-p4-lab2-qwen-gb/logs/gb-check.out 50
+## report section 0 sha256
+25b81c283c75569ae2d67c1602314706cc4821cb37421aa678e8d22bb32a11a2  -
+## running
+scopes: 0
+lock free
+## scores under AVX2 / 2 threads vs saved native 8-thread timing
+{"n":"F-avx2-1","pairs":100,"max":0.035902202129364014,"top5_equal":true}
+{"n":"G-avx2-1","pairs":100,"max":0.040119946002960205,"top5_equal":true}
+{"n":"G-t2ht-1","pairs":100,"max":0,"top5_equal":true}
+{"n":"G-t2c-1","pairs":100,"max":0,"top5_equal":true}

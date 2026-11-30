@@ -1,0 +1,14 @@
+arms: F2, gte-F2
+channels compared: 9
+  identical: cut
+  identical: pools
+  identical: queries_dev
+  identical: queries_github
+  identical: queries_heldout
+  identical: reranker_inputs
+  identical: resort
+  identical: scorer
+  OK differs (declared): reranker
+GATE PASS
+RESULT {"identical": ["cut", "pools", "queries_dev", "queries_github", "queries_heldout", "reranker_inputs", "resort", "scorer"], "allowed_diff": ["reranker"], "violations": [], "missing_manipulation": []}
+stimulus_diff exit=0

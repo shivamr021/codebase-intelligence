@@ -1,0 +1,21 @@
+| mutation | file | test that fails |
+|---|---|---|
+| CONTROL (no mutation): suite passes | - | - |
+| read_scores ignores settings | cachelib.py | test_b1_cache_with_other_settings_is_never_reused |
+| read_scores parses the torn last line | cachelib.py | test_b2_torn_last_line_is_skipped_not_parsed |
+| read_scores rewrites the cache it reads | cachelib.py | test_b2_torn_last_line_is_skipped_not_parsed |
+| plan_pairs reuses by text hash alone | cachelib.py | test_m2_plan_splits_pairs_into_reused_and_to_score |
+| plan_pairs scores a pair once per pool set | cachelib.py | test_e1_pair_in_both_pools_is_scored_once |
+| plan_pairs reuses nothing | cachelib.py | test_m2_plan_splits_pairs_into_reused_and_to_score |
+| rerank_ids sorts worst first | rankcore.py | test_m3_merged_scores_resort_the_pool_best_first_ties_keep_pool_order |
+| rerank_ids breaks ties by id | rankcore.py | test_m3_merged_scores_resort_the_pool_best_first_ties_keep_pool_order |
+| rerank_ids defaults a missing score to 0 | rankcore.py | test_b4_pair_with_no_score_raises_instead_of_ranking_silently |
+| hits_at_5 marks every query a hit | rankcore.py | test_b3_query_with_no_gold_in_top5_is_a_miss_not_a_hit |
+| hits_at_5 cut at 6 | rankcore.py | test_b3_query_with_no_gold_in_top5_is_a_miss_not_a_hit |
+| first_hit_ranks reports the last hit | rankcore.py | test_b3_query_with_no_gold_in_top5_is_a_miss_not_a_hit |
+| verdict judges run 1 only | rankcore.py | test_e_keep_rule_bar_edges_all_keep_6d[run |
+| verdict swaps arm and base | rankcore.py | test_m4_six_fixes_in_three_languages_and_no_loss_in_both_runs_is_kept |
+| overlap lists a both-fixed question under F2 only | rankcore.py | test_e3_question_fixed_by_both_f2_and_gte_counts_once |
+| overlap forgets the F2 fixes in needs_both | rankcore.py | test_m5_overlap_splits_fixes_into_pool_reranker_and_needs_both |
+| overlap drops fixes lost by combining | rankcore.py | test_e3_question_fixed_by_both_f2_and_gte_counts_once |
+exit=0

@@ -1,0 +1,13 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_middle_v3_bf16_scores_differ_slightly_from_fp32 _____________
+
+    def test_middle_v3_bf16_scores_differ_slightly_from_fp32():
+>       from variants import torch_gte
+E       ImportError: cannot import name 'torch_gte' from 'variants' (/home/anshu0312/personal/ai-feature-lab/p4-chunking/space-speed/variants.py)
+
+test_speed.py:284: ImportError
+=========================== short test summary info ============================
+FAILED test_speed.py::test_middle_v3_bf16_scores_differ_slightly_from_fp32 - ...
+1 failed, 28 deselected in 0.02s
+exit 1
