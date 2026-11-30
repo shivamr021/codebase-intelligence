@@ -2,8 +2,11 @@
 
 tests/test_walker_files.py (GAP-03) is sealed, so later gaps live here.
 """
+import pytest
+
 from core.ingestion.chunker import chunk_file
 from core.ingestion.walker import walk_repo
+from test_download_stream import dirs  # noqa: F401  (fixture: empty TMP_DIR + system temp, cloner reloaded)
 
 TSX_BODY = (  # same shape as tests/test_chunker.py TSX, which plain TS grammar cuts or loses
     "export function Badge({ items }: { items: string[] }) {\n"
@@ -100,3 +103,33 @@ def test_clone_folder_cleanup_failure_is_logged_and_ingest_still_succeeds(harnes
     assert len(tried) == 1
     log = [line for line in capsys.readouterr().out.splitlines() if tried[0] in line and "busy" in line]
     assert len(log) == 1
+
+
+# GAP-64: two 6-byte files -> summed ZipInfo.file_size 12, 2 entries (writestr adds no folder entries).
+SMALL_ZIP_FILES = {"a.py": "x = 1\n", "b.py": "y = 2\n"}
+
+
+def clone_with_caps(monkeypatch, dirs, max_bytes, max_entries):
+    from test_download_stream import Streamed, clone, files_in, serve, zip_of
+    serve(monkeypatch, Streamed(200, [zip_of("repo-abc", SMALL_ZIP_FILES)]))
+    monkeypatch.setattr("core.ingestion.cloner.MAX_ZIP_BYTES", max_bytes)
+    monkeypatch.setattr("core.ingestion.cloner.MAX_ZIP_ENTRIES", max_entries)
+    result = clone()
+    return result["status"], files_in(dirs[0]), files_in(dirs[1])
+
+
+def test_zip_over_size_cap_is_refused_before_extracting(monkeypatch, dirs):
+    # Bad, new (GAP-64). Break: cloner.py calls extractall with no size check, so a zip bomb fills
+    # TMP_DIR; or the check runs after extractall and the files are already on disk.
+    assert clone_with_caps(monkeypatch, dirs, max_bytes=11, max_entries=50) == ("error", [], [])
+
+
+@pytest.mark.parametrize("max_bytes, max_entries, want", [
+    (12, 2, ("cloned", ["repo-abc/a.py", "repo-abc/b.py"], [])),  # exactly at both caps: allowed
+    (50, 1, ("error", [], [])),                                    # one entry over the entry cap: refused
+])
+def test_zip_at_caps_extracts_and_one_entry_over_entry_cap_is_refused(monkeypatch, dirs, max_bytes, max_entries, want):
+    # Edge, new (GAP-64). Break: the cap compares with >= (a repo exactly at the limit is refused),
+    # or only the byte cap is checked, so 50,001 tiny files still extract.
+    status, tmp_files, sys_files = clone_with_caps(monkeypatch, dirs, max_bytes, max_entries)
+    assert (status, [f.split("/", 1)[1] for f in tmp_files], sys_files) == want
