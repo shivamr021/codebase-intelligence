@@ -51,6 +51,28 @@ def test_ask_whose_answer_is_a_named_function_gets_that_function_first(harness, 
                                                                                      ["document", "query"])
 
 
+def test_missing_voyage_key_fails_the_first_search_clearly_not_the_import(harness, ingest):
+    # Bad. Break: the key is checked at import (the reload raises), or a request goes out with an empty bearer key
+    # and the caller sees a bare 401 or 500 instead of the variable's name.
+    assert ingest(SHOP).status_code == 200
+    sent = len(harness.voyage.requests)
+    harness.reload("core.embeddings.voyage", "core.retrieval.retriever", env={"VOYAGE_API_KEY": ""})
+    response = ask("Where is the cart total computed?")
+    assert (response.status_code, response.json()["detail"], len(harness.voyage.requests) - sent) == (
+        503, "Voyage unavailable: VOYAGE_API_KEY is not set", 0)
+
+
+def test_voyage_429_and_5xx_are_retried_six_times_then_the_search_fails(harness, ingest):
+    # Bad (lab request_all: retry 429 not-quota and 5xx with waits 2^k s, k=1..6, then stop). Break: no retry (1 send),
+    # endless retry, other waits, or the last failure reported as success or as a 500.
+    assert ingest(SHOP).status_code == 200
+    sent = len(harness.voyage.requests)
+    harness.voyage.queue = [(429, '{"detail": "rate limit"}')] + [(503, "")] * 6
+    response = ask("Where is the cart total computed?")
+    assert (response.status_code, response.json()["detail"], len(harness.voyage.requests) - sent, harness.waits) == (
+        503, "Voyage unavailable: Voyage 503 after 6 retries", 7, [2, 4, 8, 16, 32, 64])
+
+
 def test_file_shorter_than_one_window_is_stored_as_one_headed_piece(harness, ingest):
     # Edge (windows + headers). Break: no `file :: name` header on the piece, a cut inside a short unit, or the app's
     # node text instead of the unit's whole lines.

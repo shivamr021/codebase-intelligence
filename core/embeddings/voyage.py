@@ -9,6 +9,7 @@ call time. The API key is only ever put in the request header; it is never print
 
 import json
 import time
+import urllib.error
 import urllib.request
 
 import config
@@ -16,7 +17,8 @@ from core.ingestion.windows import count_tokens
 
 DIMS, DTYPE, TRUNCATION = 1024, "float", True  # lab voyage_v1.py:57, VOYAGE_PIN truncation
 MAX_TEXTS, MAX_BATCH_TOKENS = 128, 60000  # lab voyage_v1.py:60: texts and bge tokens per embed request
-TIMEOUT = 120  # seconds per request, lab voyage_v1.py:62
+TIMEOUT, RETRIES = 120, 6  # seconds per request and retries after the first send, lab voyage_v1.py:62
+RETRY_ERRORS = (TimeoutError, urllib.error.URLError, ConnectionError)  # lab voyage_v1.py:276 (bad JSON: below)
 
 _urlopen = urllib.request.urlopen  # the HTTP boundary (tests replace it)
 _sleep = time.sleep  # the wait between retries (tests replace it)
@@ -58,13 +60,59 @@ def batch_bodies(texts: list[str], input_type: str) -> list[dict]:
     return out
 
 
-def _post(path: str, body: dict) -> dict:
-    """One request; the reply as JSON."""
+def _send(path: str, body: dict) -> tuple[int, str]:
+    """One request: (HTTP status, reply text). Network errors raise."""
     request = urllib.request.Request(
         config.VOYAGE_BASE_URL.rstrip("/") + path, data=json.dumps(body).encode(), method="POST",
         headers={"Authorization": f"Bearer {config.VOYAGE_API_KEY}", "Content-Type": "application/json"})
-    with _urlopen(request, timeout=TIMEOUT) as reply:
-        return json.loads(reply.read().decode("utf-8", "replace"))
+    try:
+        with _urlopen(request, timeout=TIMEOUT) as reply:
+            return reply.status, reply.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8", "replace")
+
+
+def _detail(text: str) -> str:
+    """The reply's `detail` text, lower case; "" when there is none."""
+    try:
+        doc = json.loads(text)
+    except ValueError:
+        return ""
+    got = doc.get("detail") if isinstance(doc, dict) else None
+    return (got if isinstance(got, str) else json.dumps(got) if got is not None else "").lower()
+
+
+def _post(path: str, body: dict) -> dict:
+    """The reply as JSON, with the lab retry rule (request_all): 429 (not quota), 5xx, timeouts,
+    URL and connection errors and bad JSON are retried RETRIES times with waits 2^k s (k = 1..6);
+    401/403 auth, 402 or quota and any other status stop at once."""
+    if not config.VOYAGE_API_KEY:
+        raise VoyageError("VOYAGE_API_KEY is not set")
+    k = 0
+    while True:
+        try:
+            status, text = _send(path, body)
+        except RETRY_ERRORS as err:
+            label = type(err).__name__
+        else:
+            if status == 200:
+                try:
+                    return json.loads(text)
+                except ValueError as err:
+                    label = type(err).__name__
+            else:
+                detail = _detail(text)
+                if status == 401 or (status == 403 and "quota" not in detail):
+                    raise VoyageError(f"Voyage auth refused (status {status})")
+                if status == 402 or (status in (403, 429) and "quota" in detail):
+                    raise VoyageError(f"Voyage quota reached (status {status})")
+                if not (status == 429 or 500 <= status <= 599):
+                    raise VoyageError(f"Voyage status {status}")
+                label = str(status)
+        if k >= RETRIES:
+            raise VoyageError(f"Voyage {label} after {k} retries")
+        k += 1
+        _sleep(2 ** k)
 
 
 def _vectors(doc: dict, n: int) -> list[list[float]]:

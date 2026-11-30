@@ -140,6 +140,14 @@ def retrieve_chunks(
 
     except (ResponseHandlingException, UnexpectedResponse) as e:
         raise _store_down(e) from e
+    except voyage.VoyageError as e:
+        raise _voyage_down(e) from e
+
+
+def _voyage_down(e: voyage.VoyageError) -> HTTPException:
+    """Voyage refused, failed or is not configured: HTTP 503 naming the reason (never the key)."""
+    print(f"[retriever.py] Voyage error: {e}")
+    return HTTPException(status_code=503, detail=f"Voyage unavailable: {e}")
 
 
 def _store_down(e: Exception) -> HTTPException:
