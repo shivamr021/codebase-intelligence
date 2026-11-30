@@ -41,3 +41,25 @@ def test_ast_chunks_carry_their_tree_sitter_node_type(tmp_path):
     assert sorted((c["name"], c.get("node_type")) for c in chunks if c["chunk_type"] in ("function", "class")) == [
         ("Cart", "class_definition"), ("total", "function_definition"),
     ]
+
+
+JS = "export function total(items) {\n  return items.length;\n}\n"
+
+
+def test_binary_js_file_is_skipped_and_logged(tmp_path, capsys):
+    # Bad, new (GAP-13). Break: walker.py never checks the first 8 KB for NUL, so a binary blob
+    # named .js reaches the chunker and becomes garbage chunks; or it is skipped silently.
+    (tmp_path / "app.js").write_text(JS)
+    (tmp_path / "blob.js").write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + b"\x01" * 200)
+    assert [f["rel_path"] for f in walk_repo(str(tmp_path))] == ["app.js"]
+    log = [line for line in capsys.readouterr().out.splitlines() if "blob.js" in line]
+    assert len(log) == 1 and "binary" in log[0].lower()
+
+
+def test_nul_only_past_first_8_kb_is_kept_and_nul_at_last_byte_of_window_is_skipped(tmp_path):
+    # Edge, new (GAP-13). Break: the sniff window is the whole file, or off by one (8191 / 8193 bytes),
+    # so a text file with a stray NUL deep inside is dropped, or a NUL at byte 8191 slips through.
+    head = b"x = 1\n" * 1365 + b"#"            # 6 * 1365 + 1 = 8191 bytes, no NUL
+    (tmp_path / "late.py").write_bytes(head + b"\n" + b"\x00")    # NUL at offset 8192: outside window
+    (tmp_path / "edge.py").write_bytes(head + b"\x00")            # NUL at offset 8191: last byte of window
+    assert [f["rel_path"] for f in walk_repo(str(tmp_path))] == ["late.py"]

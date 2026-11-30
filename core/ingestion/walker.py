@@ -88,6 +88,9 @@ SKIP_SUFFIXES = (
     ".generated.ts",
 )
 
+# How much of a file to check for a NUL byte when deciding it is binary
+BINARY_SNIFF_BYTES = 8 * 1024
+
 # Files to skip by exact name
 SKIP_FILENAMES = {
     "package-lock.json",
@@ -221,9 +224,16 @@ def walk_repo(local_path: str) -> list[dict]:
             # the hash catches that and avoids unnecessary re-embedding.
             try:
                 with open(full_path, "rb") as fh:
-                    content_hash = hashlib.sha256(fh.read()).hexdigest()
+                    data = fh.read()
             except OSError:
                 continue
+
+            # A NUL byte in the first 8 KB means a binary file, not source code
+            if b"\x00" in data[:BINARY_SNIFF_BYTES]:
+                print(f"[walker.py] Skipping binary file: {rel_path}")
+                continue
+
+            content_hash = hashlib.sha256(data).hexdigest()
 
             found_files.append({
                 "path":         full_path,
