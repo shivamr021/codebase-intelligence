@@ -5,7 +5,7 @@ Natural language Q&A about an indexed codebase.
 
 Flow:
   1. Receive question + repo_name
-  2. Retrieve top-5 relevant chunks from Qdrant (semantic search)
+  2. Retrieve top DEFAULT_TOP_K relevant chunks from Qdrant (semantic search)
   3. Format chunks into prompt context
   4. Call Groq LLM with the ANSWER_QUESTION prompt
   5. Return answer with citation metadata
@@ -16,7 +16,7 @@ from fastapi.responses import JSONResponse
 
 from api.models import AskRequest, AskResponse, AskSource
 from api.routes import ingest as ingest_routes  # module access: a reload rebinds its busy sets
-from core.retrieval.retriever import retrieve_chunks
+from core.retrieval.retriever import DEFAULT_TOP_K, retrieve_chunks
 from core.llm.client import LLM_ERROR_PREFIX, call_llm_reply
 from core.llm.prompts import ANSWER_QUESTION, REFUSAL_SENTENCE, format_chunks_for_prompt
 
@@ -48,11 +48,11 @@ def ask_question(request: AskRequest):
             detail=f"'{request.repo_name}' is being re-indexed, try again in a minute.",
         )
 
-    # Retrieve top-5 most relevant chunks for this question
+    # Retrieve the DEFAULT_TOP_K most relevant chunks for this question
     chunks = retrieve_chunks(
         query=request.question,
         repo_name=request.repo_name,
-        top_k=5,
+        top_k=DEFAULT_TOP_K,
         commit_hash=request.commit_hash,
     )
 
